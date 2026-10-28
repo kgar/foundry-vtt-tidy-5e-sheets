@@ -1129,6 +1129,7 @@ export type GroupMemberQuadroneContext = {
   encumbrance: GroupMemberEncumbranceContext;
   highlightColor: string | undefined;
   inspirationSource: InspirationSource | undefined;
+  isPrimaryVehicle: boolean;
   portrait: MultiActorMemberPortraitContext;
   gold: string;
   goldAbbreviation: string;
@@ -1323,6 +1324,10 @@ export type GroupSheetQuadroneContext = {
   travel: {
     currentPace: TravelPaceConfigEntry;
     paces: TravelPaceConfigEntry[];
+    /** False when a non-land vehicle is set as the primary vehicle, blocking changes. */
+    paceAvailable: boolean;
+    /** Travel distance per travel method, checks the primary vehicle when set. */
+    paceValues: Record<string, number>;
     /** 1 (slow), 2 (normal), or 3 (fast), corresponding to the slowest speed, any speed in between, and the fastest speed, respectively. */
     speed: number;
     units: {
