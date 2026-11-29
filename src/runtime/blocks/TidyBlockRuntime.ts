@@ -9,7 +9,9 @@ import type { ConfiguredBlock } from 'src/types/registry.types';
 import { warn } from 'src/utils/logging';
 
 class TidyBlockRuntimeImpl {
-  protected _blocks: Map<string, BlockRegistration> = new Map();
+  protected _entries: Map<string, BlockRegistration> = new Map();
+
+  // TODO: Supported Document Names need to be shared somewhere central, like CONSTANTS.
   protected _supportedDocumentNames = [
     CONSTANTS.DOCUMENT_NAME_ACTOR,
     CONSTANTS.DOCUMENT_NAME_ITEM,
@@ -18,7 +20,7 @@ class TidyBlockRuntimeImpl {
   lazyConfiguredBlocks = lazy(() => this.#generateConfig());
 
   register(registration: ApiBlockRegistration) {
-    const blocks = Array.isArray(registration.definition)
+    const entries = Array.isArray(registration.definition)
       ? registration.definition
       : [registration.definition];
 
@@ -46,11 +48,11 @@ class TidyBlockRuntimeImpl {
 
     // Permute definitions into single entries
 
-    for (const block of blocks) {
-      if (this._blocks.has(block.id)) {
+    for (const entry of entries) {
+      if (this._entries.has(entry.id)) {
         if (registration.overwrite === undefined) {
           warn(
-            `Block with ID ${block.id} is being overwritten by another registration ` +
+            `Block with ID ${entry.id} is being overwritten by another registration ` +
               'with the same ID. If this is intentional, set the registration parameter ' +
               '"overwrite" to true. If not, set it to false, and it will not overwrite.',
           );
@@ -59,10 +61,10 @@ class TidyBlockRuntimeImpl {
         }
       }
 
-      this._blocks.set(block.id, {
+      this._entries.set(entry.id, {
         ...registration,
         target: { documentNames, documentTypes, tabIds },
-        definition: block,
+        definition: entry,
       });
     }
 
@@ -80,28 +82,25 @@ class TidyBlockRuntimeImpl {
       // [SYMBOLS.generated]:
       //   'This config is generated. To ensure external changes are included every time this is generated, ' +
       //   'use the hook "tidy5e-sheet.blocksConfigChanged"',
-      // [SYMBOLS.readme]:
-      //   'The world theme setting which acts as the world-level fallback ' +
-      //   'for all Tidy applicaitons, including sheets and dialogs. ' +
-      //   'It is derived by finding the highest-priority theme flagged as the world default.',
+      // [SYMBOLS.readme]: 'TODO: readme here',
     };
 
-    for (const block of this._blocks.values()) {
+    for (const entry of this._entries.values()) {
       result.entries.set(
-        block.definition.id,
-        this.#configureBlock(block.definition),
+        entry.definition.id,
+        this.#configureEntry(entry.definition),
       );
 
-      for (const documentName of block.target.documentNames) {
+      for (const documentName of entry.target.documentNames) {
         const configDocumentNames = (result.partitions[documentName] ??= {});
 
-        for (const type of block.target.documentTypes) {
+        for (const type of entry.target.documentTypes) {
           const configDocumentTypes = (configDocumentNames[type] ??= {});
 
-          for (const tabId of block.target.tabIds) {
+          for (const tabId of entry.target.tabIds) {
             const configTabIds = (configDocumentTypes[tabId] ??= []);
 
-            configTabIds.push(block.definition.id);
+            configTabIds.push(entry.definition.id);
           }
         }
       }
@@ -110,11 +109,11 @@ class TidyBlockRuntimeImpl {
     return result;
   }
 
-  #configureBlock(block: RegisteredBlock): ConfiguredBlock {
+  #configureEntry(entry: RegisteredBlock): ConfiguredBlock {
     // TODO: Transform and refine the block data
     // - resolve component types
     // - prepare it so that it's nearly plug and play, as much as possible
-    return block;
+    return entry;
   }
 }
 

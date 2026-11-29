@@ -4,13 +4,6 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 
 ### To Do
 
-- [x] Spec out the API calls / models to register a block on a tab
-  - [x] Ok, now an array of blocks on a tab
-- [x] Set up lazy evaluation for block feature and partitioning.
-- [x] Invalidate block configs upon API registration.
-- [ ] Spec out API call for registering a tab footer command.
-- [ ] Set up lazy evaluation for tab footer feature and partitioning.
-- [ ] Invalidate footer configs upon API registration.
 - [ ] Set up WoW plugin.
 - [ ] Simplify CONFIG.TIDY5E.features.columns and CONFIG.TIDY5E.features.rowActions to be completely flat.
   - [ ] features - consolidate duplicates that can be lightly customized during partitioning.
@@ -40,6 +33,11 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 - [ ] // TODO: extract tidy5e-sheet.blocksConfigChanged to TidyHooks | quick reference https://github.com/kgar/foundry-vtt-tidy-5e-sheets/pull/1842/changes#diff-3aca3f8d9ca1a8410a6144511e8d764ef809fb751a6ecc09069f158d1a237504
 - [ ] // TODO: Transform and refine the block data
   - Try to reduce the per-render processing as much as possible.
+- [ ] For all hook calls like `tidy5e-sheet.blocksConfigChanged`, generalize this into a single TidyHooks method that takes the name of the config as a parameter and makes the hook name with suffix `ConfigChanged`. They all pass the same arg.
+- [ ] // TODO: Share this partitioning utility somewhere.
+- [ ] // TODO: Supported Document Names need to be shared somewhere central, like CONSTANTS.
+- [ ] // TODO: Document TabFooterActionsApi
+- [ ] // TODO: Document Tab Footer Action API types
 
 #### Stretch
 

@@ -15,6 +15,7 @@ import type {
   TabIdDocumentItemTypesParams,
   TabIdDocumentItemTypesOptions,
   ExistingTabAssociationOptions,
+  ApiTabFooterActionRegistration,
 } from './api.types';
 import ApiConstants from './ApiConstants';
 import { HtmlContent } from './content/HtmlContent';
@@ -34,6 +35,7 @@ import { CharacterSheetQuadroneSidebarRuntime } from 'src/runtime/actor/Characte
 import { EncounterSheetQuadroneRuntime } from 'src/runtime/actor/EncounterSheetQuadroneRuntime.svelte';
 import type { ApiBlockRegistration } from './api.blocks.types';
 import { TidyBlockRuntime } from 'src/runtime/blocks/TidyBlockRuntime';
+import { TabFooterActionsRuntime } from 'src/runtime/tab-footer-actions/TabFooterActionsRuntime';
 
 /**
  * The Tidy 5e Sheets API. The API becomes available after the hook `tidy5e-sheet.ready` is called.
@@ -1401,6 +1403,11 @@ export class Tidy5eSheetsApi {
       'api.useHandlebarsRendering is deprecated and will be removed in Tidy V13. For handlebars rendering, use `data-tidy-render-scheme="handlebars" on top-level elements when injecting outside of the content registration system.`',
     );
     return `<div style="display: contents;" ${CONSTANTS.HTML_DYNAMIC_RENDERING_ATTRIBUTE}>${html}</div>`;
+  }
+
+  // TODO: Document TabFooterActionsApi
+  registerTabFooterAction(registration: ApiTabFooterActionRegistration) {
+    TabFooterActionsRuntime.register(registration);
   }
 
   /**

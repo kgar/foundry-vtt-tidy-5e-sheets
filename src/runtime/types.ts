@@ -2,6 +2,7 @@ import type {
   CustomContentInjectParams,
   OnContentReadyParams,
   OnRenderParams,
+  RegisteredTabFooterAction,
   RenderScheme,
 } from 'src/api/api.types';
 import type { CustomTabTitle } from 'src/api/tab/CustomTabBase';
@@ -213,3 +214,6 @@ export type ContainerContentsRowActionsContext = {
   owner: boolean;
   editable: boolean;
 };
+
+// TODO: Refine this type as needed.
+export type ConfiguredTabFooterAction = RegisteredTabFooterAction;

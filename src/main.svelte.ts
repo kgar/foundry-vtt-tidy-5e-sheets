@@ -25,6 +25,7 @@ import './theme/theme-quadrone-detached';
 import * as registry from './registry';
 import { Tidy5eFactionSheetQuadrone } from './sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
 import { TidyBlockRuntime } from './runtime/blocks/TidyBlockRuntime';
+import { TabFooterActionsRuntime } from './runtime/tab-footer-actions/TabFooterActionsRuntime';
 
 Hooks.once('init', () => {
   initSettings();
@@ -62,6 +63,9 @@ Hooks.once('init', () => {
     partitions: {
       columns: registry.getColumnPartitions(),
       rowActions: registry.getRowActionPartitions(),
+    },
+    get tabFooterActions() {
+      return TabFooterActionsRuntime.lazyConfigurationTabFooterAction.value;
     },
     utils: registry.getUtils(),
   };
