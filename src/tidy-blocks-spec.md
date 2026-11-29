@@ -4,10 +4,17 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 
 ### To Do
 
-- [ ] Spec out the API calls / models to register a block on a tab
-  - [ ] Ok, now an array of blocks on a tab
+- [x] Spec out the API calls / models to register a block on a tab
+  - [x] Ok, now an array of blocks on a tab
+- [ ] Set up lazy evaluation for block feature and partitioning.
+- [ ] Invalidate block configs upon API registration.
+- [ ] Spec out API call for registering a tab footer command.
+- [ ] Set up lazy evaluation for tab footer feature and partitioning.
+- [ ] Invalidate footer configs upon API registration.
+- [ ] Set up WoW plugin.
 - [ ] Simplify CONFIG.TIDY5E.features.columns and CONFIG.TIDY5E.features.rowActions to be completely flat.
   - [ ] features - consolidate duplicates that can be lightly customized during partitioning.
+- [ ] Revamp CONFIG.TIDY5E features so that features are top level with props for `entries` and (if needed) `partitioning`. `entries` has a flat map of ID to payload, and `partitioning` has whatever partition scheme is in use.
 - [ ] Implement TableBlock component
 - [ ] Design the CONFIG.TIDY5E.features.blocks types
   - features.blocks is the place where uniquely-identified block definitions, not just the generic available blocks, are kept. Expect to see lots of random IDs for keys, whereas type is "table" for all of them, for example. Blocks are put here so they can be partitioned to 1 or more places in partitions.blocks.
@@ -27,6 +34,7 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
   - Each block should have an error boundary
 - [ ] When rendering sheet tabs, we should include the gold-line block rendering component. When the gold line is the first element in its container, it should be hidden via pure CSS.
 - [ ] Spec out the API calls / models to register block content (single or array) while registering a tab, for that tab
+- [ ] // TODO: Document Block Registration
 
 #### Stretch
 
@@ -83,8 +91,6 @@ game.settings.register('tidy5e', 'someSetting', {
 });
 ```
 
-
-
 ### Definitions
 
 - **Tab** - A content area and strip of options for toggling what you see in the content area.
@@ -105,6 +111,18 @@ game.settings.register('tidy5e', 'someSetting', {
   - Footer Block
 - A plugin is registering a block to go below the inventory tab content for Characters only. This causes a gold separator to appear between the section group and the additional content. It supplies,
   - Section Block
+
+### Naming Conventions
+
+- Registered{ThingNameHere} - an actionable data point that has been registered to our runtime store.
+  - e.g., (composite types) RegisteredBlock, (individual types) RegisteredTableBlock
+- Configured{ThingNameHere} - a derivation of Registered{ThingNameHere} that is ready to use and is stored in CONFIG.TIDY5E. Any extraneous data related to partitioning has been stripped and applied to CONFIG.TIDY5E.partitions, and all {ThingNameHere} instances have been generated to CONFIG.TIDY5E.features as a flat object of IDs to Configured{ThingNameHere}.
+
+### Organizing Types
+
+Currently, Tidy has API types in one location and "runtime" types in another. Do we want to keep this approach?
+
+
 
 ### Misc Notes
 
@@ -192,3 +210,7 @@ interface SectionTypeDescriptor<TReg, TProps> {
 }
 ```
 
+### Links
+
+- [Notion Blocks](<https://www.notion.com/help/guides/types-of-content-blocks>)
+- 

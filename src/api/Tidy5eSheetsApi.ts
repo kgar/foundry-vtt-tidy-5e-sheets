@@ -32,6 +32,8 @@ import { TidySvelteApi } from './svelte/TidySvelteApi';
 import { TabDocumentItemTypesRuntime } from 'src/runtime/item/TabDocumentItemTypesRuntime';
 import { CharacterSheetQuadroneSidebarRuntime } from 'src/runtime/actor/CharacterSheetQuadroneSidebarRuntime.svelte';
 import { EncounterSheetQuadroneRuntime } from 'src/runtime/actor/EncounterSheetQuadroneRuntime.svelte';
+import type { ApiBlockRegistration } from './api.blocks.types';
+import { TidyBlockRuntime } from 'src/runtime/blocks/TidyBlockRuntime';
 
 /**
  * The Tidy 5e Sheets API. The API becomes available after the hook `tidy5e-sheet.ready` is called.
@@ -212,6 +214,11 @@ export class Tidy5eSheetsApi {
     HandlebarsContent: HandlebarsContent,
     HtmlContent: HtmlContent,
   };
+
+  // TODO: Document Block Registration
+  registerBlock(registration: ApiBlockRegistration) {
+    TidyBlockRuntime.register(registration);
+  }
 
   /**
    * Adds a tab to the available sheet tabs for all actor types that Tidy 5e supports.
