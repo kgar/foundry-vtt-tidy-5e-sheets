@@ -6,8 +6,8 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 
 - [x] Spec out the API calls / models to register a block on a tab
   - [x] Ok, now an array of blocks on a tab
-- [ ] Set up lazy evaluation for block feature and partitioning.
-- [ ] Invalidate block configs upon API registration.
+- [x] Set up lazy evaluation for block feature and partitioning.
+- [x] Invalidate block configs upon API registration.
 - [ ] Spec out API call for registering a tab footer command.
 - [ ] Set up lazy evaluation for tab footer feature and partitioning.
 - [ ] Invalidate footer configs upon API registration.
@@ -35,6 +35,11 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 - [ ] When rendering sheet tabs, we should include the gold-line block rendering component. When the gold line is the first element in its container, it should be hidden via pure CSS.
 - [ ] Spec out the API calls / models to register block content (single or array) while registering a tab, for that tab
 - [ ] // TODO: Document Block Registration
+- [ ] Centralize "Supported Documents" and the whole logic for partitioning. It should work across theme config gen and block config gen.
+- [ ] // TODO: uncomment these when Theme 3.0 is in the wild.
+- [ ] // TODO: extract tidy5e-sheet.blocksConfigChanged to TidyHooks | quick reference https://github.com/kgar/foundry-vtt-tidy-5e-sheets/pull/1842/changes#diff-3aca3f8d9ca1a8410a6144511e8d764ef809fb751a6ecc09069f158d1a237504
+- [ ] // TODO: Transform and refine the block data
+  - Try to reduce the per-render processing as much as possible.
 
 #### Stretch
 

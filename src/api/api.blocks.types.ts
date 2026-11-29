@@ -9,7 +9,7 @@ export type ApiBlockRegistration = {
    * The sheets (and tabs) which should render
    * the block content.
    */
-  target: PartitionTargets;
+  target: Partial<PartitionTargets>;
 
   /**
    * The block or list of blocks to register.
@@ -50,19 +50,19 @@ export type PartitionTargets = {
    * Which document names.
    * @example `["Actor", "Item"]`
    */
-  documentNames?: string[];
+  documentNames: string[];
 
   /**
    * Which document types.
    * @example `["character", "weapon"]`
    */
-  documentTypes?: string[];
+  documentTypes: string[];
 
   /**
    * Which tabs.
    * @example `["inventory", "spells", "effects"]`
    */
-  tabIds?: string[];
+  tabIds: string[];
 };
 
 /**
@@ -132,17 +132,17 @@ export type RegisteredTableBlock<TData = any> = {
   tableAttributes?: HTMLAttributes<HTMLElement>;
 
   /**
-   * CSS Classes to apply to the section
+   * Optional CSS Classes to apply to the section
    * which wraps around the table.
    * @see https://github.com/lukeed/clsx
    */
-  sectionClass: ClassValue;
+  sectionClass?: ClassValue;
 
   /**
-   * CSS Classes to apply to the table.
+   * Optional CSS Classes to apply to the table.
    * @see https://github.com/lukeed/clsx
    */
-  tableClass: ClassValue;
+  tableClass?: ClassValue;
 };
 
 /**
@@ -262,11 +262,11 @@ export type RegisteredSectionAction<TSectionContext = any> = {
     },
   ) => Promise<any> | void;
 
-  /** HTML attributes to apply to the section action. */
+  /** Optional HTML attributes to apply to the section action. */
   attributes?: HTMLAttributes<HTMLElement>;
 
   /**
-   * CSS Classes to apply to the section action.
+   * Optional CSS Classes to apply to the section action.
    * @see https://github.com/lukeed/clsx
    */
   cssClass: ClassValue;
@@ -305,12 +305,12 @@ export type RegisteredTableRowAction<TRowContext = any> = {
     },
   ) => Promise<any> | void;
 
-  /** HTML attributes to apply to the row action. */
+  /** Optional HTML attributes to apply to the row action. */
   attributes?: HTMLAttributes<HTMLElement>;
 
   /**
-   * CSS Classes to apply to the row action.
+   * Optional CSS Classes to apply to the row action.
    * @see https://github.com/lukeed/clsx
    */
-  cssClass: ClassValue;
+  cssClass?: ClassValue;
 };

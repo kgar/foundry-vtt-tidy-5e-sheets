@@ -24,6 +24,7 @@ import { preloadSheetImages } from './utils/preload-images';
 import './theme/theme-quadrone-detached';
 import * as registry from './registry';
 import { Tidy5eFactionSheetQuadrone } from './sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
+import { TidyBlockRuntime } from './runtime/blocks/TidyBlockRuntime';
 
 Hooks.once('init', () => {
   initSettings();
@@ -43,6 +44,9 @@ Hooks.once('init', () => {
         Tidy5eItemSheetQuadrone: Tidy5eItemSheetQuadrone,
         Tidy5eContainerSheetQuadrone: Tidy5eContainerSheetQuadrone,
       },
+    },
+    get blocks() {
+      return TidyBlockRuntime.lazyConfiguredBlocks.value;
     },
     components: registry.getRegistryComponents(),
     description:

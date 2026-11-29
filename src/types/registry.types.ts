@@ -41,6 +41,10 @@ import type {
 } from 'src/api/api.types';
 import type { Item5e } from './item.types';
 import type { Tidy5eFactionSheetQuadrone } from 'src/sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
+import type {
+  RegisteredBlock,
+  RegisteredTableBlock,
+} from 'src/api/api.blocks.types';
 
 /**
  * `CONFIG.TIDY5E`, the configuration backbone of Tidy 5e Sheets. Contains runtime data, components,
@@ -67,6 +71,10 @@ export type TidyConfig = {
     };
     // anything else?
   };
+  blocks: {
+    entries: Map<string, ConfiguredBlock>;
+    partitions: Record<string, Record<string, Record<string, string[]>>>;
+  };
   components: TidyComponentRegistry;
   description: string;
   features: TidyFeatureRegistry;
@@ -77,6 +85,11 @@ export type TidyConfig = {
   partitions: TidyPartitionRegistry;
   utils: TidyPublicUtils;
 };
+
+export type ConfiguredBlock =
+  ConfiguredTableBlock; /* & FutureConfiguredBlockTypesHere */
+
+export type ConfiguredTableBlock = RegisteredTableBlock;
 
 /**
  * A collection of reusable svelte components across Tidy's configurable features.
