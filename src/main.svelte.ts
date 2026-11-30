@@ -24,6 +24,8 @@ import { preloadSheetImages } from './utils/preload-images';
 import './theme/theme-quadrone-detached';
 import * as registry from './registry';
 import { Tidy5eFactionSheetQuadrone } from './sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
+import { TidyBlockRuntime } from './runtime/blocks/TidyBlockRuntime';
+import { TabFooterActionsRuntime } from './runtime/tab-footer-actions/TabFooterActionsRuntime';
 
 Hooks.once('init', () => {
   initSettings();
@@ -44,6 +46,9 @@ Hooks.once('init', () => {
         Tidy5eContainerSheetQuadrone: Tidy5eContainerSheetQuadrone,
       },
     },
+    get blocks() {
+      return TidyBlockRuntime.lazyConfiguredBlocks.value;
+    },
     components: registry.getRegistryComponents(),
     description:
       'Version Alpha: Work in progress. Expect API breakage while development on this configuration object continues.',
@@ -58,6 +63,9 @@ Hooks.once('init', () => {
     partitions: {
       columns: registry.getColumnPartitions(),
       rowActions: registry.getRowActionPartitions(),
+    },
+    get tabFooterActions() {
+      return TabFooterActionsRuntime.lazyConfigurationTabFooterAction.value;
     },
     utils: registry.getUtils(),
   };

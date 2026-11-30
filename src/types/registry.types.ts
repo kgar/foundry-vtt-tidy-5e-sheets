@@ -35,12 +35,10 @@ import type {
   VehiclePassengerColumnSpec,
 } from './columns.types';
 import type { Actor5e, InspirationSource } from './types';
-import type {
-  ItemDescriptionConfig,
-  ItemToggleConfig,
-} from 'src/api/api.types';
 import type { Item5e } from './item.types';
 import type { Tidy5eFactionSheetQuadrone } from 'src/sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
+import type { RegisteredTableBlock } from 'src/api/api.blocks.types';
+import type { ConfiguredTabFooterAction } from 'src/runtime/types';
 
 /**
  * `CONFIG.TIDY5E`, the configuration backbone of Tidy 5e Sheets. Contains runtime data, components,
@@ -67,6 +65,13 @@ export type TidyConfig = {
     };
     // anything else?
   };
+  blocks: {
+    entries: Map<EntryId, ConfiguredBlock>;
+    partitions: Record<
+      DocumentName,
+      Record<DocumentType, Record<TabId, string[]>>
+    >;
+  };
   components: TidyComponentRegistry;
   description: string;
   features: TidyFeatureRegistry;
@@ -75,8 +80,20 @@ export type TidyConfig = {
     toggles: TidyItemToggleRegistry;
   };
   partitions: TidyPartitionRegistry;
+  tabFooterActions: {
+    entries: Map<EntryId, ConfiguredTabFooterAction>;
+    partitions: Record<
+      DocumentName,
+      Record<DocumentType, Record<TabId, string[]>>
+    >;
+  };
   utils: TidyPublicUtils;
 };
+
+export type ConfiguredBlock =
+  ConfiguredTableBlock; /* & FutureConfiguredBlockTypesHere */
+
+export type ConfiguredTableBlock = RegisteredTableBlock;
 
 /**
  * A collection of reusable svelte components across Tidy's configurable features.
@@ -213,33 +230,33 @@ export type TidyPartitionRegistry = {
    */
   rowActions: {
     /** Partitions for activity row actions. */
-    activity: string[];
+    activity: EntryId[];
     /** Partitions for container contents row actions. */
-    containerContents: string[];
+    containerContents: EntryId[];
     /** Partitions for effect row actions. */
-    effect: string[];
+    effect: EntryId[];
     /** Partitions for encounter combatant row actions. */
-    encounterCombatant: string[];
+    encounterCombatant: EntryId[];
     /** Partitions for encounter member row actions. */
-    encounterMember: string[];
+    encounterMember: EntryId[];
     /** Partitions for feature row actions. */
-    feature: string[];
+    feature: EntryId[];
     /** Partitions for group member row actions. */
-    groupMember: string[];
+    groupMember: EntryId[];
     /** Partitions for inventory (consumable, equipment, weapon, etc.) row actions. */
-    inventory: string[];
+    inventory: EntryId[];
     /** Partitions for item advancement row actions. */
-    itemAdvancement: string[];
+    itemAdvancement: EntryId[];
     /** Partitions for spell row actions. */
-    spell: string[];
+    spell: EntryId[];
     /** Partitions for a vehicle's assigned crew row actions. */
-    vehicleAssignedCrew: string[];
+    vehicleAssignedCrew: EntryId[];
     /** Partitions for a vehicle's draft animal row actions. */
-    vehicleDraftAnimal: string[];
+    vehicleDraftAnimal: EntryId[];
     /** Partitions for a vehicle's passenger row actions. */
-    vehiclePassenger: string[];
+    vehiclePassenger: EntryId[];
     /** Partitions for a vehicle's unassigned crew row actions. */
-    vehicleUnassignedCrew: string[];
+    vehicleUnassignedCrew: EntryId[];
   };
 };
 
@@ -252,33 +269,33 @@ export type TidyPartitionRegistry = {
  */
 export type TidyRowActionRegistry = {
   /** Row actions for activities. */
-  activity: Record<string, ActivityRowAction>;
+  activity: Record<EntryId, ActivityRowAction>;
   /** Row actions for container contents. */
-  containerContents: Record<string, ItemRowAction>;
+  containerContents: Record<EntryId, ItemRowAction>;
   /** Row actions for effects. */
-  effect: Record<string, EffectRowAction>;
+  effect: Record<EntryId, EffectRowAction>;
   /** Row actions for encounter combatants. */
-  encounterCombatant: Record<string, EncounterCombatantMemberRowAction>;
+  encounterCombatant: Record<EntryId, EncounterCombatantMemberRowAction>;
   /** Row actions for encounter members. */
-  encounterMember: Record<string, EncounterMemberRowAction>;
+  encounterMember: Record<EntryId, EncounterMemberRowAction>;
   /** Row actions for features. */
-  feature: Record<string, ItemRowAction>;
+  feature: Record<EntryId, ItemRowAction>;
   /** Row actions for group members. */
-  groupMember: Record<string, GroupMemberRowAction>;
+  groupMember: Record<EntryId, GroupMemberRowAction>;
   /** Row actions for inventory (consumable, equipment, weapon, etc.)s. */
-  inventory: Record<string, ItemRowAction>;
+  inventory: Record<EntryId, ItemRowAction>;
   /** Row actions for item advancements. */
-  itemAdvancement: Record<string, ItemAdvancementRowAction>;
+  itemAdvancement: Record<EntryId, ItemAdvancementRowAction>;
   /** Row actions for spells. */
-  spell: Record<string, ItemRowAction>;
+  spell: Record<EntryId, ItemRowAction>;
   /** Row actions for a vehicle's assigned crews. */
-  vehicleAssignedCrew: Record<string, VehicleCrewRowAction>;
+  vehicleAssignedCrew: Record<EntryId, VehicleCrewRowAction>;
   /** Row actions for a vehicle's draft animals. */
-  vehicleDraftAnimal: Record<string, VehicleDraftAnimalRowAction>;
+  vehicleDraftAnimal: Record<EntryId, VehicleDraftAnimalRowAction>;
   /** Row actions for a vehicle's passengers. */
-  vehiclePassenger: Record<string, VehiclePassengerRowAction>;
+  vehiclePassenger: Record<EntryId, VehiclePassengerRowAction>;
   /** Row actions for a vehicle's unassigned crews. */
-  vehicleUnassignedCrew: Record<string, VehicleCrewRowAction>;
+  vehicleUnassignedCrew: Record<EntryId, VehicleCrewRowAction>;
 };
 
 export type RowActionRegistryDomain =
@@ -337,3 +354,43 @@ export type TidyItemToggleRegistry = Record<
   ItemType,
   Record<ToggleId, RegisteredItemToggle>
 >;
+
+/**
+ * The unique identifier of a given entry in config.
+ * Entry IDs can have a simple conceptual name, but
+ * they should be prefixed with
+ * - your module name, or
+ * - your own personalized prefix if you
+ *   are not integrating from a module.
+ *
+ * @example for a module
+ * `better-macguffins--quantity-column`
+ *
+ * @example for a one-off integration script
+ * `yourNameHere-integrations--quantity-column`
+ */
+export type EntryId = string;
+
+/**
+ * A document name.
+ *
+ * @example Actor
+ * @example Item
+ */
+export type DocumentName = string;
+
+/**
+ * A document sub-type.
+ *
+ * @example character
+ * @example weapon
+ */
+export type DocumentType = string;
+
+/**
+ * A tab ID.
+ *
+ * @example inventory
+ * @example effects
+ */
+export type TabId = string;
