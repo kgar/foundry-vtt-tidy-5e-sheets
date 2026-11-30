@@ -639,7 +639,7 @@ export type RegisteredTabFooterAction = {
 export type ApiTabFooterActionRegistration = {
   target: Partial<TabFooterActionPartitions>;
   definition: RegisteredTabFooterAction | RegisteredTabFooterAction[];
-  overwrite: boolean;
+  overwrite?: boolean;
 };
 
 export type TabFooterActionRegistration = {

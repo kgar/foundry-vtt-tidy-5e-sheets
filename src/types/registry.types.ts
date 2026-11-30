@@ -364,10 +364,10 @@ export type TidyItemToggleRegistry = Record<
  *   are not integrating from a module.
  *
  * @example for a module
- * `better-macguffins.quantity-column`
+ * `better-macguffins--quantity-column`
  *
  * @example for a one-off integration script
- * `yourNameHere-integrations.quantity-column`
+ * `yourNameHere-integrations--quantity-column`
  */
 export type EntryId = string;
 

@@ -4,9 +4,15 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 
 ### To Do
 
-- [ ] Set up WoW plugin.
-- [ ] Simplify CONFIG.TIDY5E.features.columns and CONFIG.TIDY5E.features.rowActions to be completely flat.
+> Losing domains: realistically, domains from the TypeScript angle only help me within Tidy to ensure I have type safety, and that's honestly ok. Instead of doing domains, columns should be a flat object of column IDs to column specs. For the built-in CONFIG.TIDY5E, I can simply include the props and their types in the type definition and call it a day. The strong typing is just for avoiding mistakes with passing props internally in tidy.
+
+- [ ] Strongly consider just injecting a footer button directly instead of making a whole API for it... It's a pretty substantial commitment for something that is pretty stable and discoverable.
+- [ ] Colocate columns into its own CONFIG with entries and partitions.
+- [ ] Colocate rowActions into its own CONFIG with entries and partitions.
+- [ ] Simplify CONFIG.TIDY5E.columns.entries and CONFIG.TIDY5E.rowActions to be completely flat; this means the end of domains.
   - [ ] features - consolidate duplicates that can be lightly customized during partitioning.
+- [ ] Is it time to set up the Column Registration API and runtime?
+- [ ] Set up WoW plugin.
 - [ ] Revamp CONFIG.TIDY5E features so that features are top level with props for `entries` and (if needed) `partitioning`. `entries` has a flat map of ID to payload, and `partitioning` has whatever partition scheme is in use.
 - [ ] Implement TableBlock component
 - [ ] Design the CONFIG.TIDY5E.features.blocks types
