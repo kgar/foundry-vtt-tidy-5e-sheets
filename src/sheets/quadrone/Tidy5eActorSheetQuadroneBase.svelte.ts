@@ -1756,7 +1756,7 @@ export function getTidy5eActorSheetQuadroneBase<
       items = items.filter((i) => !containers.has(i.system.container));
 
       // Transform physical items from NPCs to their gear versions
-      items = await Promise.all(
+      const gear = await Promise.all(
         items.map((i) =>
           i.actor?.system.isNPC && i.actor !== this.actor && i.system.asGear
             ? i.system.asGear()
@@ -1765,7 +1765,7 @@ export function getTidy5eActorSheetQuadroneBase<
       );
 
       // Create the owned items & contents as normal
-      const toCreate = await dnd5e.documents.Item5e.createWithContents(items, {
+      const toCreate = await dnd5e.documents.Item5e.createWithContents(gear, {
         transformFirst: (item: Item5e) => {
           const options: Record<string, any> = {};
 
