@@ -9,7 +9,7 @@
 {#if item.system.linkedActivity}
   <a
     class="tidy-table-button"
-    data-tooltip={'DOCUMENT.DND5E.Activity'}
+    data-tooltip={'DOCUMENT.Activity'}
     onclick={() =>
       (item.parent ?? item).sheet._renderChild(
         item.system.linkedActivity.sheet,
