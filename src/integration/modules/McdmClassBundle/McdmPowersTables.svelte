@@ -21,7 +21,7 @@
   import RowActionsColumn from 'src/sheets/quadrone/item/columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
-  import { CustomItemColumnRuntime } from 'src/runtime/table-columns/CustomItemColumnRuntime';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
     sections: PowersSection[];
@@ -79,7 +79,7 @@
       )}
 
       {let hiddenColumns = $derived(
-        CustomItemColumnRuntime.determineHiddenColumns(
+        ColumnRuntime.determineHiddenColumns(
           sectionsInlineWidth - rowActionInfo.widthPx,
           section.columns,
         ),

@@ -49,10 +49,8 @@ import { TidyHooks } from 'src/foundry/TidyHooks';
 import { TidyFlags } from 'src/foundry/TidyFlags';
 import SectionActions from 'src/features/sections/SectionActions';
 import { GroupMemberRowActionRuntime } from 'src/runtime/table-row-actions/GroupMemberRowActionRuntime.svelte';
-import { GroupMemberColumnRuntime } from 'src/runtime/table-columns/GroupMemberColumnRuntime';
-import { BastionFacilityColumnRuntime } from 'src/runtime/table-columns/BastionFacilityColumnRuntime';
-import { BastionOrderColumnRuntime } from 'src/runtime/table-columns/BastionOrderColumnRuntime';
 import { ConditionsAndEffects } from 'src/features/conditions-and-effects/ConditionsAndEffects';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBase<GroupSheetQuadroneContext>(
   CONSTANTS.SHEET_TYPE_GROUP,
@@ -223,8 +221,10 @@ export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBa
       unlocked: actorContext.unlocked,
     };
 
-    const orderColumns =
-      BastionOrderColumnRuntime.getColumnSpecifications(columnOptions);
+    const orderColumns = ColumnRuntime.getColumnSpecifications(
+      'bastionOrder',
+      columnOptions,
+    );
 
     // Skip if bastions are off.
     if (!systemSettings.value.bastionConfiguration.enabled) {
@@ -232,8 +232,10 @@ export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBa
     }
 
     // Facilities are identical, so get all actors at once.
-    const facilityColumns =
-      BastionFacilityColumnRuntime.getColumnSpecifications(columnOptions);
+    const facilityColumns = ColumnRuntime.getColumnSpecifications(
+      'bastionFacility',
+      columnOptions,
+    );
 
     for (const member of memberContext.character) {
       // Check observers
@@ -316,7 +318,7 @@ export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBa
           show: true,
           dataset: {},
           sectionActions: [],
-          columns: GroupMemberColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('groupMember', {
             sheetDocument: this.document,
             tabId: CONSTANTS.TAB_MEMBERS,
             sectionKey: CONSTANTS.SHEET_TYPE_CHARACTER,
@@ -335,7 +337,7 @@ export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBa
           show: true,
           dataset: {},
           sectionActions: [],
-          columns: GroupMemberColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('groupMember', {
             sheetDocument: this.document,
             tabId: CONSTANTS.TAB_MEMBERS,
             sectionKey: CONSTANTS.SHEET_TYPE_NPC,
@@ -354,7 +356,7 @@ export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBa
           show: true,
           dataset: {},
           sectionActions: [],
-          columns: GroupMemberColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('groupMember', {
             sheetDocument: this.document,
             tabId: CONSTANTS.TAB_MEMBERS,
             sectionKey: CONSTANTS.SHEET_TYPE_VEHICLE,
@@ -414,7 +416,7 @@ export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBa
             creationItemTypes: [],
           },
           sectionActions: [],
-          columns: GroupMemberColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('groupMember', {
             sheetDocument: this.document,
             tabId: CONSTANTS.TAB_MEMBERS,
             sectionKey: key,

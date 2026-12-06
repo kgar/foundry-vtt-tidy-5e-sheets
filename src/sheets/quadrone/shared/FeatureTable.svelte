@@ -1,7 +1,7 @@
 <script lang="ts">
   import TidyItemTable from 'src/components/table-quadrone/TidyItemTable.svelte';
   import { CONSTANTS } from 'src/constants';
-  import { FeatureColumnRuntime } from 'src/runtime/table-columns/FeatureColumnRuntime';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
   import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import type {
@@ -44,7 +44,7 @@
   );
 
   let hiddenColumns = $derived(
-    FeatureColumnRuntime.determineHiddenColumns(
+    ColumnRuntime.determineHiddenColumns(
       sectionsInlineWidth - rowActionInfo.widthPx,
       section.columns,
     ),

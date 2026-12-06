@@ -47,10 +47,9 @@ import {
 import { CombatantSettings } from 'src/features/combat/CombatantSettings';
 import { Inventory } from 'src/features/sections/Inventory';
 import type { Item5e } from 'src/types/item.types';
-import { EncounterMemberColumnRuntime } from 'src/runtime/table-columns/EncounterMemberColumnRuntime';
 import { EncounterMemberRowActionRuntime } from 'src/runtime/table-row-actions/EncounterMemberRowActions.svelte';
 import { EncounterCombatantMemberRowActionRuntime } from 'src/runtime/table-row-actions/EncounterCombatantRowActionRuntime.svelte';
-import { EncounterCombatantColumnRuntime } from 'src/runtime/table-columns/EncounterCombatantColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBase<EncounterSheetQuadroneContext>(
   CONSTANTS.SHEET_TYPE_ENCOUNTER,
@@ -380,7 +379,7 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
           dataset: {},
           label: 'TIDY5E.ENCOUNTER.Combatants.Title',
           show: true,
-          columns: EncounterCombatantColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('encounterCombatant', {
             sheetDocument: this.document,
             tabId: CONSTANTS.TAB_ACTOR_COMBAT,
             sectionKey: CONSTANTS.SHEET_TYPE_NPC,
@@ -411,7 +410,7 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
           sectionActions: [],
           show: true,
           dataset: {},
-          columns: EncounterMemberColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('encounterMember', {
             sheetDocument: context.document,
             tabId: CONSTANTS.TAB_MEMBERS,
             sectionKey: CONSTANTS.SHEET_TYPE_NPC,
@@ -571,12 +570,9 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
 
       this.addNewPlaceholder(
         {
-          name: FoundryAdapter.localize(
-            'TIDY5E.ENCOUNTER.Placeholder.Title',
-            {
-              count: initiativeNumber,
-            },
-          ),
+          name: FoundryAdapter.localize('TIDY5E.ENCOUNTER.Placeholder.Title', {
+            count: initiativeNumber,
+          }),
         },
         { initiative: initiativeNumber },
       );
@@ -710,8 +706,8 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
   /** System placement choices */
   _getPlacementBehaviorChoices(): Record<string, string> {
     const choices: Record<string, string> =
-      game.settings.settings.get('dnd5e.encounterPlacementBehavior')
-        ?.choices ?? {};
+      game.settings.settings.get('dnd5e.encounterPlacementBehavior')?.choices ??
+      {};
 
     return Object.fromEntries(
       Object.entries(choices).map(([value, label]) => [

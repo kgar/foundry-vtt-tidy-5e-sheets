@@ -6,17 +6,14 @@ import type {
   SectionColumnSpecifications,
   ConfiguredColumnSpecification,
 } from 'src/types/columns.types';
-import type { ColumnRegistryDomain, ColumnOf } from 'src/types/registry.types';
+import type { TidyConfig } from 'src/types/registry.types';
 import { checkCondition } from 'src/utils/iteration';
 import { warn } from 'src/utils/logging';
 
-export abstract class ColumnRuntimeBase<
-  TDomain extends ColumnRegistryDomain,
-  TColumnSpecification extends ColumnSpecification<any, any, any, any> =
-    ColumnOf<TDomain>,
-> {
-  abstract readonly domain: TDomain;
+type TDomain = keyof TidyConfig['columns']['partitions'];
+type TColumnSpecification = ColumnSpecification<any, any, any, any>
 
+export class ColumnRuntimeImpl {
   readonly EMPTY_COLUMN_SPECS: SectionColumnSpecifications<
     ConfiguredColumnSpecification<TColumnSpecification>
   > = Object.freeze({
@@ -28,6 +25,7 @@ export abstract class ColumnRuntimeBase<
   _minWidthRems: number = CONSTANTS.COLUMN_PRIMARY_MIN_WIDTH_REMS;
 
   getColumnSpecifications(
+    domain: TDomain,
     options: ColumnPartitionOptions,
   ): SectionColumnSpecifications<
     ConfiguredColumnSpecification<TColumnSpecification>
@@ -57,9 +55,7 @@ export abstract class ColumnRuntimeBase<
           }
 
           const partitionData =
-            CONFIG.TIDY5E.partitions.columns?.[this.domain]?.[type]?.[tab]?.[
-              section
-            ];
+            CONFIG.TIDY5E.columns?.partitions[domain]?.[type]?.[tab]?.[section];
 
           if (!partitionData) {
             continue;
@@ -73,12 +69,13 @@ export abstract class ColumnRuntimeBase<
             [];
 
           for (const [key, data] of Object.entries(partitionData)) {
-            const spec = CONFIG.TIDY5E.features.columns[this.domain][key] as
-              TColumnSpecification | undefined;
+            const spec = CONFIG.TIDY5E.columns.entries[
+              key as keyof TidyConfig['columns']['entries']
+            ] as TColumnSpecification | undefined;
 
             if (!spec) {
               warn('Column not found', false, {
-                domain: this.domain,
+                domain,
                 tab,
                 section,
                 key,
@@ -150,3 +147,5 @@ export abstract class ColumnRuntimeBase<
     return toHide;
   }
 }
+
+export const ColumnRuntime = new ColumnRuntimeImpl();

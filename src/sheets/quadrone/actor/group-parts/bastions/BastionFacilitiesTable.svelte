@@ -5,7 +5,6 @@
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import { CONSTANTS } from 'src/constants';
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
-  import { BastionFacilityColumnRuntime } from 'src/runtime/table-columns/BastionFacilityColumnRuntime';
   import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
   import { getSearchResultsContext } from 'src/features/search/search.svelte';
   import { getGroupSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
@@ -14,6 +13,7 @@
   import BastionMemberRow from './BastionMemberRow.svelte';
   import OccupantSummaryTooltip from 'src/tooltips/OccupantSummaryTooltip.svelte';
   import { setContext } from 'svelte';
+    import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
     sectionsInlineWidth: number;
@@ -48,7 +48,7 @@
     dataset: {},
     sectionActions: [],
     columns:
-      members[0]?.columns ?? BastionFacilityColumnRuntime.EMPTY_COLUMN_SPECS,
+      members[0]?.columns ?? ColumnRuntime.EMPTY_COLUMN_SPECS,
   });
 
   // Member and facility rows each carry exactly one action: the context menu opener.
@@ -57,7 +57,7 @@
   );
 
   let hiddenColumns = $derived(
-    BastionFacilityColumnRuntime.determineHiddenColumns(
+    ColumnRuntime.determineHiddenColumns(
       sectionsInlineWidth - rowActionInfo.widthPx,
       section.columns,
     ),

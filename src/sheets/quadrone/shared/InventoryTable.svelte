@@ -8,9 +8,9 @@
   import type { ContainerItemContext, Item5e } from 'src/types/item.types';
   import type { InlineToggleService } from 'src/features/expand-collapse/InlineToggleService.svelte';
   import TidyItemTable from 'src/components/table-quadrone/TidyItemTable.svelte';
-  import { InventoryColumnRuntime } from 'src/runtime/table-columns/InventoryColumnRuntime';
   import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   type Props = {
     containingDocument: any;
@@ -52,7 +52,7 @@
   );
 
   let hiddenColumns = $derived(
-    InventoryColumnRuntime.determineHiddenColumns(
+    ColumnRuntime.determineHiddenColumns(
       sectionsInlineWidth - rowActionInfo.widthPx,
       section.columns,
     ),

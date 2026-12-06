@@ -13,7 +13,7 @@ import { TidyFlags } from 'src/foundry/TidyFlags';
 import { FoundryAdapter } from 'src/foundry/foundry-adapter';
 import { SheetSections } from './SheetSections';
 import { isNil } from 'src/utils/data';
-import { FeatureColumnRuntime } from 'src/runtime/table-columns/FeatureColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export class CharacterSheetSections {
   static applyCharacterFeatureToSection(
@@ -68,7 +68,7 @@ export class CharacterSheetSections {
       },
       show: true,
       sectionActions: [], // for the UI Overhaul
-      columns: FeatureColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('feature', {
         sheetDocument: context.document,
         tabId,
         sectionKey: customSectionName,
@@ -276,7 +276,7 @@ export class CharacterSheetSections {
       dataset,
       custom,
       canCreate: true,
-      columns: FeatureColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('feature', {
         sheetDocument: args.context.actor,
         tabId: args.tabId,
         sectionKey: args.key,

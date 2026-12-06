@@ -13,10 +13,9 @@
   import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
   import SectionActionsColumnHeader from '../../item/columns/SectionActionsColumnHeader.svelte';
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
-  import { VehicleAssignedCrewColumnRuntime } from 'src/runtime/table-columns/VehicleAssignedCrewColumnRuntime';
-  import { VehiclePassengerColumnRuntime } from 'src/runtime/table-columns/VehiclePassengerColumnRuntime';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
+    import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   let context = $derived(getVehicleSheetQuadroneContext());
   let isBasicTheme = $derived(
@@ -201,11 +200,11 @@
         <!-- TODO: Someday, eliminate this duplicated effort -->
         {const hiddenColumns = $derived(
           section.type === 'crew'
-            ? VehicleAssignedCrewColumnRuntime.determineHiddenColumns(
+            ? ColumnRuntime.determineHiddenColumns(
                 sectionsInlineWidth - rowActionInfo.widthPx,
                 section.columns,
               )
-            : VehiclePassengerColumnRuntime.determineHiddenColumns(
+            : ColumnRuntime.determineHiddenColumns(
                 sectionsInlineWidth - rowActionInfo.widthPx,
                 section.columns,
               ),

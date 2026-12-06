@@ -55,8 +55,8 @@ import { arrayTransfer } from 'src/utils/array';
 import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
 import { FeatureRowActionRuntime } from 'src/runtime/table-row-actions/FeatureRowActionRuntime.svelte';
 import { SpellRowActionRuntime } from 'src/runtime/table-row-actions/SpellRowActionRuntime.svelte';
-import { FeatureColumnRuntime } from 'src/runtime/table-columns/FeatureColumnRuntime';
 import { Tooltip } from 'src/tooltips/Tooltip';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export class Tidy5eCharacterSheetQuadrone extends getTidy5eActorSheetQuadroneBase<CharacterSheetQuadroneContext>(
   CONSTANTS.SHEET_TYPE_CHARACTER,
@@ -489,7 +489,7 @@ export class Tidy5eCharacterSheetQuadrone extends getTidy5eActorSheetQuadroneBas
         show: true,
         canCreate: false,
         sectionActions: [],
-        columns: FeatureColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('feature', {
           owner: context.owner,
           sheetDocument: context.document,
           unlocked: context.unlocked,

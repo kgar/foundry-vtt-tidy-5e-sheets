@@ -26,12 +26,11 @@
   import SectionActionsColumnHeader from '../../item/columns/SectionActionsColumnHeader.svelte';
   import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
-  import { InventoryColumnRuntime } from 'src/runtime/table-columns/InventoryColumnRuntime';
-  import { VehicleDraftAnimalColumnRuntime } from 'src/runtime/table-columns/VehicleDraftAnimalColumnRuntime';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import FeatureTable from '../../shared/FeatureTable.svelte';
   import SpellTable from '../../shared/SpellTable.svelte';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   const localize = FoundryAdapter.localize;
 
@@ -290,7 +289,7 @@
           )}
 
           {let hiddenColumns = $derived(
-            InventoryColumnRuntime.determineHiddenColumns(
+            ColumnRuntime.determineHiddenColumns(
               sectionsInlineWidth - rowActionInfo.widthPx,
               section.columns,
             ),
@@ -393,7 +392,7 @@
           )}
 
           {const hiddenColumns = $derived(
-            VehicleDraftAnimalColumnRuntime.determineHiddenColumns(
+            ColumnRuntime.determineHiddenColumns(
               sectionsInlineWidth - rowActionInfo.widthPx,
               section.columns,
             ),

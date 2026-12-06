@@ -10,9 +10,9 @@ import type {
   EffectCategory,
 } from 'src/types/types';
 import { SettingsProvider } from 'src/settings/settings.svelte';
-import { EffectColumnRuntime } from 'src/runtime/table-columns/EffectColumnRuntime.svelte';
 import { CONSTANTS } from 'src/constants';
 import { EffectRowActionRuntime } from 'src/runtime/table-row-actions/EffectRowActionRuntime.svelte';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export class ConditionsAndEffects {
   static async getConditionsAndEffectsForActor(
@@ -194,7 +194,7 @@ export class ConditionsAndEffects {
         dataset: { effectType: category.type },
         show: !category.hidden,
         sectionActions,
-        columns: EffectColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('effect', {
           sheetDocument: context.document,
           tabId: CONSTANTS.TAB_EFFECTS,
           sectionKey: key,
@@ -265,7 +265,7 @@ export class ConditionsAndEffects {
         dataset: { effectType: category.type },
         show: !category.hidden,
         sectionActions,
-        columns: EffectColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('effect', {
           sheetDocument: context.document,
           tabId: CONSTANTS.TAB_EFFECTS,
           sectionKey: key,

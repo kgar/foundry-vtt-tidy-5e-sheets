@@ -10,13 +10,13 @@
   import { CONSTANTS } from 'src/constants';
   import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
   import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
-  import { AdvancementColumnRuntime } from 'src/runtime/table-columns/AdvancementColumnRuntime.svelte';
   import { observeResize } from 'src/features/resize-observation/attachments';
   import SectionActionsColumnHeader from '../columns/SectionActionsColumnHeader.svelte';
   import type { ItemAdvancementRowAction } from 'src/types/row-actions.types';
   import RowActionsColumn from '../columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   let localize = FoundryAdapter.localize;
 
@@ -63,7 +63,7 @@
     )}
 
     {const hiddenColumns = $derived(
-      AdvancementColumnRuntime.determineHiddenColumns(
+      ColumnRuntime.determineHiddenColumns(
         sectionsInlineWidth - rowActionInfo.widthPx,
         section.columns,
       ),
@@ -111,9 +111,8 @@
                 ]}
                 aria-label={localize('DND5E.ADVANCEMENT.Action.Edit')}
                 data-action={context.unlocked ? 'editDocument' : undefined}
-                data-uuid={context.item.system.advancement?.get(
-                  advancement.id,
-                )?.uuid}
+                data-uuid={context.item.system.advancement?.get(advancement.id)
+                  ?.uuid}
               >
                 <img
                   class="item-image"

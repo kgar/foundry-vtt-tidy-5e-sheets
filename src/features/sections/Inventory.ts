@@ -1,6 +1,6 @@
 import { CONSTANTS } from 'src/constants';
 import { TidyFlags } from 'src/foundry/TidyFlags';
-import { InventoryColumnRuntime } from 'src/runtime/table-columns/InventoryColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 import type { ColumnSpecificationConditionArgs } from 'src/types/columns.types';
 import type { Item5e } from 'src/types/item.types';
 import type {
@@ -58,7 +58,7 @@ export class Inventory {
         show: true,
         custom: undefined,
         sectionActions: [],
-        columns: InventoryColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('inventory', {
           ...columnOptions,
           sheetDocument: sheetDocument,
           tabId: CONSTANTS.TAB_ACTOR_INVENTORY,
@@ -140,7 +140,7 @@ export class Inventory {
       },
       show: true,
       sectionActions: [],
-      columns: InventoryColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('inventory', {
         sheetDocument: sheetDocument,
         tabId,
         sectionKey: customSectionName,

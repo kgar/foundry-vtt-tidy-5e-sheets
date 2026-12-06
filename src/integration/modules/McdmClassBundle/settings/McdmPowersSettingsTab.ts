@@ -13,7 +13,7 @@ import SectionActions from 'src/features/sections/SectionActions';
 import { MCDM_CLASS_BUNDLE_CONSTANTS } from '../McdmClassBundleConstants';
 import type { PowersSection } from '../McdmClassBundle';
 import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
-import { CustomItemColumnRuntime } from 'src/runtime/table-columns/CustomItemColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export function buildMcdmPowersSections(
   context: ActorSheetQuadroneContext,
@@ -85,7 +85,7 @@ export function buildMcdmPowersSections(
       canCreate: true,
       sectionActions,
       show: sectionConfig?.[`order${order}`]?.show !== false,
-      columns: CustomItemColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('customItem', {
         sheetDocument: context.document,
         editable: context.editable,
         owner: context.owner,
@@ -111,7 +111,7 @@ export function buildMcdmPowersSections(
       canCreate: true,
       sectionActions,
       show: sectionConfig?.[sectionKey]?.show !== false,
-      columns: CustomItemColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('customItem', {
         sheetDocument: context.document,
         editable: context.editable,
         owner: context.owner,
@@ -150,6 +150,8 @@ export function buildMcdmPowersSettingsTab(
     sections,
     optionsGroups: [],
     defaultSections,
-    formTitle: localize('TIDY5E.SETTINGS.TabOptions.ConfigureTab.Title', { tabName }),
+    formTitle: localize('TIDY5E.SETTINGS.TabOptions.ConfigureTab.Title', {
+      tabName,
+    }),
   };
 }

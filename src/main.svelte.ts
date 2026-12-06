@@ -49,11 +49,14 @@ Hooks.once('init', () => {
     get blocks() {
       return TidyBlockRuntime.lazyConfiguredBlocks.value;
     },
+    columns: {
+      entries: registry.getColumnsRegistry(),
+      partitions: registry.getColumnPartitions(),
+    },
     components: registry.getRegistryComponents(),
     description:
       'Version Alpha: Work in progress. Expect API breakage while development on this configuration object continues.',
     features: {
-      columns: registry.getColumnsRegistry(),
       rowActions: registry.getRowActionsRegistry(),
     },
     item: {
@@ -61,7 +64,6 @@ Hooks.once('init', () => {
       descriptions: {},
     },
     partitions: {
-      columns: registry.getColumnPartitions(),
       rowActions: registry.getRowActionPartitions(),
     },
     get tabFooterActions() {

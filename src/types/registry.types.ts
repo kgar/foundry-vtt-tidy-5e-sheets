@@ -24,6 +24,7 @@ import type {
   BastionFacilityColumnSpec,
   BastionOrderColumnSpec,
   ColumnPartitions,
+  ColumnSpecification,
   EffectColumnSpec,
   EncounterCombatantColumnSpec,
   EncounterMemberColumnSpec,
@@ -39,6 +40,7 @@ import type { Item5e } from './item.types';
 import type { Tidy5eFactionSheetQuadrone } from 'src/sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
 import type { RegisteredTableBlock } from 'src/api/api.blocks.types';
 import type { ConfiguredTabFooterAction } from 'src/runtime/types';
+import type { getColumnsRegistry } from 'src/registry';
 
 /**
  * `CONFIG.TIDY5E`, the configuration backbone of Tidy 5e Sheets. Contains runtime data, components,
@@ -72,6 +74,55 @@ export type TidyConfig = {
       Record<DocumentType, Record<TabId, string[]>>
     >;
   };
+  columns: {
+    entries: ReturnType<typeof getColumnsRegistry> & {
+      [key: string]: unknown;
+    };
+    /**
+     * Partitions for Tidy Columns. Update these partitions at runtime to control sort order,
+     * visibility priority, and inclusion/exclusion at the full hierarchy of Foundry granularity:
+     * Document Name, Document Type, Tab ID, and Section Key.
+     *
+     * For each level, if no suitable partition is found, Tidy sometimes uses a default fallback
+     * partition, keyed as `tidy5e-sheet-default`
+     */
+    partitions: {
+      /** Partitions for activity columns. */
+      activity: ColumnPartitions;
+      /** Partitions for group bastion member facility columns. */
+      bastionFacility: ColumnPartitions;
+      /** Partitions for group bastion orders table columns. */
+      bastionOrder: ColumnPartitions;
+      /** Partitions for container contents columns. */
+      containerContents: ColumnPartitions;
+      /** Partitions for custom item columns. */
+      customItem: ColumnPartitions;
+      /** Partitions for effect columns. */
+      effect: ColumnPartitions;
+      /** Partitions for encounter combatant columns. */
+      encounterCombatant: ColumnPartitions;
+      /** Partitions for encounter member columns. */
+      encounterMember: ColumnPartitions;
+      /** Partitions for feature columns. */
+      feature: ColumnPartitions;
+      /** Partitions for group member columns. */
+      groupMember: ColumnPartitions;
+      /** Partitions for inventory (consumable, equipment, weapon, etc.) columns. */
+      inventory: ColumnPartitions;
+      /** Partitions for item advancement columns. */
+      itemAdvancement: ColumnPartitions;
+      /** Partitions for spell columns. */
+      spell: ColumnPartitions;
+      /** Partitions for a vehicle's assigned crew columns. */
+      vehicleAssignedCrew: ColumnPartitions;
+      /** Partitions for a vehicle's draft animal columns. */
+      vehicleDraftAnimal: ColumnPartitions;
+      /** Partitions for a vehicle's passenger columns. */
+      vehiclePassenger: ColumnPartitions;
+      /** Partitions for a vehicle's unassigned crew columns. */
+      vehicleUnassignedCrew: ColumnPartitions;
+    };
+  };
   components: TidyComponentRegistry;
   description: string;
   features: TidyFeatureRegistry;
@@ -88,6 +139,15 @@ export type TidyConfig = {
     >;
   };
   utils: TidyPublicUtils;
+
+  // to do: tabs
+  // to do: filters
+  // to do: sort
+  // to do: headerControls
+  // to do: customContent
+  // to do: customActorTraits
+  // to do: inspiration
+  // to do: tabDocumentTypes
 };
 
 export type ConfiguredBlock =
@@ -111,59 +171,8 @@ export type TidyComponentRegistry = {
  * A collection of features that can be configured and extended.
  */
 export type TidyFeatureRegistry = {
-  /** Configure columns for Tidy's tables. */
-  columns: TidyColumnRegistry;
   /** Configure row actions for Tidy's tables. */
   rowActions: TidyRowActionRegistry;
-  // to do: tabs
-  // to do: filters
-  // to do: sort
-  // to do: headerControls
-  // to do: customContent
-  // to do: customActorTraits
-  // to do: inspiration
-  // to do: tabDocumentTypes
-  // to do: etc.
-};
-
-export type TidyColumnRegistry = {
-  /** Columns for activities. */
-  activity: Record<string, ActivityColumnSpec>;
-  /** Columns for group bastion member facility rows. */
-  bastionFacility: Record<string, BastionFacilityColumnSpec>;
-  /** Columns for group bastion orders table. */
-  bastionOrder: Record<string, BastionOrderColumnSpec>;
-  /** Columns for container contents. */
-  containerContents: Record<string, ItemColumnSpec>;
-  /**
-   * Columns for unspecified custom item types, meant for integrating modules
-   * with custom item types to register their columns here.
-   */
-  customItem: Record<string, ItemColumnSpec>;
-  /** Columns for effects. */
-  effect: Record<string, EffectColumnSpec>;
-  /** Columns for encounter combatants. */
-  encounterCombatant: Record<string, EncounterCombatantColumnSpec>;
-  /** Columns for encounter members. */
-  encounterMember: Record<string, EncounterMemberColumnSpec>;
-  /** Columns for features. */
-  feature: Record<string, ItemColumnSpec>;
-  /** Columns for group members. */
-  groupMember: Record<string, GroupMemberColumnSpec>;
-  /** Columns for inventory (consumable, equipment, weapon, etc.)s. */
-  inventory: Record<string, ItemColumnSpec>;
-  /** Columns for item advancements. */
-  itemAdvancement: Record<string, ItemAdvancementColumnSpec>;
-  /** Columns for spells. */
-  spell: Record<string, ItemColumnSpec>;
-  /** Columns for a vehicle's assigned crews. */
-  vehicleAssignedCrew: Record<string, VehicleCrewColumnSpec>;
-  /** Columns for a vehicle's draft animals. */
-  vehicleDraftAnimal: Record<string, VehicleDraftAnimalColumnSpec>;
-  /** Columns for a vehicle's passengers. */
-  vehiclePassenger: Record<string, VehiclePassengerColumnSpec>;
-  /** Columns for a vehicle's unassigned crews. */
-  vehicleUnassignedCrew: Record<string, VehicleCrewColumnSpec>;
 };
 
 /**
@@ -175,51 +184,6 @@ export type TidyColumnRegistry = {
  * @category Configuration
  */
 export type TidyPartitionRegistry = {
-  /**
-   * Partitions for Tidy Columns. Update these partitions at runtime to control sort order,
-   * visibility priority, and inclusion/exclusion at the full hierarchy of Foundry granularity:
-   * Document Name, Document Type, Tab ID, and Section Key.
-   *
-   * For each level, if no suitable partition is found, Tidy sometimes uses a default fallback
-   * partition, keyed as `tidy5e-sheet-default`
-   */
-  columns: {
-    /** Partitions for activity columns. */
-    activity: ColumnPartitions;
-    /** Partitions for group bastion member facility columns. */
-    bastionFacility: ColumnPartitions;
-    /** Partitions for group bastion orders table columns. */
-    bastionOrder: ColumnPartitions;
-    /** Partitions for container contents columns. */
-    containerContents: ColumnPartitions;
-    /** Partitions for custom item columns. */
-    customItem: ColumnPartitions;
-    /** Partitions for effect columns. */
-    effect: ColumnPartitions;
-    /** Partitions for encounter combatant columns. */
-    encounterCombatant: ColumnPartitions;
-    /** Partitions for encounter member columns. */
-    encounterMember: ColumnPartitions;
-    /** Partitions for feature columns. */
-    feature: ColumnPartitions;
-    /** Partitions for group member columns. */
-    groupMember: ColumnPartitions;
-    /** Partitions for inventory (consumable, equipment, weapon, etc.) columns. */
-    inventory: ColumnPartitions;
-    /** Partitions for item advancement columns. */
-    itemAdvancement: ColumnPartitions;
-    /** Partitions for spell columns. */
-    spell: ColumnPartitions;
-    /** Partitions for a vehicle's assigned crew columns. */
-    vehicleAssignedCrew: ColumnPartitions;
-    /** Partitions for a vehicle's draft animal columns. */
-    vehicleDraftAnimal: ColumnPartitions;
-    /** Partitions for a vehicle's passenger columns. */
-    vehiclePassenger: ColumnPartitions;
-    /** Partitions for a vehicle's unassigned crew columns. */
-    vehicleUnassignedCrew: ColumnPartitions;
-  };
-
   /**
    * Partitions for Tidy Row Actions. Update these partitions at runtime to control sort order
    * and whether a row action will be included.
@@ -303,12 +267,6 @@ export type RowActionRegistryDomain =
 
 export type RowActionOf<D extends RowActionRegistryDomain> =
   CONFIG['TIDY5E']['features']['rowActions'][D][keyof CONFIG['TIDY5E']['features']['rowActions'][D]];
-
-export type ColumnRegistryDomain =
-  keyof CONFIG['TIDY5E']['features']['columns'];
-
-export type ColumnOf<D extends ColumnRegistryDomain> =
-  CONFIG['TIDY5E']['features']['columns'][D][keyof CONFIG['TIDY5E']['features']['columns'][D]];
 
 export type TidyPublicUtils = {
   actorInspiration: {

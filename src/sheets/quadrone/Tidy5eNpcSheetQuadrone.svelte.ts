@@ -40,7 +40,7 @@ import { TidyHooks } from 'src/foundry/TidyHooks';
 import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
 import { SpellRowActionRuntime } from 'src/runtime/table-row-actions/SpellRowActionRuntime.svelte';
 import { FeatureRowActionRuntime } from 'src/runtime/table-row-actions/FeatureRowActionRuntime.svelte';
-import { FeatureColumnRuntime } from 'src/runtime/table-columns/FeatureColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export class Tidy5eNpcSheetQuadrone extends getTidy5eActorSheetQuadroneBase<NpcSheetQuadroneContext>(
   CONSTANTS.SHEET_TYPE_NPC,
@@ -396,7 +396,7 @@ export class Tidy5eNpcSheetQuadrone extends getTidy5eActorSheetQuadroneBase<NpcS
         dataset[TidyFlags.section.prop] = customSectionName;
       }
 
-      const columns = FeatureColumnRuntime.getColumnSpecifications({
+      const columns = ColumnRuntime.getColumnSpecifications('feature', {
         sheetDocument: this.document,
         tabId: CONSTANTS.TAB_STATBLOCK,
         sectionKey: id,
