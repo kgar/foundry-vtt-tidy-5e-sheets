@@ -253,7 +253,7 @@ export function getItemContextOptions(
   });
 
   options.push({
-    label: 'DOCUMENT.DND5E.Activity',
+    label: 'DOCUMENT.Activity',
     icon: "<i class='fas fa-gear fa-fw'></i>",
     visible: () =>
       item.type === 'spell' &&
