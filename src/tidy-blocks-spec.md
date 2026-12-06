@@ -4,9 +4,20 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 
 ### To Do
 
-> Losing domains: realistically, domains from the TypeScript angle only help me within Tidy to ensure I have type safety, and that's honestly ok. Instead of doing domains, columns should be a flat object of column IDs to column specs. For the built-in CONFIG.TIDY5E, I can simply include the props and their types in the type definition and call it a day. The strong typing is just for avoiding mistakes with passing props internally in tidy.
-
-- [ ] Is it time to set up the Column Registration API and runtime?
+- [ ] Set up the Column Registration runtime
+  - [ ] Create a type definition for known domains.
+  - [ ] Update the column registry types so that they enforce having to list out all relevant domains, and have those domains map to specific payloads of contextual information.
+  - [ ] Ensure the contextual data is emitted up to typedoc
+  - [ ] Add registerColumn API method
+    - [ ] column
+    - [ ] targets
+      - [ ] domains
+      - [ ] documentNames
+      - [ ] documentTypes
+      - [ ] tabIds
+      - [ ] sectionKeys
+  - [ ] Upgrade column config to use the lazily generated setup with invalidation; invalidate on API registration
+- [ ] Set up Row Action Registration runtime
 - [ ] Set up WoW plugin.
 - [ ] Implement custom tab footer rendering
   - [ ] Find all locations where it should go
@@ -44,6 +55,8 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 - [ ] Combine redundant column specs
 - [ ] Attempt to restore column domain type safety.
 - [ ] Attempt to restore row action domain type safety.
+- [ ] Clean up column registration and determine if we're ready to open it up with a public API
+- [ ] Clean up row action registration and determine if we're ready to open it up with a public API.
 
 #### Stretch
 
