@@ -228,6 +228,14 @@
               data-has-roll-modes={isContainer ? undefined : true}
             >
               <img class="item-image" alt={entry.name} src={entry.img} />
+
+              {#if ctx.concentration}
+                <i
+                  class="concentration fa-solid fa-arrow-rotate-left fa-spin fa-spin-reverse hidden-on-hover"
+                  aria-label={localize('DND5E.Concentration')}
+                ></i>
+              {/if}
+
               <span class="roll-prompt">
                 <i
                   class={isContainer

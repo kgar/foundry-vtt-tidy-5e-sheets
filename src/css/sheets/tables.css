@@ -768,6 +768,10 @@
       transition: all var(--t5e-transition-default);
     }
 
+    i.hidden-on-hover {
+      opacity: 1;
+    }
+
     .roll-prompt {
       flex: 1;
     }
@@ -797,6 +801,10 @@
       i {
         display: flex;
         opacity: 1;
+      }
+
+      i.hidden-on-hover {
+        opacity: 0;
       }
     }
   }

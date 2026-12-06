@@ -723,17 +723,18 @@ export class Tidy5eContainerSheetQuadrone
     }
 
     // Transform physical item from NPCs to its gear version
+    let gear = document;
     if (
       this.item.actor &&
       document.actor?.system.isNPC &&
       document.actor !== this.item.actor &&
       document.system.asGear
     ) {
-      document = await document.system.asGear();
+      gear = await document.system.asGear();
     }
 
     // Otherwise, create a new item & contents in this context
-    const created = await this._createContents(document, event);
+    const created = await this._createContents(gear, event);
 
     if (behavior === 'move') {
       document.delete({ deleteContents: true });
@@ -791,7 +792,7 @@ export class Tidy5eContainerSheetQuadrone
    *                                    created or creation has been otherwise handled.
    * @protected
    */
-  async _onDropSingleItem(itemData: any, { container, depth, event }: any) {
+  async _onDropSingleItem(itemData: any, { container, depth, event }: any): Promise<object | false> {
     if (itemData.type === CONSTANTS.ITEM_TYPE_SPELL) {
       if (settings.value.includeFlagsInSpellScrollCreation) {
         itemData.flags = itemData.flags;
