@@ -366,6 +366,10 @@ export function getTidy5eActorSheetQuadroneBase<
 
       ctx.canIdentify = FoundryAdapter.canIdentify(this.document);
 
+      if (this._concentration.items.has(item)) {
+        ctx.concentration = true;
+      }
+
       ctx.containerName = this.actor.items.get(item.system.container)?.name;
 
       if (item.type === CONSTANTS.ITEM_TYPE_CONTAINER) {
@@ -2170,7 +2174,10 @@ export function getTidy5eActorSheetQuadroneBase<
     }
 
     /** Singleton types the actor already has (background/species) can't be browsed for. */
-    _getBrowseAddDocumentItemTypes(tabId: string, datasetType?: string): string[] {
+    _getBrowseAddDocumentItemTypes(
+      tabId: string,
+      datasetType?: string,
+    ): string[] {
       return super
         ._getBrowseAddDocumentItemTypes(tabId, datasetType)
         .filter(
