@@ -1,16 +1,4 @@
 import type { Component } from 'svelte';
-import type {
-  ActivityRowAction,
-  ItemAdvancementRowAction,
-  VehicleCrewRowAction,
-  VehicleDraftAnimalRowAction,
-  EffectRowAction,
-  EncounterCombatantMemberRowAction,
-  EncounterMemberRowAction,
-  GroupMemberRowAction,
-  ItemRowAction,
-  VehiclePassengerRowAction,
-} from './row-actions.types';
 // TODO: Use a sheets barrel
 import type { Tidy5eCharacterSheetQuadrone } from 'src/sheets/quadrone/Tidy5eCharacterSheetQuadrone.svelte';
 import type { Tidy5eItemSheetQuadrone } from 'src/sheets/quadrone/Tidy5eItemSheetQuadrone.svelte';
@@ -19,28 +7,13 @@ import type { Tidy5eGroupSheetQuadrone } from 'src/sheets/quadrone/Tidy5eGroupSh
 import type { Tidy5eNpcSheetQuadrone } from 'src/sheets/quadrone/Tidy5eNpcSheetQuadrone.svelte';
 import type { Tidy5eVehicleSheetQuadrone } from 'src/sheets/quadrone/Tidy5eVehicleSheetQuadrone.svelte';
 import type { Tidy5eContainerSheetQuadrone } from 'src/sheets/quadrone/Tidy5eContainerSheetQuadrone.svelte';
-import type {
-  ActivityColumnSpec,
-  BastionFacilityColumnSpec,
-  BastionOrderColumnSpec,
-  ColumnPartitions,
-  ColumnSpecification,
-  EffectColumnSpec,
-  EncounterCombatantColumnSpec,
-  EncounterMemberColumnSpec,
-  GroupMemberColumnSpec,
-  ItemAdvancementColumnSpec,
-  ItemColumnSpec,
-  VehicleCrewColumnSpec,
-  VehicleDraftAnimalColumnSpec,
-  VehiclePassengerColumnSpec,
-} from './columns.types';
+import type { ColumnPartitions } from './columns.types';
 import type { Actor5e, InspirationSource } from './types';
 import type { Item5e } from './item.types';
 import type { Tidy5eFactionSheetQuadrone } from 'src/sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
 import type { RegisteredTableBlock } from 'src/api/api.blocks.types';
 import type { ConfiguredTabFooterAction } from 'src/runtime/types';
-import type { getColumnsRegistry } from 'src/registry';
+import type { TidyColumnsRegistry, TidyRowActionsRegistry } from 'src/registry';
 
 /**
  * `CONFIG.TIDY5E`, the configuration backbone of Tidy 5e Sheets. Contains runtime data, components,
@@ -74,8 +47,9 @@ export type TidyConfig = {
       Record<DocumentType, Record<TabId, string[]>>
     >;
   };
+
   columns: {
-    entries: ReturnType<typeof getColumnsRegistry> & {
+    entries: TidyColumnsRegistry & {
       [key: string]: unknown;
     };
     /**
@@ -125,12 +99,57 @@ export type TidyConfig = {
   };
   components: TidyComponentRegistry;
   description: string;
-  features: TidyFeatureRegistry;
   item: {
     descriptions: TidyItemDescriptionRegistry;
     toggles: TidyItemToggleRegistry;
   };
-  partitions: TidyPartitionRegistry;
+  /**
+   * A registry of row actions that can be partitioned.
+   * At runtime, replace row action entries here to have them replaced wholesale
+   * in all Tidy Sheets where they appear.
+   */
+  rowActions: {
+    /** Row action configurations. */
+    entries: TidyRowActionsRegistry;
+    /**
+     * Partitions for Tidy Row Actions. Update these partitions at runtime to control sort order
+     * and whether a row action will be included.
+     *
+     * - Order of keys denotes the order that the row actions will appear in the table.
+     * - Including or excluding a key controls whether the row action will be rendered at all.
+     *   Excluded keys' row action condition callbacks are not even evaluated. They're just completely excluded.
+     */
+    partitions: {
+      /** Partitions for activity row actions. */
+      activity: EntryId[];
+      /** Partitions for container contents row actions. */
+      containerContents: EntryId[];
+      /** Partitions for effect row actions. */
+      effect: EntryId[];
+      /** Partitions for encounter combatant row actions. */
+      encounterCombatant: EntryId[];
+      /** Partitions for encounter member row actions. */
+      encounterMember: EntryId[];
+      /** Partitions for feature row actions. */
+      feature: EntryId[];
+      /** Partitions for group member row actions. */
+      groupMember: EntryId[];
+      /** Partitions for inventory (consumable, equipment, weapon, etc.) row actions. */
+      inventory: EntryId[];
+      /** Partitions for item advancement row actions. */
+      itemAdvancement: EntryId[];
+      /** Partitions for spell row actions. */
+      spell: EntryId[];
+      /** Partitions for a vehicle's assigned crew row actions. */
+      vehicleAssignedCrew: EntryId[];
+      /** Partitions for a vehicle's draft animal row actions. */
+      vehicleDraftAnimal: EntryId[];
+      /** Partitions for a vehicle's passenger row actions. */
+      vehiclePassenger: EntryId[];
+      /** Partitions for a vehicle's unassigned crew row actions. */
+      vehicleUnassignedCrew: EntryId[];
+    };
+  };
   tabFooterActions: {
     entries: Map<EntryId, ConfiguredTabFooterAction>;
     partitions: Record<
@@ -166,107 +185,6 @@ export type TidyComponentRegistry = {
   /** Components for the Row Actions feature. */
   rowActions: Record<string, Component<any>>;
 };
-
-/**
- * A collection of features that can be configured and extended.
- */
-export type TidyFeatureRegistry = {
-  /** Configure row actions for Tidy's tables. */
-  rowActions: TidyRowActionRegistry;
-};
-
-/**
- * The organization schemes for Tidy's features. Each feature can have a different approach
- * to partitioning. Partition data is designed to contain "keys" from the relevant Tidy feature.
- * If the feature does not exist in the relevant Tidy feature area of config, the key will be ignored
- * during processing.
- *
- * @category Configuration
- */
-export type TidyPartitionRegistry = {
-  /**
-   * Partitions for Tidy Row Actions. Update these partitions at runtime to control sort order
-   * and whether a row action will be included.
-   *
-   * - Order of keys denotes the order that the row actions will appear in the table.
-   * - Including or excluding a key controls whether the row action will be rendered at all.
-   *   Excluded keys' row action condition callbacks are not even evaluated. They're just completely excluded.
-   */
-  rowActions: {
-    /** Partitions for activity row actions. */
-    activity: EntryId[];
-    /** Partitions for container contents row actions. */
-    containerContents: EntryId[];
-    /** Partitions for effect row actions. */
-    effect: EntryId[];
-    /** Partitions for encounter combatant row actions. */
-    encounterCombatant: EntryId[];
-    /** Partitions for encounter member row actions. */
-    encounterMember: EntryId[];
-    /** Partitions for feature row actions. */
-    feature: EntryId[];
-    /** Partitions for group member row actions. */
-    groupMember: EntryId[];
-    /** Partitions for inventory (consumable, equipment, weapon, etc.) row actions. */
-    inventory: EntryId[];
-    /** Partitions for item advancement row actions. */
-    itemAdvancement: EntryId[];
-    /** Partitions for spell row actions. */
-    spell: EntryId[];
-    /** Partitions for a vehicle's assigned crew row actions. */
-    vehicleAssignedCrew: EntryId[];
-    /** Partitions for a vehicle's draft animal row actions. */
-    vehicleDraftAnimal: EntryId[];
-    /** Partitions for a vehicle's passenger row actions. */
-    vehiclePassenger: EntryId[];
-    /** Partitions for a vehicle's unassigned crew row actions. */
-    vehicleUnassignedCrew: EntryId[];
-  };
-};
-
-/**
- * A registry of row actions that can be partitioned.
- * At runtime, replace row action entries here to have them replaced wholesale
- * in all Tidy Sheets where they appear.
- *
- * @category Configuration
- */
-export type TidyRowActionRegistry = {
-  /** Row actions for activities. */
-  activity: Record<EntryId, ActivityRowAction>;
-  /** Row actions for container contents. */
-  containerContents: Record<EntryId, ItemRowAction>;
-  /** Row actions for effects. */
-  effect: Record<EntryId, EffectRowAction>;
-  /** Row actions for encounter combatants. */
-  encounterCombatant: Record<EntryId, EncounterCombatantMemberRowAction>;
-  /** Row actions for encounter members. */
-  encounterMember: Record<EntryId, EncounterMemberRowAction>;
-  /** Row actions for features. */
-  feature: Record<EntryId, ItemRowAction>;
-  /** Row actions for group members. */
-  groupMember: Record<EntryId, GroupMemberRowAction>;
-  /** Row actions for inventory (consumable, equipment, weapon, etc.)s. */
-  inventory: Record<EntryId, ItemRowAction>;
-  /** Row actions for item advancements. */
-  itemAdvancement: Record<EntryId, ItemAdvancementRowAction>;
-  /** Row actions for spells. */
-  spell: Record<EntryId, ItemRowAction>;
-  /** Row actions for a vehicle's assigned crews. */
-  vehicleAssignedCrew: Record<EntryId, VehicleCrewRowAction>;
-  /** Row actions for a vehicle's draft animals. */
-  vehicleDraftAnimal: Record<EntryId, VehicleDraftAnimalRowAction>;
-  /** Row actions for a vehicle's passengers. */
-  vehiclePassenger: Record<EntryId, VehiclePassengerRowAction>;
-  /** Row actions for a vehicle's unassigned crews. */
-  vehicleUnassignedCrew: Record<EntryId, VehicleCrewRowAction>;
-};
-
-export type RowActionRegistryDomain =
-  keyof CONFIG['TIDY5E']['features']['rowActions'];
-
-export type RowActionOf<D extends RowActionRegistryDomain> =
-  CONFIG['TIDY5E']['features']['rowActions'][D][keyof CONFIG['TIDY5E']['features']['rowActions'][D]];
 
 export type TidyPublicUtils = {
   actorInspiration: {

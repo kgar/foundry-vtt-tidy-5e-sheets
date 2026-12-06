@@ -1,7 +1,7 @@
 <script lang="ts">
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
   import { getEncounterSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { CONSTANTS } from 'src/constants';
   import TidyTable from 'src/components/table-quadrone/TidyTable.svelte';
   import TidyTableHeaderRow from 'src/components/table-quadrone/TidyTableHeaderRow.svelte';
@@ -15,7 +15,7 @@
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import { TidyFlags } from 'src/foundry/TidyFlags';
-    import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   let context = $derived(getEncounterSheetQuadroneContext());
   let isBasicTheme = $derived(
@@ -36,9 +36,7 @@
   <!-- Placement -->
   {#if context.editable}
     <section class="combat-sidebar-section combat-placement">
-      <h4
-        class="font-label-medium bordered"
-      >
+      <h4 class="font-label-medium bordered">
         <i class="fa-solid fa-street-view"></i>
         {localize('SETTINGS.DND5E.ENCOUNTERS.EncounterPlacementBehavior.Name')}
       </h4>
@@ -128,7 +126,9 @@
           class="button button-add-placeholder"
           data-action="addNewPlaceholder"
           data-tooltip="TIDY5E.ENCOUNTER.Placeholder.Action.AddAtInitiative"
-          aria-label={localize('TIDY5E.ENCOUNTER.Placeholder.Action.AddAtInitiative')}
+          aria-label={localize(
+            'TIDY5E.ENCOUNTER.Placeholder.Action.AddAtInitiative',
+          )}
         >
           {localize('DND5E.None')}
         </button>
@@ -150,7 +150,9 @@
           onclick={() => context.sheet._browseAddNpc()}
         >
           <i class="fas fa-plus"></i>
-          {localize('TIDY5E.COMMON.Action.AddNamed', { name: localize('DND5E.Group.Member.one') })}
+          {localize('TIDY5E.COMMON.Action.AddNamed', {
+            name: localize('DND5E.Group.Member.one'),
+          })}
         </button>
       </div>
     {/if}
@@ -160,7 +162,7 @@
         {const visibleItemCount = $derived(section.combatants.length)}
 
         {const rowActionInfo = $derived(
-          RowActionRuntimeBase.getRowActionWidthInfo(
+          RowActionRuntime.getRowActionWidthInfo(
             section.combatants,
             (entry) => entry.rowActions,
             context.unlocked ? section.sectionActions : [],

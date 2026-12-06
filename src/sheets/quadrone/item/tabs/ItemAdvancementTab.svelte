@@ -9,7 +9,7 @@
   import TidyAdvancementTableRow from 'src/components/table-quadrone/TidyAdvancementTableRow.svelte';
   import { CONSTANTS } from 'src/constants';
   import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { observeResize } from 'src/features/resize-observation/attachments';
   import SectionActionsColumnHeader from '../columns/SectionActionsColumnHeader.svelte';
   import type { ItemAdvancementRowAction } from 'src/types/row-actions.types';
@@ -55,7 +55,7 @@
     )}
 
     {const rowActionInfo = $derived(
-      RowActionRuntimeBase.getRowActionWidthInfo(
+      RowActionRuntime.getRowActionWidthInfo(
         section.items,
         (_entry) => arrayWithMostActions,
         context.unlocked ? section.sectionActions : [],

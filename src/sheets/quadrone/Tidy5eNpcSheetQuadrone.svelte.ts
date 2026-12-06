@@ -37,10 +37,8 @@ import { isNil } from 'src/utils/data';
 import { ItemContext } from 'src/features/item/ItemContext';
 import SectionActions from 'src/features/sections/SectionActions';
 import { TidyHooks } from 'src/foundry/TidyHooks';
-import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
-import { SpellRowActionRuntime } from 'src/runtime/table-row-actions/SpellRowActionRuntime.svelte';
-import { FeatureRowActionRuntime } from 'src/runtime/table-row-actions/FeatureRowActionRuntime.svelte';
 import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export class Tidy5eNpcSheetQuadrone extends getTidy5eActorSheetQuadroneBase<NpcSheetQuadroneContext>(
   CONSTANTS.SHEET_TYPE_NPC,
@@ -355,21 +353,21 @@ export class Tidy5eNpcSheetQuadrone extends getTidy5eActorSheetQuadroneBase<NpcS
         }
 
         ctx.rowActions = Inventory.isItemInventoryType(item)
-          ? InventoryRowActionRuntime.getRowActions({
+          ? RowActionRuntime.getRowActions('inventory', {
               app: context.sheet,
               data: context,
               rowDocument: item,
               sheetDocument: context.document,
             })
           : item.type === CONSTANTS.ITEM_TYPE_SPELL
-            ? SpellRowActionRuntime.getRowActions({
+            ? RowActionRuntime.getRowActions('spell', {
                 app: context.sheet,
                 data: context,
                 rowDocument: item,
                 sheetDocument: context.document,
               })
             : item.type === CONSTANTS.ITEM_TYPE_FEAT
-              ? FeatureRowActionRuntime.getRowActions({
+              ? RowActionRuntime.getRowActions('feature', {
                   app: context.sheet,
                   data: context,
                   rowDocument: item,

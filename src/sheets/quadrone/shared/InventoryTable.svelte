@@ -8,7 +8,7 @@
   import type { ContainerItemContext, Item5e } from 'src/types/item.types';
   import type { InlineToggleService } from 'src/features/expand-collapse/InlineToggleService.svelte';
   import TidyItemTable from 'src/components/table-quadrone/TidyItemTable.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
@@ -44,7 +44,7 @@
   let containerToggleMap = $derived(inlineToggleService.map);
 
   const rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(
+    RowActionRuntime.getRowActionWidthInfo(
       section.items,
       (entry) => itemContext[entry.id]?.rowActions,
       context.unlocked ? section.sectionActions : [],

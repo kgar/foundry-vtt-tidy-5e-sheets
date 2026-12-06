@@ -31,8 +31,8 @@ import { getModifierData } from 'src/utils/formatting';
 import SectionActions from 'src/features/sections/SectionActions';
 import { FoundryAdapter } from 'src/foundry/foundry-adapter';
 import { SettingsProvider } from 'src/settings/settings.svelte';
-import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
 import { DisposablesRegistry } from 'src/features/resource-disposal/DisposablesRegistry';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export function getTidy5eMultiActorSheetQuadroneBase<
   TContext extends MultiActorQuadroneContext<any>,
@@ -115,7 +115,7 @@ export function getTidy5eMultiActorSheetQuadroneBase<
       let inventoryItems = Array.from(items).reduce(
         (inventoryItems: Item5e[], item: Item5e) => {
           const ctx = (context.itemContext[item.id] ??= {});
-          ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+          ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
             app: context.sheet,
             data: context,
             rowDocument: item,

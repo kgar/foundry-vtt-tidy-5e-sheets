@@ -24,7 +24,7 @@
   import { buildVehicleStatblockSections } from '../../../../settings/tab-options/VehicleStatblockTabOptions';
   import type { VehicleSheetQuadroneContext } from 'src/types/types';
   import SectionActionsColumnHeader from '../../item/columns/SectionActionsColumnHeader.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
@@ -281,7 +281,7 @@
 
         {#if section.show && !emptyAndShouldHide}
           {const rowActionInfo = $derived(
-            RowActionRuntimeBase.getRowActionWidthInfo(
+            RowActionRuntime.getRowActionWidthInfo(
               section.items,
               (entry) => context.itemContext[entry.id]?.rowActions,
               context.unlocked ? section.sectionActions : [],
@@ -384,7 +384,7 @@
         )}
         {#if showSection}
           {const rowActionInfo = $derived(
-            RowActionRuntimeBase.getRowActionWidthInfo(
+            RowActionRuntime.getRowActionWidthInfo(
               section.members,
               (entry) => entry.rowActions,
               context.unlocked ? section.sectionActions : [],

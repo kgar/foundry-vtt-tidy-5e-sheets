@@ -15,7 +15,7 @@
   import TidyItemTable from 'src/components/table-quadrone/TidyItemTable.svelte';
   import type { Item5e } from 'src/types/item.types';
   import type { ClassValue } from 'svelte/elements';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
@@ -88,7 +88,7 @@
   );
 
   const rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(
+    RowActionRuntime.getRowActionWidthInfo(
       section.items,
       (entry) => context.itemContext[entry.id]?.rowActions,
       context.unlocked ? section.sectionActions : [],

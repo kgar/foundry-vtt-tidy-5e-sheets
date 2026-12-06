@@ -11,7 +11,7 @@
   import { CONSTANTS } from 'src/constants';
   import { getTidyFacilityIcon } from 'src/features/facility/facility';
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSearchResultsContext } from 'src/features/search/search.svelte';
   import { getGroupSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
   import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
@@ -55,7 +55,7 @@
 
   // TODO: Context menu only for now. Should we surface anything else?
   let rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(orders, () => []),
+    RowActionRuntime.getRowActionWidthInfo(orders, () => []),
   );
 
   let hiddenColumns = $derived(

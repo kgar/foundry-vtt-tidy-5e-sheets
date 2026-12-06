@@ -5,7 +5,7 @@
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import { CONSTANTS } from 'src/constants';
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSearchResultsContext } from 'src/features/search/search.svelte';
   import { getGroupSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
   import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
@@ -13,7 +13,7 @@
   import BastionMemberRow from './BastionMemberRow.svelte';
   import OccupantSummaryTooltip from 'src/tooltips/OccupantSummaryTooltip.svelte';
   import { setContext } from 'svelte';
-    import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
     sectionsInlineWidth: number;
@@ -47,13 +47,12 @@
     show: true,
     dataset: {},
     sectionActions: [],
-    columns:
-      members[0]?.columns ?? ColumnRuntime.EMPTY_COLUMN_SPECS,
+    columns: members[0]?.columns ?? ColumnRuntime.EMPTY_COLUMN_SPECS,
   });
 
   // Member and facility rows each carry exactly one action: the context menu opener.
   let rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(members, () => []),
+    RowActionRuntime.getRowActionWidthInfo(members, () => []),
   );
 
   let hiddenColumns = $derived(
@@ -83,9 +82,8 @@
   );
 
   let showTable = $derived(
-    members.some((member) =>
-      searchResults.show(member.member.actor.uuid),
-    ) || !searchResults.isSearching,
+    members.some((member) => searchResults.show(member.member.actor.uuid)) ||
+      !searchResults.isSearching,
   );
 </script>
 
@@ -95,61 +93,61 @@
 />
 
 {#if showTable}
-<TidyTable
-  key={section.key}
-  class="bastion-facilities"
-  expandedOverride={searchResults.isSearching ? showTable : undefined}
->
-  {#snippet header()}
-    <TidyTableHeaderRow class={!isBasicTheme ? 'theme-dark' : ''}>
-      <TidyTableHeaderCell primary={true}>
-        <h3>
-          {localize(section.label)}
-          <span class="table-header-count">{facilityCount}</span>
-        </h3>
-      </TidyTableHeaderCell>
+  <TidyTable
+    key={section.key}
+    class="bastion-facilities"
+    expandedOverride={searchResults.isSearching ? showTable : undefined}
+  >
+    {#snippet header()}
+      <TidyTableHeaderRow class={!isBasicTheme ? 'theme-dark' : ''}>
+        <TidyTableHeaderCell primary={true}>
+          <h3>
+            {localize(section.label)}
+            <span class="table-header-count">{facilityCount}</span>
+          </h3>
+        </TidyTableHeaderCell>
 
-      <TidyTableCustomHeaderCells {context} {section} {hiddenColumns} />
+        <TidyTableCustomHeaderCells {context} {section} {hiddenColumns} />
 
-      <TidyTableHeaderCell
-        class="header-cell-actions"
-        columnWidth="{rowActionInfo.widthRems}rem"
-        data-tidy-column-key={CONSTANTS.COLUMN_KEY_ROW_ACTIONS}
-      />
-    </TidyTableHeaderRow>
-  {/snippet}
-  {#snippet body()}
-    {#each members as member (member.member.actor.uuid)}
-      <div
-        class={[
-          'tidy-table-bastion-row',
-          { hidden: !searchResults.show(member.member.actor.uuid) },
-        ]}
-      >
-        {const facilities = $derived(getFacilities(member))}
-
-        <BastionMemberRow
-          {member}
-          {hiddenColumns}
-          rowActionWidthRems={rowActionInfo.widthRems}
+        <TidyTableHeaderCell
+          class="header-cell-actions"
+          columnWidth="{rowActionInfo.widthRems}rem"
+          data-tidy-column-key={CONSTANTS.COLUMN_KEY_ROW_ACTIONS}
         />
+      </TidyTableHeaderRow>
+    {/snippet}
+    {#snippet body()}
+      {#each members as member (member.member.actor.uuid)}
+        <div
+          class={[
+            'tidy-table-bastion-row',
+            { hidden: !searchResults.show(member.member.actor.uuid) },
+          ]}
+        >
+          {const facilities = $derived(getFacilities(member))}
 
-        {#each facilities as chosen (chosen.id)}
-          <BastionFacilityRow
+          <BastionMemberRow
             {member}
-            {chosen}
             {hiddenColumns}
             rowActionWidthRems={rowActionInfo.widthRems}
           />
-        {/each}
 
-        {#if !facilities.length}
-          <div class="empty-state-container empty-state-description">
-            {localize('TIDY5E.BASTION.Group.Facilities.Empty')}
-          </div>
-        {/if}
-      </div>
-    {/each}
-  {/snippet}
-</TidyTable>
+          {#each facilities as chosen (chosen.id)}
+            <BastionFacilityRow
+              {member}
+              {chosen}
+              {hiddenColumns}
+              rowActionWidthRems={rowActionInfo.widthRems}
+            />
+          {/each}
+
+          {#if !facilities.length}
+            <div class="empty-state-container empty-state-description">
+              {localize('TIDY5E.BASTION.Group.Facilities.Empty')}
+            </div>
+          {/if}
+        </div>
+      {/each}
+    {/snippet}
+  </TidyTable>
 {/if}

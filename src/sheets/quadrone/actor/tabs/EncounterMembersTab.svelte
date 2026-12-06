@@ -5,7 +5,7 @@
   import TidyTableHeaderCell from 'src/components/table-quadrone/TidyTableHeaderCell.svelte';
   import TidyTableHeaderRow from 'src/components/table-quadrone/TidyTableHeaderRow.svelte';
   import { CONSTANTS } from 'src/constants';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import EncounterMemberNameCell from '../encounter-parts/EncounterMemberNameColumn.svelte';
   import MembersTabSidebar from '../encounter-parts/members-tab-sidebar/MembersTabSidebar.svelte';
   import EncounterXPBudgetBar from '../encounter-parts/EncounterXPBudgetBar.svelte';
@@ -18,7 +18,7 @@
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
-    import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   let context = $derived(getEncounterSheetQuadroneContext());
 
@@ -51,8 +51,9 @@
       <div class="difficulty-row flexrow">
         <div
           class="pill pill-medium flexshrink"
-          data-tooltip="{localize('TIDY5E.ENCOUNTER.Difficulty.Label')}: {context.difficulty
-            .label}"
+          data-tooltip="{localize(
+            'TIDY5E.ENCOUNTER.Difficulty.Label',
+          )}: {context.difficulty.label}"
         >
           {context.difficulty.label}
         </div>
@@ -72,7 +73,9 @@
           onclick={() => context.sheet._browseAddNpc()}
         >
           <i class="fas fa-plus"></i>
-          {localize('TIDY5E.COMMON.Action.AddNamed', { name: localize('DND5E.Group.Member.one') })}
+          {localize('TIDY5E.COMMON.Action.AddNamed', {
+            name: localize('DND5E.Group.Member.one'),
+          })}
         </button>
       </div>
     {/if}
@@ -82,7 +85,7 @@
         {const visibleItemCount = $derived(section.members.length)}
 
         {const rowActionInfo = $derived(
-          RowActionRuntimeBase.getRowActionWidthInfo(
+          RowActionRuntime.getRowActionWidthInfo(
             section.members,
             (entry) => entry.rowActions,
             context.unlocked ? section.sectionActions : [],

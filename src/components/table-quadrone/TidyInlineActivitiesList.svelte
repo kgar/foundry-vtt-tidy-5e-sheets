@@ -14,7 +14,7 @@
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import TidyTableHeaderRow from './TidyTableHeaderRow.svelte';
   import TidyTableHeaderCell from './TidyTableHeaderCell.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import RowActionsColumn from 'src/sheets/quadrone/item/columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from './parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from './parts/TidyTableCustomHeaderCells.svelte';
@@ -42,7 +42,7 @@
   });
 
   const rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(
+    RowActionRuntime.getRowActionWidthInfo(
       activities,
       (entry) => entry.rowActions,
     ),

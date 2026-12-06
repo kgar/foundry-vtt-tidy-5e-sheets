@@ -22,7 +22,7 @@
   import { setContext } from 'svelte';
   import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
   import { observeResize } from 'src/features/resize-observation/attachments';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
@@ -103,7 +103,7 @@
       )}
       {#if showSection}
         {const rowActionInfo = $derived(
-          RowActionRuntimeBase.getRowActionWidthInfo(
+          RowActionRuntime.getRowActionWidthInfo(
             section.members,
             (entry) => entry.rowActions,
             context.unlocked ? section.sectionActions : [],

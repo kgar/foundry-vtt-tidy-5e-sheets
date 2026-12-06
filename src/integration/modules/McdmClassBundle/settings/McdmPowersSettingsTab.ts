@@ -12,8 +12,8 @@ import { ItemUtils } from 'src/utils/ItemUtils';
 import SectionActions from 'src/features/sections/SectionActions';
 import { MCDM_CLASS_BUNDLE_CONSTANTS } from '../McdmClassBundleConstants';
 import type { PowersSection } from '../McdmClassBundle';
-import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
 import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export function buildMcdmPowersSections(
   context: ActorSheetQuadroneContext,
@@ -30,7 +30,7 @@ export function buildMcdmPowersSections(
 
   for (const power of allPowers) {
     const ctx = (context.itemContext[power.id] ??= {});
-    ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+    ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
       app: context.sheet,
       data: context,
       rowDocument: power,

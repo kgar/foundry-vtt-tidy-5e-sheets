@@ -47,9 +47,8 @@ import {
 import { CombatantSettings } from 'src/features/combat/CombatantSettings';
 import { Inventory } from 'src/features/sections/Inventory';
 import type { Item5e } from 'src/types/item.types';
-import { EncounterMemberRowActionRuntime } from 'src/runtime/table-row-actions/EncounterMemberRowActions.svelte';
-import { EncounterCombatantMemberRowActionRuntime } from 'src/runtime/table-row-actions/EncounterCombatantRowActionRuntime.svelte';
 import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBase<EncounterSheetQuadroneContext>(
   CONSTANTS.SHEET_TYPE_ENCOUNTER,
@@ -322,7 +321,7 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
           includeInCombat: combatantSettings.include,
           visible: combatantSettings.visible,
           type: 'member',
-          rowActions: EncounterMemberRowActionRuntime.getRowActions({
+          rowActions: RowActionRuntime.getRowActions('encounterMember', {
             app: context.sheet,
             data: context,
             rowDocument: actor,
@@ -335,7 +334,7 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
         const memberCombatantContext: EncounterMemberCombatantQuadroneContext =
           {
             ...memberContext,
-            rowActions: EncounterCombatantMemberRowActionRuntime.getRowActions({
+            rowActions: RowActionRuntime.getRowActions('encounterCombatant', {
               app: context.sheet,
               data: context,
               rowDocument: actor,
@@ -363,7 +362,7 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
           includeInCombat: combatantSettings.include,
           name: placeholder.name,
           visible: combatantSettings.visible,
-          rowActions: EncounterCombatantMemberRowActionRuntime.getRowActions({
+          rowActions: RowActionRuntime.getRowActions('encounterCombatant', {
             app: context.sheet,
             data: context,
             sheetDocument: context.document,

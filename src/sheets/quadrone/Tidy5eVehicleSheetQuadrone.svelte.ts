@@ -35,16 +35,10 @@ import { SheetSections } from 'src/features/sections/SheetSections';
 import SectionActions from 'src/features/sections/SectionActions';
 import type { CrewArea5e } from 'src/foundry/foundry.types';
 import { isNil } from 'src/utils/data';
-import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
-import { FeatureRowActionRuntime } from 'src/runtime/table-row-actions/FeatureRowActionRuntime.svelte';
-import { SpellRowActionRuntime } from 'src/runtime/table-row-actions/SpellRowActionRuntime.svelte';
-import { DraftAnimalMemberRowActionRuntime } from 'src/runtime/table-row-actions/DraftAnimalRowActions.svelte';
-import { PassengerRowActionRuntime } from 'src/runtime/table-row-actions/PassengerRowActionRuntime.svelte';
-import { UnassignedCrewMemberRowActionRuntime } from 'src/runtime/table-row-actions/UnassignedCrewRowActionRuntime.svelte';
-import { AssignedCrewMemberRowActionRuntime } from 'src/runtime/table-row-actions/AssignedCrewRowActionRuntime.svelte';
 import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 import { TidyFlags } from 'src/foundry/TidyFlags';
 import * as VehicleCrew from 'src/features/vehicle/VehicleCrew';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 const localize = FoundryAdapter.localize;
 
@@ -396,7 +390,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
             subtitle: this._getSubtitle(actor),
             quantity: 1,
             name: actor.name,
-            rowActions: DraftAnimalMemberRowActionRuntime.getRowActions({
+            rowActions: RowActionRuntime.getRowActions('vehicleDraftAnimal', {
               app: context.sheet,
               data: context,
               rowDocument: actor,
@@ -484,7 +478,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           actor,
           subtitle: this._getSubtitle(actor),
           quantity: groups[uuid],
-          rowActions: PassengerRowActionRuntime.getRowActions({
+          rowActions: RowActionRuntime.getRowActions('vehiclePassenger', {
             app: context.sheet,
             data: context,
             rowDocument: actor,
@@ -648,7 +642,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
 
       // partition to section
       if (itemIsInventoryType && !item.system.isMountable) {
-        ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -675,7 +669,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
         item.type === CONSTANTS.ITEM_TYPE_SPELL &&
         item.system.linkedActivity
       ) {
-        ctx.rowActions = SpellRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('spell', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -694,7 +688,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           spells[CONSTANTS.ITEM_TYPE_SPELL].items.push(item);
         }
       } else if (itemIsInventoryType) {
-        ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -717,7 +711,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           },
         });
       } else if (item.type === CONSTANTS.ITEM_TYPE_FEAT) {
-        ctx.rowActions = FeatureRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('feature', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -1463,7 +1457,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
             cr,
             subtitle,
             assignedTo: item,
-            rowActions: AssignedCrewMemberRowActionRuntime.getRowActions({
+            rowActions: RowActionRuntime.getRowActions('vehicleAssignedCrew', {
               app: context.sheet,
               data: context,
               rowDocument: actor,
@@ -1479,7 +1473,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           actor,
           cr,
           subtitle,
-          rowActions: UnassignedCrewMemberRowActionRuntime.getRowActions({
+          rowActions: RowActionRuntime.getRowActions('vehicleUnassignedCrew', {
             app: context.sheet,
             data: context,
             rowDocument: actor,

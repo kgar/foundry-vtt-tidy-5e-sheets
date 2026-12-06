@@ -14,7 +14,7 @@
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import type { ItemSheetQuadroneContext } from 'src/types/item.types';
   import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import EffectActionsColumnHeader from '../item/columns/EffectActionsColumnHeader.svelte';
   import RowActionsColumn from '../item/columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
@@ -58,7 +58,7 @@
 {#each sections as section (section.key)}
   {#if section.show}
     {const rowActionInfo = $derived(
-      RowActionRuntimeBase.getRowActionWidthInfo(
+      RowActionRuntime.getRowActionWidthInfo(
         section.effects,
         (entry) => getLongestRowActionsFromNestedEffects(entry),
         context.unlocked ? section.sectionActions : [],

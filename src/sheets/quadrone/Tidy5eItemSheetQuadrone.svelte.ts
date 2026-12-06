@@ -44,8 +44,6 @@ import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
 import type { ThemeSettingsV3 } from 'src/theme/theme-quadrone.types';
 import SectionActions from 'src/features/sections/SectionActions';
 import type { Activity5e } from 'src/foundry/dnd5e.types';
-import { EffectRowActionRuntime } from 'src/runtime/table-row-actions/EffectRowActionRuntime.svelte';
-import { ItemAdvancementMemberRowActionRuntime } from 'src/runtime/table-row-actions/ItemAdvancementRowActions.svelte';
 import * as Bastions from 'src/features/facility/Bastion';
 import * as VehicleCrew from 'src/features/vehicle/VehicleCrew';
 import { error } from 'src/utils/logging';
@@ -55,6 +53,7 @@ import type { EnrichmentOptions } from 'src/foundry/foundry.types';
 import type { DropEffectValue } from 'src/mixins/DragAndDropBaseMixin';
 import { SettingsProvider } from 'src/settings/settings.svelte';
 import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin<
   DocumentSheetApplicationConfiguration | undefined,
@@ -762,7 +761,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
               hasTooltip: true,
               effect: effect,
               riders: [],
-              rowActions: EffectRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('effect', {
                 app: context.document.sheet,
                 data: {
                   owner: effect.isOwner,
@@ -891,7 +890,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
               tags: this._getItemAdvancementTags(a, unlocked),
               classes: [a.icon?.endsWith('.svg') ? 'svg' : ''].filterJoin(' '),
               summary: '',
-              rowActions: ItemAdvancementMemberRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('itemAdvancement', {
                 app: this,
                 data: {
                   unlocked,
@@ -938,7 +937,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
               classes: [
                 advancement.img?.endsWith('.svg') ? 'svg' : '',
               ].filterJoin(' '),
-              rowActions: ItemAdvancementMemberRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('itemAdvancement', {
                 app: this,
                 data: {
                   unlocked,

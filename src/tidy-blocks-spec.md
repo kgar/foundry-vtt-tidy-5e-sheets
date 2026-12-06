@@ -6,22 +6,18 @@ Yes, we are straight up adopting Notion's terminology. It is a great concept, so
 
 > Losing domains: realistically, domains from the TypeScript angle only help me within Tidy to ensure I have type safety, and that's honestly ok. Instead of doing domains, columns should be a flat object of column IDs to column specs. For the built-in CONFIG.TIDY5E, I can simply include the props and their types in the type definition and call it a day. The strong typing is just for avoiding mistakes with passing props internally in tidy.
 
-- [ ] Colocate rowActions into its own CONFIG with entries and partitions.
-- [ ] Simplify CONFIG.TIDY5E.columns.entries and CONFIG.TIDY5E.rowActions to be completely flat; this means the end of domains.
-  - [ ] features - consolidate duplicates that can be lightly customized during partitioning.
 - [ ] Is it time to set up the Column Registration API and runtime?
 - [ ] Set up WoW plugin.
-- [ ] Revamp CONFIG.TIDY5E features so that features are top level with props for `entries` and (if needed) `partitioning`. `entries` has a flat map of ID to payload, and `partitioning` has whatever partition scheme is in use.
 - [ ] Implement custom tab footer rendering
   - [ ] Find all locations where it should go
   - [ ] Create a component to rendering all relevant entries
 - [ ] Implement TableBlock component
-- [ ] Design the CONFIG.TIDY5E.features.blocks types
-  - features.blocks is the place where uniquely-identified block definitions, not just the generic available blocks, are kept. Expect to see lots of random IDs for keys, whereas type is "table" for all of them, for example. Blocks are put here so they can be partitioned to 1 or more places in partitions.blocks.
+- [ ] Design the CONFIG.TIDY5E.blocks.entries types
+  - `CONFIG.TIDY5E.blocks.entries` is the place where uniquely-identified block definitions, not just the generic available blocks, are kept. Expect to see lots of random IDs for keys, whereas type is "table" for all of them, for example. Blocks are put here so they can be partitioned to 1 or more places in partitions.blocks.
   - [ ] TableBlock, type: "table"
-- [ ] Design the CONFIG.TIDY5E.partitions.blocks types
+- [ ] Design the CONFIG.TIDY5E.blocks.partitions types
   - [ ] Document Name, Document Type, Tab ID, Array of block IDs
-- [ ] Generate CONFIG.TIDY5E.features.blocks from the API - consider using the lazy approach in stretch goals
+- [ ] Generate CONFIG.TIDY5E.blocks.entries from the API - consider using the lazy approach in stretch goals
   - 💡 A block is validated at this stage
 - [ ] Generate CONFIG.TIDY5E.blocks.partitions from the API - consider using the lazy approach in stretch goals
 - [ ] Regenerate (or invalidate) these generated configs when new blocks are registered.

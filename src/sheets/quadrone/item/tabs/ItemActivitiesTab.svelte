@@ -8,7 +8,7 @@
   import TidyTableHeaderCell from 'src/components/table-quadrone/TidyTableHeaderCell.svelte';
   import TidyActivityTableRow from 'src/components/table-quadrone/TidyActivityTableRow.svelte';
   import TidyTableCell from 'src/components/table-quadrone/TidyTableCell.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
   import { observeResize } from 'src/features/resize-observation/attachments';
   import SectionActionsColumnHeader from '../columns/SectionActionsColumnHeader.svelte';
@@ -41,7 +41,7 @@
   <div {@attach observeResize(onResize)}>
     {#each context.activities as section (section.key)}
       {const rowActionInfo = $derived(
-        RowActionRuntimeBase.getRowActionWidthInfo(
+        RowActionRuntime.getRowActionWidthInfo(
           section.activities,
           (entry) => entry.rowActions,
           context.unlocked ? section.sectionActions : [],

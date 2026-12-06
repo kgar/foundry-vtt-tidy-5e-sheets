@@ -56,15 +56,13 @@ Hooks.once('init', () => {
     components: registry.getRegistryComponents(),
     description:
       'Version Alpha: Work in progress. Expect API breakage while development on this configuration object continues.',
-    features: {
-      rowActions: registry.getRowActionsRegistry(),
-    },
     item: {
       toggles: {},
       descriptions: {},
     },
-    partitions: {
-      rowActions: registry.getRowActionPartitions(),
+    rowActions: {
+      entries: registry.getRowActionsRegistry(),
+      partitions: registry.getRowActionPartitions(),
     },
     get tabFooterActions() {
       return TabFooterActionsRuntime.lazyConfigurationTabFooterAction.value;

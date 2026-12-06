@@ -52,11 +52,9 @@ import {
 } from 'src/features/actions/actions.svelte';
 import { TidyHooks } from 'src/foundry/TidyHooks';
 import { arrayTransfer } from 'src/utils/array';
-import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
-import { FeatureRowActionRuntime } from 'src/runtime/table-row-actions/FeatureRowActionRuntime.svelte';
-import { SpellRowActionRuntime } from 'src/runtime/table-row-actions/SpellRowActionRuntime.svelte';
 import { Tooltip } from 'src/tooltips/Tooltip';
 import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export class Tidy5eCharacterSheetQuadrone extends getTidy5eActorSheetQuadroneBase<CharacterSheetQuadroneContext>(
   CONSTANTS.SHEET_TYPE_CHARACTER,
@@ -782,7 +780,7 @@ export class Tidy5eCharacterSheetQuadrone extends getTidy5eActorSheetQuadroneBas
           } else {
             // TODO: Find a cleaner way to handle all tabled documents' row actions.
             // Contained items get row actions like any other item
-            ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+            ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
               app: context.sheet,
               data: {
                 editable: context.editable,
@@ -816,7 +814,7 @@ export class Tidy5eCharacterSheetQuadrone extends getTidy5eActorSheetQuadroneBas
     for (const item of items) {
       const ctx = (context.itemContext[item.id] ??= {});
 
-      ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+      ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
         app: context.sheet,
         data: {
           editable: context.editable,
@@ -869,7 +867,7 @@ export class Tidy5eCharacterSheetQuadrone extends getTidy5eActorSheetQuadroneBas
     // TODO: Avoid having to loop over items again.
     for (const item of spells) {
       const ctx = (context.itemContext[item.id] ??= {});
-      ctx.rowActions = SpellRowActionRuntime.getRowActions({
+      ctx.rowActions = RowActionRuntime.getRowActions('spell', {
         app: context.sheet,
         data: {
           editable: context.editable,
@@ -913,7 +911,7 @@ export class Tidy5eCharacterSheetQuadrone extends getTidy5eActorSheetQuadroneBas
     // TODO: Avoid having to loop over items again.
     for (const item of feats) {
       const ctx = (context.itemContext[item.id] ??= {});
-      ctx.rowActions = FeatureRowActionRuntime.getRowActions({
+      ctx.rowActions = RowActionRuntime.getRowActions('feature', {
         app: context.sheet,
         data: {
           editable: context.editable,

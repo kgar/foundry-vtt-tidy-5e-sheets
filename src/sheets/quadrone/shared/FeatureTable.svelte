@@ -2,7 +2,7 @@
   import TidyItemTable from 'src/components/table-quadrone/TidyItemTable.svelte';
   import { CONSTANTS } from 'src/constants';
   import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import type {
     Actor5e,
@@ -36,7 +36,7 @@
     );
 
   const rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(
+    RowActionRuntime.getRowActionWidthInfo(
       section.items,
       (entry) => context.itemContext[entry.id]?.rowActions,
       context.unlocked ? section.sectionActions : [],

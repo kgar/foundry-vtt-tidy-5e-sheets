@@ -11,8 +11,8 @@ import type {
 } from 'src/types/types';
 import { SettingsProvider } from 'src/settings/settings.svelte';
 import { CONSTANTS } from 'src/constants';
-import { EffectRowActionRuntime } from 'src/runtime/table-row-actions/EffectRowActionRuntime.svelte';
 import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export class ConditionsAndEffects {
   static async getConditionsAndEffectsForActor(
@@ -173,7 +173,7 @@ export class ConditionsAndEffects {
               uuid: effect.uuid,
               effect: effect,
               riders: [],
-              rowActions: EffectRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('effect', {
                 app: context.document.sheet,
                 data: {
                   owner: effect.isOwner,
@@ -244,7 +244,7 @@ export class ConditionsAndEffects {
               uuid: effect.uuid,
               effect: effect,
               riders: [],
-              rowActions: EffectRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('effect', {
                 app: context.document.sheet,
                 data: {
                   owner: effect.isOwner,
