@@ -1,13 +1,11 @@
 <script lang="ts">
   import { CONSTANTS } from 'src/constants';
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
+  import { getThemePreview } from 'src/settings/editors/shared/theme-setting-functions';
   import {
-    getAppliesToSegments,
-    getThemePreview,
-  } from 'src/settings/editors/shared/theme-setting-functions';
-  import type {
-    WorldThemeSettingEntry,
-    WorldThemesSettingsEditor,
+    getThemeSummarySegments,
+    type WorldThemeSettingEntry,
+    type WorldThemesSettingsEditor,
   } from 'src/settings/editors/world-themes-settings-editor.svelte';
 
   type Props = {
@@ -213,7 +211,7 @@
     <span class="world-theme-card-text">
       <span class="world-theme-card-name">{theme.name}</span>
       <div class="world-theme-card-applies-to">
-        {#each getAppliesToSegments(app.documentTypeTree, theme) as segment}
+        {#each getThemeSummarySegments(app.documentTypeTree, theme) as segment}
           <span>{segment}</span>
           <div class="divider-dot"></div>
         {/each}

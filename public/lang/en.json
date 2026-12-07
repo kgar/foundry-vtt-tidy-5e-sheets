@@ -158,7 +158,23 @@
         "SomeSheets": {
           "one": "{count} {document} sheet ({types})",
           "other": "{count} {document} sheets ({types})"
-        }
+        },
+        "InFolder": "in {folder}",
+        "ThemeModeOnly": {
+          "light": "light mode only",
+          "dark": "dark mode only"
+        },
+        "ImportedOnly": "imported only",
+        "AllCompendia": "all compendiums",
+        "Compendia": {
+          "one": "{count} compendium",
+          "other": "{count} compendiums"
+        },
+        "ImportedAndCompendia": {
+          "one": "imported and {count} compendium",
+          "other": "imported and {count} compendiums"
+        },
+        "AdvancedFilterApplied": "advanced filters applied"
       },
       "AddCompendium": "Add a compendium…",
       "Compendia": "Compendia",

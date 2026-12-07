@@ -61,7 +61,12 @@
               <input
                 type="checkbox"
                 checked={selected.includes(type.value)}
-                onchange={() => app.toggleType(node, type.value)}
+                onchange={(event) => {
+                  app.toggleType(node, type.value);
+
+                  // Restore the box if the toggle was refused; a real change re-renders.
+                  event.currentTarget.checked = selected.includes(type.value);
+                }}
               />
               {type.text}
             </label>
