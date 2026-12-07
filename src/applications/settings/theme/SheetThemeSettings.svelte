@@ -81,7 +81,9 @@
     </h2>
     <button type="button" class="button flexshrink" onclick={applyPreset}>
       <i class="fa-solid fa-sliders"></i>
-      {localize('TIDY5E.SETTINGS.Theme.Action.ApplyPreset')}
+      {localize('TIDY5E.COMMON.Action.ApplyNamed', {
+        name: localize('TIDY5E.COMMON.Preset.Label'),
+      })}
     </button>
     <ImportButton
       onfilechanged={async (file) => {
@@ -106,7 +108,7 @@
         })}
     >
       <i class="fa-solid fa-file-export"></i>
-      {localize('TIDY5E.SETTINGS.Theme.Action.Export')}
+      {localize('TIDY5E.COMMON.Action.Export')}
     </button>
   </div>
 

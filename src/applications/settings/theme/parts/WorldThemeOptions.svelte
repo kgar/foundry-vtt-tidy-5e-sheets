@@ -12,7 +12,7 @@
 </script>
 
 <h2 class="world-theme-list-header">
-  {localize('TIDY5E.COMMON.Theme.Options')}
+  {localize('TIDY5E.SETTINGS.Theme.Options')}
 </h2>
 <div class="form-group">
   <label for="apply-theme-to-embedded-documents">

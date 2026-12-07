@@ -29,11 +29,15 @@
   const tabs: TabStripInfo[] = [
     {
       id: 'theme',
-      title: 'TIDY5E.COMMON.Theme.Configure',
+      title: FoundryAdapter.localize('TIDY5E.COMMON.Action.ConfigureNamed', {
+        name: FoundryAdapter.localize('TIDY5E.COMMON.Theme.Label'),
+      }),
     },
     {
       id: 'filter',
-      title: 'TIDY5E.COMMON.Theme.ConfigureFilters',
+      title: FoundryAdapter.localize('TIDY5E.COMMON.Action.ConfigureNamed', {
+        name: FoundryAdapter.localize('TIDY5E.FILTER.Title'),
+      }),
     },
   ];
 
@@ -64,49 +68,54 @@
 </script>
 
 {#if selectedTheme}
-  <div class="world-theme-detail-actions">
-    <button
-      type="button"
-      class="button"
-      onclick={() => app.duplicate(selectedTheme)}
-    >
-      <i class="fa-solid fa-copy"></i>
-      {localize('DND5E.ContextMenuActionDuplicate')}
-    </button>
-    <button
-      type="button"
-      class="button"
-      onclick={() => app.import(selectedTheme)}
-    >
-      <i class="fa-solid fa-file-import"></i>
-      {localize('TIDY5E.SETTINGS.Theme.Action.Import')}
-    </button>
-    <button
-      type="button"
-      class="button"
-      onclick={() => app.export(selectedTheme)}
-    >
-      <i class="fa-solid fa-file-export"></i>
-      {localize('TIDY5E.SETTINGS.Theme.Action.Export')}
-    </button>
-    <button
-      type="button"
-      class="button"
-      onclick={() => {
-        if (selectedTheme) {
-          app.deleteTheme(selectedTheme.id);
-        }
-      }}
-    >
-      <i class="fa-solid fa-trash"></i>
-      {localize('TIDY5E.COMMON.Theme.Delete')}
-    </button>
+  <div class="flexrow">
+    <h2 class="world-theme-detail-name">{selectedTheme.name}</h2>
+    <div class="world-theme-detail-actions">
+      <button
+        type="button"
+        class="button"
+        onclick={() => app.duplicate(selectedTheme)}
+      >
+        <i class="fa-solid fa-copy"></i>
+        {localize('DND5E.ContextMenuActionDuplicate')}
+      </button>
+      <button
+        type="button"
+        class="button"
+        onclick={() => app.import(selectedTheme)}
+      >
+        <i class="fa-solid fa-file-import"></i>
+        {localize('TIDY5E.COMMON.Action.Import')}
+      </button>
+      <button
+        type="button"
+        class="button"
+        onclick={() => app.export(selectedTheme)}
+      >
+        <i class="fa-solid fa-file-export"></i>
+        {localize('TIDY5E.COMMON.Action.Export')}
+      </button>
+      <button
+        type="button"
+        class="button"
+        onclick={() => {
+          if (selectedTheme) {
+            app.deleteTheme(selectedTheme.id);
+          }
+        }}
+      >
+        <i class="fa-solid fa-trash"></i>
+        {localize('TIDY5E.COMMON.Action.DeleteNamed', {
+          name: localize('TIDY5E.COMMON.Theme.Label'),
+        })}
+      </button>
+    </div>
   </div>
   <div class="theme-identity-fields">
     {#if !selectedTheme.isWorldDefault}
       <div class="form-group">
         <label for="{appId}-theme-name">
-          {localize('TIDY5E.COMMON.Theme.Name')}
+          {localize('TIDY5E.SETTINGS.Theme.Name')}
         </label>
         <div class="form-fields">
           <input
@@ -119,7 +128,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label>{localize('TIDY5E.COMMON.Theme.AppliesTo')}</label>
+        <label>{localize('TIDY5E.SETTINGS.Theme.AppliesTo')}</label>
         <div class="form-fields">
           <span class="theme-applies-to-summary">
             {#each appliesTo as segment, i}{#if i > 0}<div

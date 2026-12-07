@@ -241,7 +241,7 @@ export function getThemeSummarySegments(
   tree: ThemeDocumentNameNode[],
   entry: WorldThemeSettingEntry,
 ): string[] {
-  const key = 'TIDY5E.COMMON.Theme.Summary';
+  const key = 'TIDY5E.SETTINGS.Theme.Summary';
   const filter = parseFilter(entry.filter);
   const segments = getAppliesToSegments(tree, entry);
 
@@ -441,8 +441,10 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
         .toSorted((a, b) => a.label.localeCompare(b.label));
 
       const selectedId = await TidyDialog.chooseOne({
-        title: 'TIDY5E.COMMON.Theme.ChooseAPreset.Title',
-        message: 'TIDY5E.COMMON.Theme.ChooseAPreset.Content',
+        title: FoundryAdapter.localize('TIDY5E.COMMON.Action.ChooseNamed', {
+          name: FoundryAdapter.localize('TIDY5E.COMMON.Preset.Label'),
+        }),
+        message: 'TIDY5E.SETTINGS.Theme.PresetHint',
         options,
       });
 
@@ -460,7 +462,9 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
       const entry: WorldThemeSettingEntry = {
         filterMode: 'basic',
         id: settingId,
-        name: FoundryAdapter.localize('TIDY5E.COMMON.Theme.NewTheme'),
+        name: FoundryAdapter.localize('TIDY5E.COMMON.Action.NewNamed', {
+          name: FoundryAdapter.localize('TIDY5E.COMMON.Theme.Label'),
+        }),
         isWorldDefault: false,
         settings: Theme.getDefaultThemeSettings(),
         sort: maxSort + 1,
@@ -568,8 +572,12 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
         themes.length === 1
           ? themes
           : await TidyDialog.chooseMultiple({
-              title: 'TIDY5E.SETTINGS.Theme.Action.ImportBundle',
-              message: 'TIDY5E.SETTINGS.Theme.Action.SelectToImport',
+              title: FoundryAdapter.localize(
+                'TIDY5E.COMMON.Action.ImportMultiple',
+              ),
+              message: FoundryAdapter.localize(
+                'TIDY5E.SETTINGS.Theme.ImportThemesLabel',
+              ),
               options: themes.map((theme) => ({
                 label: theme.name,
                 value: theme,
@@ -619,8 +627,10 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
       const themes = this.value.settings.map(mapThemeForExport);
 
       const toExport = await TidyDialog.chooseMultiple({
-        title: 'TIDY5E.SETTINGS.Theme.Action.ExportBundle',
-        message: 'TIDY5E.SETTINGS.Theme.Action.SelectToExport',
+        title: FoundryAdapter.localize('TIDY5E.COMMON.Action.ExportMultiple'),
+        message: FoundryAdapter.localize(
+          'TIDY5E.SETTINGS.Theme.ExportThemesLabel',
+        ),
         options: themes.map((theme) => ({
           label: theme.name,
           value: theme,
@@ -667,10 +677,10 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
         const proceed = await foundry.applications.api.DialogV2.confirm({
           window: {
             title: FoundryAdapter.localize(
-              'TIDY5E.COMMON.Theme.BasicFilterConfirmTitle',
+              'TIDY5E.SETTINGS.Theme.BasicFilterConfirmTitle',
             ),
           },
-          content: `<p>${FoundryAdapter.localize('TIDY5E.COMMON.Theme.BasicFilterConfirmText')}</p>`,
+          content: `<p>${FoundryAdapter.localize('TIDY5E.SETTINGS.Theme.BasicFilterConfirmText')}</p>`,
         });
 
         if (!proceed) {

@@ -161,14 +161,14 @@ export function getAppliesToSegments(
 
     if (selected.length === node.types.length) {
       return localizeCount(
-        'TIDY5E.COMMON.Theme.Summary.AllSheets',
+        'TIDY5E.SETTINGS.Theme.Summary.AllSheets',
         node.types.length,
         { document: node.label },
       );
     }
 
     return localizeCount(
-      'TIDY5E.COMMON.Theme.Summary.SomeSheets',
+      'TIDY5E.SETTINGS.Theme.Summary.SomeSheets',
       selected.length,
       {
         document: node.label,
