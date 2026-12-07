@@ -2,6 +2,7 @@ import type {
   CustomContentInjectParams,
   OnContentReadyParams,
   OnRenderParams,
+  RegisteredColumn,
   RegisteredTabFooterAction,
   RenderScheme,
 } from 'src/api/api.types';
@@ -217,3 +218,6 @@ export type ContainerContentsRowActionsContext = {
 
 // TODO: Refine this type as needed.
 export type ConfiguredTabFooterAction = RegisteredTabFooterAction;
+
+// TODO: Refine this type as needed.
+export type ConfiguredColumn = RegisteredColumn;

@@ -597,7 +597,7 @@ export type TabEnabledCallbackFunctionOverrideOptions = {
 };
 
 // TODO: Document Tab Footer Action API types
-export type TabFooterActionPartitions = {
+export type TabFooterActionRegistrationTarget = {
   documentNames: string[];
   documentTypes: string[];
   tabIds: string[];
@@ -637,12 +637,28 @@ export type RegisteredTabFooterAction = {
 };
 
 export type ApiTabFooterActionRegistration = {
-  target: Partial<TabFooterActionPartitions>;
+  target: Partial<TabFooterActionRegistrationTarget>;
   definition: RegisteredTabFooterAction | RegisteredTabFooterAction[];
   overwrite?: boolean;
 };
 
 export type TabFooterActionRegistration = {
-  target: TabFooterActionPartitions;
+  target: TabFooterActionRegistrationTarget;
   definition: RegisteredTabFooterAction;
 };
+
+export type ColumnRegistrationTarget = {
+documentNames: string[];
+  documentTypes: string[];
+  tabIds: string[];
+  sectionKeys?: string[];
+}
+
+export type RegisteredColumn = {
+
+}
+
+export type ColumnRegistration = {
+  target: ColumnRegistrationTarget;
+  definition: RegisteredColumn;
+}
