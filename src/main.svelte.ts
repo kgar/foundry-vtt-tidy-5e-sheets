@@ -56,13 +56,6 @@ Hooks.once('init', () => {
       entries: registry.getColumnsRegistry(),
       partitions: registry.getColumnPartitions(),
     },
-    get blocks() {
-      return TidyBlockRuntime.lazyConfiguredBlocks.value;
-    },
-    columns: {
-      entries: registry.getColumnsRegistry(),
-      partitions: registry.getColumnPartitions(),
-    },
     components: registry.getRegistryComponents(),
     description:
       'Version Alpha: Work in progress. Expect API breakage while development on this configuration object continues.',
@@ -76,13 +69,6 @@ Hooks.once('init', () => {
     },
     get tabFooterActions() {
       return TabFooterActionsRuntime.lazyConfigurationTabFooterAction.value;
-    },
-    symbols: SYMBOLS,
-    get worldThemes() {
-      return Theme.lazyConfiguredWorldThemes.value;
-    },
-    get worldThemeDefault() {
-      return Theme.lazyConfiguredWorldDefaultTheme.value;
     },
     symbols: SYMBOLS,
     get worldThemes() {

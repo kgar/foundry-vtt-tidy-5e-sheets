@@ -45,7 +45,7 @@
     {subtitle}
     useTooltip={!favorite.reference}
   />
-  <div class="">
+  <div>
     <span class="primary">
       {#if concealed}
         <span class="value color-text-lightest">{localize('TIDY5E.COMMON.Unidentified.Placeholder')}</span>

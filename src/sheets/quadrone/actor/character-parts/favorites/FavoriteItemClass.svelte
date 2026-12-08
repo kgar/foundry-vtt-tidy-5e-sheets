@@ -40,7 +40,7 @@
     useTooltip={!favorite.reference}
   />
   {#if value}
-    <div class="">
+    <div>
       <span class="primary">
         <span class="value font-data-medium color-text-default">
           {value}
