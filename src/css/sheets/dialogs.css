@@ -510,6 +510,17 @@
           opacity: 0.4;
         }
 
+        &::after {
+          background: linear-gradient(to bottom, rgba(159, 146, 117, 0.20), rgba(91, 78, 49, 0.65));
+          mix-blend-mode: color-burn;
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          width: 100%;
+          height: 100%;
+        }
+
         .world-theme-card-applies-to {
           color: var(--t5e-theme-color-foreground-diminished);
         }
