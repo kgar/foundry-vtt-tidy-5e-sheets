@@ -26,7 +26,7 @@
 </script>
 
 <div class="form-group stacked">
-  <label>{localize('TIDY5E.COMMON.Theme.SheetTypes')}</label>
+  <label>{localize('TIDY5E.SETTINGS.Theme.SheetTypes')}</label>
   <div class="form-fields theme-sheet-type-tree">
     {#each app.documentTypeTree as node (node.documentName)}
       {@const selected = getSelectedDocumentTypes(node, selectedTheme)}
@@ -61,7 +61,12 @@
               <input
                 type="checkbox"
                 checked={selected.includes(type.value)}
-                onchange={() => app.toggleType(node, type.value)}
+                onchange={(event) => {
+                  app.toggleType(node, type.value);
+
+                  // Restore the box if the toggle was refused; a real change re-renders.
+                  event.currentTarget.checked = selected.includes(type.value);
+                }}
               />
               {type.text}
             </label>
@@ -80,7 +85,7 @@
   {#if selectedTheme.filterMode === 'basic'}
     <div class="form-group">
       <label for="{idPrefix}-folder"
-        >{localize('TIDY5E.COMMON.Theme.Folder')}</label
+        >{localize('TIDY5E.SETTINGS.Theme.Folder')}</label
       >
       <div class="form-fields">
         <input
@@ -90,11 +95,11 @@
           onchange={app.applyBasicFilters}
         />
       </div>
-      <p class="hint">{localize('TIDY5E.COMMON.Theme.FolderHint')}</p>
+      <p class="hint">{localize('TIDY5E.SETTINGS.Theme.FolderHint')}</p>
     </div>
     <div class="form-group">
       <label for="{idPrefix}-compendium-only">
-        {localize('TIDY5E.COMMON.Theme.CompendiumOnly')}
+        {localize('TIDY5E.SETTINGS.Theme.CompendiumOnly')}
       </label>
       <div class="form-fields">
         <input
@@ -107,11 +112,11 @@
           }}
         />
       </div>
-      <p class="hint">{localize('TIDY5E.COMMON.Theme.CompendiumHint')}</p>
+      <p class="hint">{localize('TIDY5E.SETTINGS.Theme.CompendiumHint')}</p>
     </div>
     <div class="form-group">
       <label for="{idPrefix}-add-compendium">
-        {localize('TIDY5E.COMMON.Theme.Compendia')}
+        {localize('TIDY5E.COMMON.Compendium.LabelPl')}
       </label>
       <div class="form-fields vertical theme-compendia">
         {#each selectedTheme.compendia as packId (packId)}
@@ -122,7 +127,9 @@
             <button
               type="button"
               class="button button-icon-only button-borderless"
-              aria-label={localize('TIDY5E.COMMON.Theme.RemoveCompendium')}
+              aria-label={localize('TIDY5E.COMMON.Action.RemoveNamed', {
+                name: localize('TIDY5E.COMMON.Compendium.Label'),
+              })}
               data-tooltip
               onclick={() => app.removeCompendium(packId)}
             >
@@ -139,17 +146,19 @@
           }}
         >
           <option value="" disabled>
-            {localize('TIDY5E.COMMON.Theme.AddCompendium')}
+            {localize('TIDY5E.COMMON.Action.AddNamed', {
+              name: localize('TIDY5E.COMMON.Compendium.Label'),
+            })}
           </option>
           {#each availableCompendia as c (c.value)}
             <option value={c.value}>{c.text}</option>
           {/each}
         </select>
       </div>
-      <p class="hint">{localize('TIDY5E.COMMON.Theme.CompendiaHint')}</p>
+      <p class="hint">{localize('TIDY5E.SETTINGS.Theme.CompendiaHint')}</p>
     </div>
     <div class="form-group">
-      <label>{localize('TIDY5E.COMMON.Theme.ThemeMode')}</label>
+      <label>{localize('TIDY5E.SETTINGS.Theme.ThemeMode')}</label>
       <div class="form-fields vertical">
         <label class="radio">
           <input
@@ -158,7 +167,7 @@
             bind:group={selectedTheme.themeMode}
             value={undefined}
           />
-          {localize('TIDY5E.COMMON.Theme.ThemeModeAll')}
+          {localize('TIDY5E.SETTINGS.Theme.ThemeModeAll')}
         </label>
         <label class="radio">
           <input
@@ -179,7 +188,7 @@
           {localize('SETTINGS.UI.FIELDS.colorScheme.choices.dark')}
         </label>
         <p class="hint">
-          {localize('TIDY5E.COMMON.Theme.ThemeModeHint')}
+          {localize('TIDY5E.SETTINGS.Theme.ThemeModeHint')}
         </p>
       </div>
     </div>
@@ -187,7 +196,7 @@
 
   <div class="form-group stacked">
     <label for="{idPrefix}-advanced-filter">
-      {localize('TIDY5E.COMMON.Theme.Filter')}
+      {localize('TIDY5E.FILTER.Label')}
     </label>
     {#key selectedTheme.filter}
       <div class="form-fields">
@@ -204,8 +213,8 @@
     <p class="hint filter-hint">
       <span class="flexgrow">
         {selectedTheme.filterMode === 'advanced'
-          ? localize('TIDY5E.COMMON.Theme.AdvancedFilterCustomHint')
-          : localize('TIDY5E.COMMON.Theme.AdvancedFilterHint')}
+          ? localize('TIDY5E.SETTINGS.Theme.AdvancedFilterCustomHint')
+          : localize('TIDY5E.SETTINGS.Theme.AdvancedFilterHint')}
       </span>
 
       {#if selectedTheme.filterMode === 'basic'}
@@ -215,7 +224,7 @@
           onclick={() => app.changeFilterMode('advanced')}
         >
           <a class="fa-solid fa-sliders"></a>
-          {localize('TIDY5E.COMMON.Theme.AdvancedFilterButton')}
+          {localize('TIDY5E.SETTINGS.Theme.AdvancedFilterButton')}
         </button>
       {:else if selectedTheme.filterMode === 'advanced'}
         <button
@@ -224,7 +233,7 @@
           onclick={() => app.changeFilterMode('basic')}
         >
           <a class="fa-solid fa-slider-circle"></a>
-          {localize('TIDY5E.COMMON.Theme.BasicFilterButton')}
+          {localize('TIDY5E.SETTINGS.Theme.BasicFilterButton')}
         </button>
       {/if}
     </p>

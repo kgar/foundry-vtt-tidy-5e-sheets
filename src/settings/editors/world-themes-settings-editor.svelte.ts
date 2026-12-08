@@ -5,11 +5,13 @@ import type {
 } from '../settings.types';
 import type { SettingsEditor } from './settings-editors.svelte';
 import {
+  getAppliesToSegments,
   getCompendia,
   getDocumentTypeTree,
   getSelectedDocumentTypes,
   getRarities,
   getSpellMethods,
+  localizeCount,
   setEffectiveTypeSelection,
   type ThemeDocumentNameNode,
 } from './shared/theme-setting-functions';
@@ -139,13 +141,26 @@ function toFilterList(
   return Array.isArray(filter) ? filter : filter ? [filter] : [];
 }
 
-/** Reads the document source fields back out of a basic filter. */
-function findDocumentSources(
-  filter: FilterDescription | FilterDescription[] | undefined,
-): Pick<WorldThemeSettingEntry, 'compendiumOnly' | 'compendia'> {
-  const entries = toFilterList(filter);
+function parseFilter(
+  raw: string | undefined,
+): FilterDescription | FilterDescription[] | undefined {
+  if (!raw) {
+    return undefined;
+  }
 
-  const sources = entries.flatMap((entry) => {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    // Can fail
+    return undefined;
+  }
+}
+
+/** Read compendium / non-compendium checks in a filter, with OR groups. */
+function getDocumentSourceFilters(
+  filter: FilterDescription | FilterDescription[] | undefined,
+): FilterDescription[] {
+  return toFilterList(filter).flatMap((entry) => {
     if (entry.k && documentSourceKeys.has(entry.k)) {
       return [entry];
     }
@@ -159,6 +174,13 @@ function findDocumentSources(
 
     return isSourceGroup ? (entry.v as FilterDescription[]) : [];
   });
+}
+
+/** Reads the document source fields back out of a basic filter. */
+function findDocumentSources(
+  filter: FilterDescription | FilterDescription[] | undefined,
+): Pick<WorldThemeSettingEntry, 'compendiumOnly' | 'compendia'> {
+  const sources = getDocumentSourceFilters(filter);
 
   return {
     compendiumOnly:
@@ -209,6 +231,54 @@ function findBasicFilterValue(
 /** Feels like a hack, but get every document when nothing or everything is selected.. */
 function getAllThemeDocumentNames(): string[] {
   return getDocumentTypeTree().map((node) => node.documentName);
+}
+
+/**
+ * Describes where a theme applies for the theme list, e.g.
+ * "1 Actor sheet (Non-Player Character)", "All 15 Item sheets", "Light Mode only", "3 Compendiums".
+ */
+export function getThemeSummarySegments(
+  tree: ThemeDocumentNameNode[],
+  entry: WorldThemeSettingEntry,
+): string[] {
+  const key = 'TIDY5E.SETTINGS.Theme.Summary';
+  const filter = parseFilter(entry.filter);
+  const segments = getAppliesToSegments(tree, entry);
+
+  const folder = findBasicFilterValue(filter, 'folder');
+  if (folder) {
+    segments.push(FoundryAdapter.localize(`${key}.InFolder`, { folder }));
+  }
+
+  const themeMode = findBasicFilterValue(filter, 'themeMode');
+  if (themeMode === 'light' || themeMode === 'dark') {
+    segments.push(FoundryAdapter.localize(`${key}.ThemeModeOnly.${themeMode}`));
+  }
+
+  // No sources selected = every document, so make sure something needs to be called out
+  if (getDocumentSourceFilters(filter).length) {
+    const { compendiumOnly, compendia } = findDocumentSources(filter);
+
+    if (compendiumOnly) {
+      segments.push(
+        compendia.length
+          ? localizeCount(`${key}.Compendia`, compendia.length)
+          : FoundryAdapter.localize(`${key}.AllCompendia`),
+      );
+    } else {
+      segments.push(
+        compendia.length
+          ? localizeCount(`${key}.ImportedAndCompendia`, compendia.length)
+          : FoundryAdapter.localize(`${key}.ImportedOnly`),
+      );
+    }
+  }
+
+  if (entry.filterMode === 'advanced') {
+    segments.push(FoundryAdapter.localize(`${key}.AdvancedFilterApplied`));
+  }
+
+  return segments;
 }
 
 export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
@@ -316,21 +386,6 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
     return mapped;
   }
 
-  function parseFilter(
-    raw: string | undefined,
-  ): FilterDescription | FilterDescription[] | undefined {
-    if (!raw) {
-      return undefined;
-    }
-
-    try {
-      return JSON.parse(raw);
-    } catch {
-      // Failure is an option. Ignore.
-      return undefined;
-    }
-  }
-
   /** Populates the basic inputs as a facade over the filter, as best it can. */
   function refreshBasicFilterFields(
     entry: WorldThemeSettingEntry,
@@ -355,6 +410,13 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
         selectedTheme,
         selected,
       );
+
+      // Empty = "every type" and clearing the last box re-checks everything,
+      // so keep 1+ selected
+      if (!result.documentNames.length) {
+        return;
+      }
+
       selectedTheme.documentNames = result.documentNames;
       selectedTheme.types = result.types;
     },
@@ -379,8 +441,10 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
         .toSorted((a, b) => a.label.localeCompare(b.label));
 
       const selectedId = await TidyDialog.chooseOne({
-        title: 'TIDY5E.COMMON.Theme.ChooseAPreset.Title',
-        message: 'TIDY5E.COMMON.Theme.ChooseAPreset.Content',
+        title: FoundryAdapter.localize('TIDY5E.COMMON.Action.ChooseNamed', {
+          name: FoundryAdapter.localize('TIDY5E.COMMON.Preset.Label'),
+        }),
+        message: 'TIDY5E.SETTINGS.Theme.PresetHint',
         options,
       });
 
@@ -398,7 +462,9 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
       const entry: WorldThemeSettingEntry = {
         filterMode: 'basic',
         id: settingId,
-        name: FoundryAdapter.localize('TIDY5E.COMMON.Theme.NewTheme'),
+        name: FoundryAdapter.localize('TIDY5E.COMMON.Action.NewNamed', {
+          name: FoundryAdapter.localize('TIDY5E.COMMON.Theme.Label'),
+        }),
         isWorldDefault: false,
         settings: Theme.getDefaultThemeSettings(),
         sort: maxSort + 1,
@@ -506,8 +572,12 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
         themes.length === 1
           ? themes
           : await TidyDialog.chooseMultiple({
-              title: 'TIDY5E.SETTINGS.Theme.Action.ImportBundle',
-              message: 'TIDY5E.SETTINGS.Theme.Action.SelectToImport',
+              title: FoundryAdapter.localize(
+                'TIDY5E.COMMON.Action.ImportMultiple',
+              ),
+              message: FoundryAdapter.localize(
+                'TIDY5E.SETTINGS.Theme.ImportThemesLabel',
+              ),
               options: themes.map((theme) => ({
                 label: theme.name,
                 value: theme,
@@ -557,8 +627,10 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
       const themes = this.value.settings.map(mapThemeForExport);
 
       const toExport = await TidyDialog.chooseMultiple({
-        title: 'TIDY5E.SETTINGS.Theme.Action.ExportBundle',
-        message: 'TIDY5E.SETTINGS.Theme.Action.SelectToExport',
+        title: FoundryAdapter.localize('TIDY5E.COMMON.Action.ExportMultiple'),
+        message: FoundryAdapter.localize(
+          'TIDY5E.SETTINGS.Theme.ExportThemesLabel',
+        ),
         options: themes.map((theme) => ({
           label: theme.name,
           value: theme,
@@ -605,10 +677,10 @@ export function getWorldThemesSettingsEditor(): WorldThemesSettingsEditor {
         const proceed = await foundry.applications.api.DialogV2.confirm({
           window: {
             title: FoundryAdapter.localize(
-              'TIDY5E.COMMON.Theme.BasicFilterConfirmTitle',
+              'TIDY5E.SETTINGS.Theme.BasicFilterConfirmTitle',
             ),
           },
-          content: `<p>${FoundryAdapter.localize('TIDY5E.COMMON.Theme.BasicFilterConfirmText')}</p>`,
+          content: `<p>${FoundryAdapter.localize('TIDY5E.SETTINGS.Theme.BasicFilterConfirmText')}</p>`,
         });
 
         if (!proceed) {

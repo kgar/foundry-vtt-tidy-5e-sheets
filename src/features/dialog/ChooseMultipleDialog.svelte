@@ -55,14 +55,14 @@
 <div class="dialog-content-container choose-multiple flexcol">
   <fieldset>
     {#if message}
-      <p class="hint">
+      <h3>
         {localize(message)}
-      </p>
+      </h3>
     {/if}
 
     <Search bind:searchCriteria />
 
-    <div class="flexcol">
+    <div class="flexcol options">
       <label class="select-all-toggle checkbox">
         <input
           type="checkbox"
@@ -70,7 +70,7 @@
           indeterminate={!allSelected && selectionCount > 0}
           onchange={(ev) => toggleSelectAll(ev.currentTarget.checked)}
         />
-        {localize('TIDY5E.COMMON.Action.Options')}
+        {localize('TIDY5E.COMMON.Action.SelectAll')}
       </label>
       {#each filteredSelections as option}
         <label class="checkbox option">

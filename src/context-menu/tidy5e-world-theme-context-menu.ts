@@ -47,7 +47,7 @@ function getWorldThemeContextOptions(
       group: 'common',
     },
     {
-      label: 'TIDY5E.SETTINGS.Theme.Action.Import',
+      label: 'TIDY5E.COMMON.Action.Import',
       icon: 'fa-solid fa-file-import fa-fw',
       onClick: (event, target) => {
         app.editors.themesSettingsTab.import(theme);
@@ -55,7 +55,7 @@ function getWorldThemeContextOptions(
       group: 'common',
     },
     {
-      label: 'TIDY5E.SETTINGS.Theme.Action.Export',
+      label: 'TIDY5E.COMMON.Action.Export',
       icon: 'fa-solid fa-file-export fa-fw',
       onClick: (event, target) => {
         app.editors.themesSettingsTab.export(theme);

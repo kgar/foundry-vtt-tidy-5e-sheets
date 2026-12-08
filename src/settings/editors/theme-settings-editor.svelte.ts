@@ -247,7 +247,7 @@ export function getThemeSettingsEditor(document: any): ThemeSettingsEditor {
             ? themes[0].settings
             : (
                 await TidyDialog.chooseOne({
-                  title: 'TIDY5E.SETTINGS.Theme.Action.Import',
+                  title: 'TIDY5E.COMMON.Action.Import',
                   options: themes.map((t) => ({ label: t.name, value: t })),
                 })
               )?.settings;

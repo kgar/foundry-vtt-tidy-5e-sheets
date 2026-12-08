@@ -1,13 +1,11 @@
 <script lang="ts">
   import { CONSTANTS } from 'src/constants';
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
+  import { getThemePreview } from 'src/settings/editors/shared/theme-setting-functions';
   import {
-    getAppliesToSegments,
-    getThemePreview,
-  } from 'src/settings/editors/shared/theme-setting-functions';
-  import type {
-    WorldThemeSettingEntry,
-    WorldThemesSettingsEditor,
+    getThemeSummarySegments,
+    type WorldThemeSettingEntry,
+    type WorldThemesSettingsEditor,
   } from 'src/settings/editors/world-themes-settings-editor.svelte';
 
   type Props = {
@@ -104,7 +102,7 @@
 </script>
 
 <div class="flexrow">
-  <h2 class="world-theme-list-header">
+  <h2 class="">
     {localize('TIDY5E.COMMON.Theme.LabelPl')}
   </h2>
   <span class="flexshrink flexrow flexgap-1">
@@ -114,7 +112,7 @@
       onclick={() => app.importBundle()}
     >
       <i class="fa-solid fa-file-import"></i>
-      {localize('TIDY5E.SETTINGS.Theme.Action.Import')}
+      {localize('TIDY5E.COMMON.Action.Import')}
     </button>
     <button
       type="button"
@@ -122,7 +120,7 @@
       onclick={() => app.exportBundle()}
     >
       <i class="fa-solid fa-file-export"></i>
-      {localize('TIDY5E.SETTINGS.Theme.Action.Export')}
+      {localize('TIDY5E.COMMON.Action.Export')}
     </button>
     <button
       type="button"
@@ -133,12 +131,14 @@
       }}
     >
       <i class="fa-solid fa-plus"></i>
-      {localize('TIDY5E.COMMON.Theme.Add')}
+      {localize('TIDY5E.COMMON.Action.AddNamed', {
+        name: localize('TIDY5E.COMMON.Theme.Label'),
+      })}
     </button>
   </span>
 </div>
 <p class="hint flexshrink">
-  {localize('TIDY5E.COMMON.Theme.SortHint')}
+  {localize('TIDY5E.SETTINGS.Theme.SortHint')}
 </p>
 {#if orderedThemes.length}
   <ol class="world-theme-list">
@@ -159,7 +159,9 @@
       }}
     >
       <i class="fa-solid fa-plus"></i>
-      {localize('TIDY5E.COMMON.Theme.Add')}
+      {localize('TIDY5E.COMMON.Action.AddNamed', {
+        name: localize('TIDY5E.COMMON.Theme.Label'),
+      })}
     </button>
   </div>
 {/if}
@@ -213,7 +215,7 @@
     <span class="world-theme-card-text">
       <span class="world-theme-card-name">{theme.name}</span>
       <div class="world-theme-card-applies-to">
-        {#each getAppliesToSegments(app.documentTypeTree, theme) as segment}
+        {#each getThemeSummarySegments(app.documentTypeTree, theme) as segment}
           <span>{segment}</span>
           <div class="divider-dot"></div>
         {/each}
