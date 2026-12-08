@@ -253,7 +253,7 @@ export function getItemContextOptions(
   });
 
   options.push({
-    label: 'DOCUMENT.DND5E.Activity',
+    label: 'DOCUMENT.Activity',
     icon: "<i class='fas fa-gear fa-fw'></i>",
     visible: () =>
       item.type === 'spell' &&
@@ -299,6 +299,16 @@ export function getItemContextOptions(
 
   const inclusionMode: ActionItemInclusionMode =
     itemParent?.sheet.getSheetTabInclusionMode?.();
+
+  if (item.type === CONSTANTS.ITEM_TYPE_SPELL) {
+    options.push({
+      label: "DND5E.CONCENTRATION.Action.Break.Full",
+      icon: '<dnd5e-icon src="systems/dnd5e/icons/svg/break-concentration.svg"></dnd5e-icon>',
+      group: "state",
+      visible: () => item.actor?.concentration?.items.has(item),
+      onClick: () => item.actor?.endConcentration(item)
+    });
+  }
 
   const inSheetTab = isItemInActionList(item, inclusionMode);
   options.push({

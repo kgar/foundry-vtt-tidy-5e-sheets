@@ -1285,7 +1285,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
     }
 
     // Standard handling
-    return super._onChangeInputDelta(event);
+    return super._onChangeForm(formConfig, event);
   }
 
   private async _onCrewQuantityUpdated(
