@@ -100,16 +100,30 @@
       "AddCustomNamed": "Add Custom {name}",
       "AddFromCompendium": "Add {name} from Compendium",
       "AddNamed": "Add {name}",
+      "ApplyNamed": "Apply {name}",
       "CopyToClipboard": "Copy to Clipboard",
       "CopyWithoutFormatting": "Copy Without Formatting",
+      "Choose": "Choose",
+      "ConfigureNamed": "Configure {name}",
+      "ChooseNamed": "Choose {name}",
+      "ChooseOne": "Choose One",
       "Decrease": "Decrease",
       "DecreaseNamed": "Decrease {name}",
+      "DeleteNamed": "Delete {name}",
+      "Export": "Export",
+      "ExportMultiple": "Export Multiple",
+      "ExportNamed": "Export {name}",
       "Hide": "Hide",
+      "Import": "Import",
+      "ImportMultiple": "Import Multiple",
+      "ImportNamed": "Import {name}",
       "Increase": "Increase",
       "IncreaseNamed": "Increase {name}",
+      "NewNamed": "New {name}",
       "RemoveNamed": "Remove {name}",
       "Reset": "Reset",
       "SaveChanges": "Save Changes",
+      "SelectAll": "Select All",
       "Show": "Show",
       "UndoChanges": "Undo Changes",
       "UseDefault": "Use Default",
@@ -117,6 +131,10 @@
       "ViewDescription": "View {description}"
     },
     "BrokenLink": "Broken Link",
+    "Compendium": {
+      "Label": "Compendium",
+      "LabelPl": "Compendia"
+    },
     "CopiedData": "Copied data from {prop}",
     "CopiedWithoutFormatting": "Copied text without formatting",
     "GMOnly": {
@@ -131,6 +149,13 @@
     },
     "Search": {
       "Label": "Search"
+    },
+    "Preset": {
+      "Label": "Preset"
+    },
+    "Theme": {
+      "Label": "Theme",
+      "LabelPl": "Themes"
     },
     "Unidentified": {
       "Placeholder": "?"
@@ -156,7 +181,7 @@
   },
   "TIDY5E.CONTEXTMENU": {
     "Action": {
-      "AddToSheetTab": "Add to Sheet tab",
+      "AddToSheetTab": "Add to Sheet Tab",
       "AssignTo": "Assign to {entityName}",
       "Attune": "Attune",
       "Delete": "Delete",
@@ -164,7 +189,7 @@
       "Equip": "Equip",
       "PickColor": "Pick Color",
       "Pin": "Pin to top",
-      "PinToTab": "Pin to {tabName} tab",
+      "PinToTab": "Pin to {tabName} Tab",
       "Prepare": "Prepare",
       "RemoveAsInspirationSource": "Remove as Inspiration Source",
       "RemoveFromSheetTab": "Remove from Sheet Tab",
@@ -255,6 +280,7 @@
       "Miscellaneous": "Miscellaneous",
       "Other": "Other"
     },
+    "Label": "Filter",
     "Title": "Filters"
   },
   "TIDY5E.GROUP": {
@@ -614,18 +640,32 @@
       "AccentColor": {
         "Title": "Accent Color"
       },
-      "Action": {
-        "Export": "Export",
-        "Import": "Import"
-      },
       "ActorHeaderBackground": {
         "Title": "Actor Header Image"
       },
+      "AdvancedFilterButton": "Use Advanced Filter",
+      "AdvancedFilterCustomHint": "This filter will be saved as-is.",
+      "AdvancedFilterHint": "Updated from the fields above as you make changes. To edit the filter directly, switch to advanced filtering.",
+      "AppliesTo": "Applies To",
+      "ApplyThemeToEmbeddedDocuments": {
+        "Title": "Inherit Parent Sheet Themes",
+        "Hint": "Child documents will use a parent document's theme first before inheriting world themes."
+      },
+      "BasicFilterButton": "Use Basic Filter",
+      "BasicFilterConfirmText": "Reverting back to basic filter controls will clear the current filter.",
+      "BasicFilterConfirmTitle": "Confirm: Use Basic Filter",
+      "CompendiaHint": "Also applies to documents in these compendia. With Compendium Documents Only checked, applies to these compendia alone.",
+      "CompendiumHint": "Only search compendia. If you don't add any below, it will apply to every compendium.",
+      "CompendiumOnly": "Compendium Documents Only",
+      "ExportThemesLabel": "Export Themes",
+      "Folder": "Folder",
+      "FolderHint": "Matches documents in this folder and all of its subfolders.",
       "HeaderBackgroundColor": {
         "Hint": "Use a different color than the sheet accent color for the sheet header.",
         "Title": "Actor Header Color"
       },
       "Hint": "Customize your sheet to create an immersive experience that complements your game.",
+      "ImportThemesLabel": "Import Themes",
       "ItemSidebarBackground": {
         "Title": "Item Sidebar Image"
       },
@@ -633,10 +673,12 @@
         "buttonLabel": "Theme Settings",
         "name": "Tidy Theme Settings"
       },
+      "Name": "Theme Name",
       "Notification": {
         "ImportError": "Theme import failed. See console for more details.",
         "ImportSuccess": "Theme imported successfully!"
       },
+      "Options": "Theme Options",
       "PortraitShape": {
         "option": {
           "round": "Round",
@@ -646,22 +688,58 @@
         },
         "Title": "{type} Portrait Shape"
       },
+      "PresetHint": "Select a preset to apply to the current theme.",
       "RarityColors": {
         "Title": "Rarity Colors"
       },
       "SheetTheme": {
         "Title": "Sheet Theme Color"
       },
+      "SheetTypes": "Filter to Sheet Types",
+      "SortHint": "Themes are applied in priority order, from top to bottom, when their filters match a sheet. Drag and drop to reorder.",
       "SpellcastingMethodColors": {
         "Title": "Spellcasting Method Colors"
       },
+      "Summary": {
+        "AllSheets": {
+          "one": "All {count} {document} sheet",
+          "other": "All {count} {document} sheets"
+        },
+        "SomeSheets": {
+          "one": "{count} {document} sheet ({types})",
+          "other": "{count} {document} sheets ({types})"
+        },
+        "InFolder": "In {folder}",
+        "ThemeModeOnly": {
+          "light": "Light Mode only",
+          "dark": "Dark Mode only"
+        },
+        "ImportedOnly": "Imported only",
+        "AllCompendia": "All compendiums",
+        "Compendia": {
+          "one": "{count} Compendium",
+          "other": "{count} Compendiums"
+        },
+        "ImportedAndCompendia": {
+          "one": "Imported and {count} compendium",
+          "other": "Imported and {count} compendiums"
+        },
+        "AdvancedFilterApplied": "Advanced filters applied"
+      },
+      "ThemeMode": "Theme Mode",
+      "ThemeModeAll": "All",
+      "ThemeModeHint": "Limit this sheet theme only to a particular theme mode.",
       "UseBasicTheme": {
         "Hint": "Use classic parchment style without stylized sheet and table headers.",
         "Title": "Use Basic Theme"
       },
       "UseHeaderBackground": {
         "Hint": "Includes styles that support a colorful sheet header with an image background.",
-        "Title": "Use Header Background"
+        "Title": "Use Header Background",
+        "labelOff": "No Header Background"
+      },
+      "World": {
+        "Title": "World Default Theme"
       }
     },
     "World": {

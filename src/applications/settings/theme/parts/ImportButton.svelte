@@ -31,7 +31,7 @@
   onclick={() => fileImportInput.click()}
 >
   <i class="fa-solid fa-file-import"></i>
-  {localize('TIDY5E.SETTINGS.Theme.Action.Import')}
+  {localize('TIDY5E.COMMON.Action.Import')}
 </button>
 
 <input
