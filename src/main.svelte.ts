@@ -15,7 +15,7 @@ import { Tidy5eItemSheetQuadrone } from './sheets/quadrone/Tidy5eItemSheetQuadro
 import { Tidy5eVehicleSheetQuadrone } from './sheets/quadrone/Tidy5eVehicleSheetQuadrone.svelte';
 import { Tidy5eCharacterSheetQuadrone } from './sheets/quadrone/Tidy5eCharacterSheetQuadrone.svelte';
 import { Tidy5eNpcSheetQuadrone } from './sheets/quadrone/Tidy5eNpcSheetQuadrone.svelte';
-import { ThemeQuadrone } from './theme/theme-quadrone.svelte';
+import { Theme } from './theme/theme';
 import { TidyNotificationsManager } from './features/notifications/TidyNotificationsManager';
 import { Tidy5eGroupSheetQuadrone } from './sheets/quadrone/Tidy5eGroupSheetQuadrone.svelte';
 import { Tidy5eEncounterSheetQuadrone } from './sheets/quadrone/Tidy5eEncounterSheetQuadrone.svelte';
@@ -23,9 +23,11 @@ import { formatResourcePathForCss } from './utils/path';
 import { preloadSheetImages } from './utils/preload-images';
 import './theme/theme-quadrone-detached';
 import * as registry from './registry';
+import { SYMBOLS } from './types/registry.types';
 import { Tidy5eFactionSheetQuadrone } from './sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
 import { TidyBlockRuntime } from './runtime/blocks/TidyBlockRuntime';
 import { TabFooterActionsRuntime } from './runtime/tab-footer-actions/TabFooterActionsRuntime';
+import { TidyDialog } from './features/dialog/TidyDialog.svelte';
 
 Hooks.once('init', () => {
   initSettings();
@@ -45,6 +47,14 @@ Hooks.once('init', () => {
         Tidy5eItemSheetQuadrone: Tidy5eItemSheetQuadrone,
         Tidy5eContainerSheetQuadrone: Tidy5eContainerSheetQuadrone,
       },
+      TidyDialog: TidyDialog,
+    },
+    get blocks() {
+      return TidyBlockRuntime.lazyConfiguredBlocks.value;
+    },
+    columns: {
+      entries: registry.getColumnsRegistry(),
+      partitions: registry.getColumnPartitions(),
     },
     get blocks() {
       return TidyBlockRuntime.lazyConfiguredBlocks.value;
@@ -66,6 +76,20 @@ Hooks.once('init', () => {
     },
     get tabFooterActions() {
       return TabFooterActionsRuntime.lazyConfigurationTabFooterAction.value;
+    },
+    symbols: SYMBOLS,
+    get worldThemes() {
+      return Theme.lazyConfiguredWorldThemes.value;
+    },
+    get worldThemeDefault() {
+      return Theme.lazyConfiguredWorldDefaultTheme.value;
+    },
+    symbols: SYMBOLS,
+    get worldThemes() {
+      return Theme.lazyConfiguredWorldThemes.value;
+    },
+    get worldThemeDefault() {
+      return Theme.lazyConfiguredWorldDefaultTheme.value;
     },
     utils: registry.getUtils(),
   };
@@ -192,7 +216,7 @@ Hooks.once('ready', async () => {
 
   DebugTools.onReady(api);
 
-  ThemeQuadrone.onReady();
+  Theme.onReady();
 
   TidyNotificationsManager.onReady();
 

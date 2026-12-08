@@ -8,7 +8,7 @@
   import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSearchResultsContext } from 'src/features/search/search.svelte';
   import { getGroupSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
-  import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
+  import { Theme } from 'src/theme/theme';
   import BastionFacilityRow from './BastionFacilityRow.svelte';
   import BastionMemberRow from './BastionMemberRow.svelte';
   import OccupantSummaryTooltip from 'src/tooltips/OccupantSummaryTooltip.svelte';
@@ -22,11 +22,6 @@
   let { sectionsInlineWidth }: Props = $props();
 
   let context = $derived(getGroupSheetQuadroneContext());
-
-  let isBasicTheme = $derived(
-    ThemeQuadrone.getSheetThemeSettings({ doc: context.document })
-      .useBasicTheme ?? false,
-  );
 
   const localize = FoundryAdapter.localize;
 
@@ -99,7 +94,9 @@
     expandedOverride={searchResults.isSearching ? showTable : undefined}
   >
     {#snippet header()}
-      <TidyTableHeaderRow class={!isBasicTheme ? 'theme-dark' : ''}>
+      <TidyTableHeaderRow
+        class={!context.themeSettings.useBasicTheme ? 'theme-dark' : ''}
+      >
         <TidyTableHeaderCell primary={true}>
           <h3>
             {localize(section.label)}

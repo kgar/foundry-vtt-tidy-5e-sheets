@@ -1,5 +1,5 @@
 import { CONSTANTS } from 'src/constants';
-import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
+import { Theme } from 'src/theme/theme';
 import type {
   Actor5e,
   ActorSheetQuadroneContext,
@@ -316,7 +316,7 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
             : undefined,
           index,
           name: actor.name,
-          portrait: await this._preparePortrait(actor),
+          portrait: await this._preparePortrait(actor, context.themeSettings),
           initiative: combatantSettings.initiative,
           includeInCombat: combatantSettings.include,
           visible: combatantSettings.visible,
@@ -1057,11 +1057,10 @@ export class Tidy5eEncounterSheetQuadrone extends getTidy5eMultiActorSheetQuadro
   async _renderFrame(options: TidyDocumentSheetRenderOptions) {
     const element = await super._renderFrame(options);
 
-    // Frame renders before _renderHTML populates _context; read theme from the document.
-    const themeSettings = ThemeQuadrone.getSheetThemeSettings({
-      doc: this.actor,
-    });
-    if (themeSettings.useHeaderBackground && !themeSettings.useBasicTheme) {
+    if (
+      this._themeSettings.useHeaderBackground &&
+      !this._themeSettings.useBasicTheme
+    ) {
       element.querySelector('.window-header')?.classList.add('theme-dark');
     }
 

@@ -14,7 +14,7 @@
   import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSearchResultsContext } from 'src/features/search/search.svelte';
   import { getGroupSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
-  import { ThemeQuadrone } from 'src/theme/theme-quadrone.svelte';
+  import { Theme } from 'src/theme/theme';
   import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
@@ -24,11 +24,6 @@
   let { sectionsInlineWidth }: Props = $props();
 
   let context = $derived(getGroupSheetQuadroneContext());
-
-  let isBasicTheme = $derived(
-    ThemeQuadrone.getSheetThemeSettings({ doc: context.document })
-      .useBasicTheme ?? false,
-  );
 
   const localize = FoundryAdapter.localize;
 
@@ -67,21 +62,19 @@
 </script>
 
 {#if showTable}
-  <TidyTable
-    key={section.key}
-    class="bastion-orders"
-    expandedOverride={searchResults.isSearching
-      ? visibleOrders.length > 0
-      : undefined}
-  >
-    {#snippet header()}
-      <TidyTableHeaderRow class={!isBasicTheme ? 'theme-dark' : ''}>
-        <TidyTableHeaderCell primary={true}>
-          <h3>
-            {localize(section.label)}
-            <span class="table-header-count">{visibleOrders.length}</span>
-          </h3>
-        </TidyTableHeaderCell>
+<TidyTable
+  key={section.key}
+  class="bastion-orders"
+  expandedOverride={searchResults.isSearching ? visibleOrders.length > 0 : undefined}
+>
+  {#snippet header()}
+    <TidyTableHeaderRow class={!context.themeSettings.useBasicTheme ? 'theme-dark' : ''}>
+      <TidyTableHeaderCell primary={true}>
+        <h3>
+          {localize(section.label)}
+          <span class="table-header-count">{visibleOrders.length}</span>
+        </h3>
+      </TidyTableHeaderCell>
 
         <TidyTableCustomHeaderCells {context} {section} {hiddenColumns} />
 
