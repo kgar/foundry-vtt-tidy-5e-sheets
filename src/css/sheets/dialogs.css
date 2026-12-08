@@ -495,8 +495,8 @@
 
       &:where(:not(.world-theme-card-parchment)) {
         --_world-theme-card-background: var(--t5e-theme-color-header, var(--t5e-theme-color-default));
-        --t5e-button-text: var(--t5e-theme-color-foreground);
-        --t5e-button-icon: var(--t5e-theme-color-foreground-diminished);
+        --t5e-button-text: var(--t5e-color-text-default);
+        --t5e-button-icon: var(--t5e-color-text-lighter);
         --t5e-button-icon-hover: var(--t5e-theme-color-foreground);
 
         &::before {
@@ -511,7 +511,7 @@
         }
 
         &::after {
-          background: linear-gradient(to bottom, rgba(159, 146, 117, 0.20), rgba(91, 78, 49, 0.65));
+          background: linear-gradient(to bottom, rgba(159, 146, 117, 0.20), rgba(91, 78, 49, 0.90) 108%);
           mix-blend-mode: color-burn;
           content: '';
           position: absolute;
@@ -522,7 +522,7 @@
         }
 
         .world-theme-card-applies-to {
-          color: var(--t5e-theme-color-foreground-diminished);
+          color: var(--t5e-color-text-lighter);
         }
       }
 
