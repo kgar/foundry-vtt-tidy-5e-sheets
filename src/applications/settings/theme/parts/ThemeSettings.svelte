@@ -25,7 +25,7 @@
     settings = $bindable(),
     rarities,
     spellPreparationMethodColors,
-    placeholders = Theme.getWorldTheme(),
+    placeholders: placeholdersParam,
     doc,
     showActorPortraitShape,
     showActorHeaderBackground,
@@ -37,6 +37,8 @@
   let idPrefix = `theme-settings-${foundry.utils.randomID()}`;
 
   let portraitShapes = Theme.getActorPortraitShapes();
+
+  const placeholders = $derived(placeholdersParam ?? Theme.getWorldTheme(doc));
 
   let portraitShapeDefaultValue = $derived(
     placeholders?.portraitShape ?? Theme.DEFAULT_PORTRAIT_SHAPE,
