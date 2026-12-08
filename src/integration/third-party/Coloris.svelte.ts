@@ -26,7 +26,6 @@ export class ColorisThirdPartyIntegration extends ThirdPartyIntegrationBase {
       if (user === game.user && this.userColorCss !== newColor) {
         debug('Updating user custom swatch in Coloris.');
         this.userColorCss = newColor;
-        // The documentation supports this usage, even if TypeScript does not. It is designed to allow a caller to swap out individual settings.
         Coloris({ swatches: this.getSwatches() });
       }
     });
