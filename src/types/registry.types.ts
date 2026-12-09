@@ -224,9 +224,6 @@ export type TidySymbolRegistry = {
   generated: symbol;
 };
 
-type DocumentName = string;
-type DocumentType = string;
-
 export type TidyThemeRegistry = Record<
   DocumentName,
   Record<DocumentType, WorldThemeSettingConfig[]>
