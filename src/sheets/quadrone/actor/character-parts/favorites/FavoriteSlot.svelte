@@ -43,7 +43,7 @@
     name={favorite.name}
     {subtitle}
   />
-  <div class="">
+  <div>
     <span class="primary">
       <span class="inline-uses">
         {#if context.owner}

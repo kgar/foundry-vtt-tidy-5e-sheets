@@ -25,6 +25,8 @@ import './theme/theme-quadrone-detached';
 import * as registry from './registry';
 import { SYMBOLS } from './types/registry.types';
 import { Tidy5eFactionSheetQuadrone } from './sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
+import { TidyBlockRuntime } from './runtime/blocks/TidyBlockRuntime';
+import { TabFooterActionsRuntime } from './runtime/tab-footer-actions/TabFooterActionsRuntime';
 import { TidyDialog } from './features/dialog/TidyDialog.svelte';
 
 Hooks.once('init', () => {
@@ -47,20 +49,26 @@ Hooks.once('init', () => {
       },
       TidyDialog: TidyDialog,
     },
+    get blocks() {
+      return TidyBlockRuntime.lazyConfiguredBlocks.value;
+    },
+    columns: {
+      entries: registry.getColumnsRegistry(),
+      partitions: registry.getColumnPartitions(),
+    },
     components: registry.getRegistryComponents(),
     description:
       'Version Alpha: Work in progress. Expect API breakage while development on this configuration object continues.',
-    features: {
-      columns: registry.getColumnsRegistry(),
-      rowActions: registry.getRowActionsRegistry(),
-    },
     item: {
       toggles: {},
       descriptions: {},
     },
-    partitions: {
-      columns: registry.getColumnPartitions(),
-      rowActions: registry.getRowActionPartitions(),
+    rowActions: {
+      entries: registry.getRowActionsRegistry(),
+      partitions: registry.getRowActionPartitions(),
+    },
+    get tabFooterActions() {
+      return TabFooterActionsRuntime.lazyConfigurationTabFooterAction.value;
     },
     symbols: SYMBOLS,
     get worldThemes() {

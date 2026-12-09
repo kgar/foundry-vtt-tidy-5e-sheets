@@ -42,13 +42,8 @@ import { SheetSections } from 'src/features/sections/SheetSections';
 import type { SpellProgressionConfig } from 'src/foundry/config.types';
 import { Theme } from 'src/theme/theme';
 import type { ThemeSettings } from 'src/theme/theme.types';
-import { EffectColumnRuntime } from 'src/runtime/table-columns/EffectColumnRuntime.svelte';
-import { ActivityColumnRuntime } from 'src/runtime/table-columns/ActivityColumnRuntime.svelte';
 import SectionActions from 'src/features/sections/SectionActions';
 import type { Activity5e } from 'src/foundry/dnd5e.types';
-import { AdvancementColumnRuntime } from 'src/runtime/table-columns/AdvancementColumnRuntime.svelte';
-import { EffectRowActionRuntime } from 'src/runtime/table-row-actions/EffectRowActionRuntime.svelte';
-import { ItemAdvancementMemberRowActionRuntime } from 'src/runtime/table-row-actions/ItemAdvancementRowActions.svelte';
 import * as Bastions from 'src/features/facility/Bastion';
 import * as VehicleCrew from 'src/features/vehicle/VehicleCrew';
 import { error } from 'src/utils/logging';
@@ -57,6 +52,8 @@ import { Description } from 'src/features/description/Description';
 import type { EnrichmentOptions } from 'src/foundry/foundry.types';
 import type { DropEffectValue } from 'src/mixins/DragAndDropBaseMixin';
 import { SettingsProvider } from 'src/settings/settings.svelte';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin<
   DocumentSheetApplicationConfiguration | undefined,
@@ -351,7 +348,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
               ),
             )
             .sort((a: any, b: any) => a.sort - b.sort),
-          columns: ActivityColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('activity', {
             sheetDocument: this.document,
             tabId: CONSTANTS.TAB_ITEM_ACTIVITIES,
             sectionKey: CONSTANTS.TAB_ITEM_ACTIVITIES,
@@ -530,7 +527,10 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
             this.item.system.schema.fields.uses.fields.recovery.element.fields,
           prefix: `system.uses.recovery.${index}.`,
           source: systemSource.uses.recovery[index] ?? data,
-          periods: dnd5e.dataModels.shared.UsesField.recoveryOptions(this.document, data.period),
+          periods: dnd5e.dataModels.shared.UsesField.recoveryOptions(
+            this.document,
+            data.period,
+          ),
         }),
       ),
 
@@ -750,7 +750,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
               hasTooltip: true,
               effect: effect,
               riders: [],
-              rowActions: EffectRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('effect', {
                 app: context.document.sheet,
                 data: {
                   owner: effect.isOwner,
@@ -817,7 +817,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
           dataset: { effectType: value.type },
           show: !value.hidden || !!value.effects.length,
           sectionActions: [],
-          columns: EffectColumnRuntime.getColumnSpecifications({
+          columns: ColumnRuntime.getColumnSpecifications('effect', {
             sheetDocument: context.document,
             tabId: CONSTANTS.TAB_EFFECTS,
             sectionKey: value.key,
@@ -879,7 +879,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
               tags: this._getItemAdvancementTags(a, unlocked),
               classes: [a.icon?.endsWith('.svg') ? 'svg' : ''].filterJoin(' '),
               summary: '',
-              rowActions: ItemAdvancementMemberRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('itemAdvancement', {
                 app: this,
                 data: {
                   unlocked,
@@ -926,7 +926,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
               classes: [
                 advancement.img?.endsWith('.svg') ? 'svg' : '',
               ].filterJoin(' '),
-              rowActions: ItemAdvancementMemberRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('itemAdvancement', {
                 app: this,
                 data: {
                   unlocked,
@@ -962,7 +962,7 @@ export class Tidy5eItemSheetQuadrone extends getTidyExtensibleDocumentSheetMixin
       ([level, context]: [string, AdvancementSectionContext]) => ({
         key: level,
         show: true,
-        columns: AdvancementColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('itemAdvancement', {
           sheetDocument: this.document,
           tabId: CONSTANTS.TAB_ITEM_ADVANCEMENT,
           sectionKey: level,

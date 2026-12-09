@@ -26,7 +26,7 @@
   import type { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import TidyTableSubtitle from './parts/TidyTableSubtitle.svelte';
   import type { ClassValue, HTMLAttributes } from 'svelte/elements';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import SectionActionsColumnHeader from 'src/sheets/quadrone/item/columns/SectionActionsColumnHeader.svelte';
   import type { Item5e } from 'src/types/item.types';
   import RowActionsColumn from 'src/sheets/quadrone/item/columns/RowActionsColumn.svelte';
@@ -41,7 +41,7 @@
     section: TSection;
     hiddenColumns: Set<string>;
     rowActionInfo: ReturnType<
-      typeof RowActionRuntimeBase.getRowActionWidthInfo
+      typeof RowActionRuntime.getRowActionWidthInfo
     >;
     entries: Item5e[];
     entryContext: Record<

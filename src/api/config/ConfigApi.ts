@@ -16,7 +16,7 @@ import { ActorInspirationApi } from './actor-inspiration/ActorInspirationApi';
 export class ConfigApi {
   /** {@inheritDoc ActionListApi} */
   actionList = new ActionListApi();
-  
+
   /** {@inheritDoc ActorInspirationApi} */
   actorInspiration = new ActorInspirationApi();
 
@@ -28,10 +28,10 @@ export class ConfigApi {
 
   /** {@inheritDoc ActorTraitsApi} */
   actorTraits = new ActorTraitsApi();
-  
+
   /** {@inheritDoc ExhaustionApi} */
   exhaustion = new ExhaustionApi();
-  
+
   /** {@inheritDoc ItemConfigApi} */
   item = new ItemConfigApi();
 

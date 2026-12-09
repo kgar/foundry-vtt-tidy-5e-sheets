@@ -35,22 +35,10 @@ import { SheetSections } from 'src/features/sections/SheetSections';
 import SectionActions from 'src/features/sections/SectionActions';
 import type { CrewArea5e } from 'src/foundry/foundry.types';
 import { isNil } from 'src/utils/data';
-import { InventoryRowActionRuntime } from 'src/runtime/table-row-actions/InventoryRowActionRuntime.svelte';
-import { FeatureRowActionRuntime } from 'src/runtime/table-row-actions/FeatureRowActionRuntime.svelte';
-import { SpellRowActionRuntime } from 'src/runtime/table-row-actions/SpellRowActionRuntime.svelte';
-import { DraftAnimalMemberRowActionRuntime } from 'src/runtime/table-row-actions/DraftAnimalRowActions.svelte';
-import { PassengerRowActionRuntime } from 'src/runtime/table-row-actions/PassengerRowActionRuntime.svelte';
-import { UnassignedCrewMemberRowActionRuntime } from 'src/runtime/table-row-actions/UnassignedCrewRowActionRuntime.svelte';
-import { AssignedCrewMemberRowActionRuntime } from 'src/runtime/table-row-actions/AssignedCrewRowActionRuntime.svelte';
-import { FeatureColumnRuntime } from 'src/runtime/table-columns/FeatureColumnRuntime';
-import { SpellColumnRuntime } from 'src/runtime/table-columns/SpellColumnRuntime';
-import { InventoryColumnRuntime } from 'src/runtime/table-columns/InventoryColumnRuntime';
-import { VehicleAssignedCrewColumnRuntime } from 'src/runtime/table-columns/VehicleAssignedCrewColumnRuntime';
-import { VehicleUnassignedCrewColumnRuntime } from 'src/runtime/table-columns/VehicleUnassignedCrewColumnRuntime';
-import { VehiclePassengerColumnRuntime } from 'src/runtime/table-columns/VehiclePassengerColumnRuntime';
-import { VehicleDraftAnimalColumnRuntime } from 'src/runtime/table-columns/VehicleDraftAnimalColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 import { TidyFlags } from 'src/foundry/TidyFlags';
 import * as VehicleCrew from 'src/features/vehicle/VehicleCrew';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 const localize = FoundryAdapter.localize;
 
@@ -212,7 +200,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
       label: 'TIDY5E.VEHICLE.Crew.Assigned.Title',
       members: [],
       key: CONSTANTS.SECTION_KEY_ASSIGNED,
-      columns: VehicleAssignedCrewColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('vehicleAssignedCrew', {
         sheetDocument: this.document,
         tabId: CONSTANTS.TAB_VEHICLE_CREW_AND_PASSENGERS,
         sectionKey: CONSTANTS.SECTION_KEY_ASSIGNED,
@@ -233,7 +221,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
       label: 'TIDY5E.VEHICLE.Crew.Unassigned.Title',
       members: [],
       key: CONSTANTS.SECTION_KEY_UNASSIGNED,
-      columns: VehicleUnassignedCrewColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('vehicleUnassignedCrew', {
         sheetDocument: this.document,
         tabId: CONSTANTS.TAB_VEHICLE_CREW_AND_PASSENGERS,
         sectionKey: CONSTANTS.SECTION_KEY_UNASSIGNED,
@@ -254,7 +242,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
       label: 'DND5E.VEHICLE.Crew.Passengers',
       members: [],
       key: CONSTANTS.SECTION_KEY_PASSENGERS,
-      columns: VehiclePassengerColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('vehiclePassenger', {
         sheetDocument: this.document,
         tabId: CONSTANTS.TAB_VEHICLE_CREW_AND_PASSENGERS,
         sectionKey: CONSTANTS.SECTION_KEY_PASSENGERS,
@@ -377,7 +365,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
       key: 'draft',
       label: 'TIDY5E.VEHICLE.Member.DraftAnimal.Title.other',
       members: [],
-      columns: VehicleDraftAnimalColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('vehicleDraftAnimal', {
         sheetDocument: this.document,
         tabId: CONSTANTS.TAB_STATBLOCK,
         sectionKey: 'draft',
@@ -402,7 +390,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
             subtitle: this._getSubtitle(actor),
             quantity: 1,
             name: actor.name,
-            rowActions: DraftAnimalMemberRowActionRuntime.getRowActions({
+            rowActions: RowActionRuntime.getRowActions('vehicleDraftAnimal', {
               app: context.sheet,
               data: context,
               rowDocument: actor,
@@ -490,7 +478,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           actor,
           subtitle: this._getSubtitle(actor),
           quantity: groups[uuid],
-          rowActions: PassengerRowActionRuntime.getRowActions({
+          rowActions: RowActionRuntime.getRowActions('vehiclePassenger', {
             app: context.sheet,
             data: context,
             rowDocument: actor,
@@ -531,7 +519,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
         key: CONSTANTS.ITEM_TYPE_WEAPON,
         sectionActions: [],
         show: true,
-        columns: InventoryColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('inventory', {
           sheetDocument: this.document,
           tabId: CONSTANTS.TAB_STATBLOCK,
           sectionKey: CONSTANTS.ITEM_TYPE_WEAPON,
@@ -552,7 +540,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
         key: CONSTANTS.ITEM_TYPE_EQUIPMENT,
         sectionActions: [],
         show: true,
-        columns: InventoryColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('inventory', {
           sheetDocument: this.document,
           tabId: CONSTANTS.TAB_STATBLOCK,
           sectionKey: CONSTANTS.ITEM_TYPE_EQUIPMENT,
@@ -579,7 +567,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
         key,
         sectionActions: [],
         show: true,
-        columns: FeatureColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('feature', {
           sheetDocument: this.document,
           tabId: CONSTANTS.TAB_STATBLOCK,
           sectionKey: CONSTANTS.ITEM_TYPE_FEAT,
@@ -615,7 +603,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
         key: CONSTANTS.ITEM_TYPE_SPELL,
         sectionActions: [],
         show: true,
-        columns: SpellColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('spell', {
           sheetDocument: this.document,
           tabId: CONSTANTS.TAB_STATBLOCK,
           sectionKey: CONSTANTS.ITEM_TYPE_SPELL,
@@ -654,7 +642,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
 
       // partition to section
       if (itemIsInventoryType && !item.system.isMountable) {
-        ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -681,7 +669,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
         item.type === CONSTANTS.ITEM_TYPE_SPELL &&
         item.system.linkedActivity
       ) {
-        ctx.rowActions = SpellRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('spell', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -700,7 +688,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           spells[CONSTANTS.ITEM_TYPE_SPELL].items.push(item);
         }
       } else if (itemIsInventoryType) {
-        ctx.rowActions = InventoryRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('inventory', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -723,7 +711,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           },
         });
       } else if (item.type === CONSTANTS.ITEM_TYPE_FEAT) {
-        ctx.rowActions = FeatureRowActionRuntime.getRowActions({
+        ctx.rowActions = RowActionRuntime.getRowActions('feature', {
           app: context.sheet,
           data: context,
           rowDocument: item,
@@ -1469,7 +1457,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
             cr,
             subtitle,
             assignedTo: item,
-            rowActions: AssignedCrewMemberRowActionRuntime.getRowActions({
+            rowActions: RowActionRuntime.getRowActions('vehicleAssignedCrew', {
               app: context.sheet,
               data: context,
               rowDocument: actor,
@@ -1485,7 +1473,7 @@ export class Tidy5eVehicleSheetQuadrone extends getTidy5eActorSheetQuadroneBase<
           actor,
           cr,
           subtitle,
-          rowActions: UnassignedCrewMemberRowActionRuntime.getRowActions({
+          rowActions: RowActionRuntime.getRowActions('vehicleUnassignedCrew', {
             app: context.sheet,
             data: context,
             rowDocument: actor,
