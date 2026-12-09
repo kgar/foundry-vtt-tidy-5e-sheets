@@ -648,17 +648,22 @@ export type TabFooterActionRegistration = {
 };
 
 export type ColumnRegistrationTarget = {
-documentNames: string[];
+  documentNames: string[];
   documentTypes: string[];
   tabIds: string[];
   sectionKeys?: string[];
-}
+};
 
-export type RegisteredColumn = {
+export type RegisteredColumn = {};
 
-}
+export type ApiColumnRegistration = {
+  domain?: string | string[];
+  target: Partial<ColumnRegistrationTarget>;
+  definition: RegisteredColumn | RegisteredColumn[];
+  overwrite?: boolean;
+};
 
 export type ColumnRegistration = {
   target: ColumnRegistrationTarget;
   definition: RegisteredColumn;
-}
+};

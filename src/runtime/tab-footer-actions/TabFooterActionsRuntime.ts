@@ -7,6 +7,7 @@ import type { ConfiguredTabFooterAction } from '../types';
 import { lazy } from 'src/features/reactivity/lazy.svelte';
 import { CONSTANTS } from 'src/constants';
 import { warn } from 'src/utils/logging';
+import { SYMBOLS } from 'src/types/registry.types';
 
 class TabFooterActionsRuntimeImpl {
   protected _entries: Map<string, TabFooterActionRegistration> = new Map();
@@ -73,11 +74,10 @@ class TabFooterActionsRuntimeImpl {
     const result: typeof CONFIG.TIDY5E.tabFooterActions = {
       entries: new Map<string, ConfiguredTabFooterAction>(),
       partitions: {},
-      // TODO: uncomment these when Theme 3.0 is in the wild.
-      // [SYMBOLS.generated]:
-      //   'This config is generated. To ensure external changes are included every time this is generated, ' +
-      //   'use the hook "tidy5e-sheet.tabFooterActionsConfigChanged"',
-      // [SYMBOLS.readme]: 'TODO: readme here',
+      [SYMBOLS.generated]:
+        'This config is generated. To ensure external changes are included every time this is generated, ' +
+        'use the hook "tidy5e-sheet.tabFooterActionsConfigChanged"',
+      [SYMBOLS.readme]: 'TODO: readme here',
     };
 
     // Permute definitions into single entries
