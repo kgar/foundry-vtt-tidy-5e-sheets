@@ -38,7 +38,7 @@
     tabindex="0"
     class="tidy-table-button"
     data-action="toggle"
-    data-tooltip={'DND5E.CONCENTRATION.Action.Break'}
+    data-tooltip={'DND5E.CONCENTRATION.Action.Break.Full'}
   >
     <Dnd5eIcon src={`systems/dnd5e/icons/svg/break-concentration.svg`} />
   </a>
