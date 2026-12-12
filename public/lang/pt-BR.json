@@ -114,7 +114,21 @@
             "Increase": "Aumentar",
             "IncreaseNamed": "Aumentar {name}",
             "ViewDescription": "Visualizar {description}",
-            "CopyWithoutFormatting": "Copiar Sem Formatação"
+            "CopyWithoutFormatting": "Copiar Sem Formatação",
+            "ApplyNamed": "Aplicar {name}",
+            "Choose": "Escolher",
+            "ConfigureNamed": "Configurar {name}",
+            "ChooseNamed": "Escolher {name}",
+            "ChooseOne": "Escolha Um",
+            "DeleteNamed": "Excluir {name}",
+            "Export": "Exportar",
+            "ExportMultiple": "Exportar Vários",
+            "ExportNamed": "Exportar {name}",
+            "Import": "Importar",
+            "ImportMultiple": "Importar Vários",
+            "ImportNamed": "Importar {name}",
+            "NewNamed": "Novo {name}",
+            "SelectAll": "Selecionar Todos"
         },
         "BrokenLink": "Link Quebrado",
         "GMOnly": {
@@ -141,7 +155,18 @@
             "ActiveEffectOverride": "Este valor está sendo modificado por um Efeito Ativo e não pode ser editado."
         },
         "CopiedData": "Dados copiados de {prop}",
-        "CopiedWithoutFormatting": "Texto copiado sem formatação"
+        "CopiedWithoutFormatting": "Texto copiado sem formatação",
+        "Compendium": {
+            "Label": "Compêndio",
+            "LabelPl": "Compêndios"
+        },
+        "Preset": {
+            "Label": "Predefinição"
+        },
+        "Theme": {
+            "Label": "Tema",
+            "LabelPl": "Temas"
+        }
     },
     "TIDY5E.CONTAINER": {
         "Action": {
@@ -256,7 +281,8 @@
             "Miscellaneous": "Diversos",
             "Other": "Outro"
         },
-        "Title": "Filtros"
+        "Title": "Filtros",
+        "Label": "Filtro"
     },
     "TIDY5E.GROUP": {
         "Members": {
@@ -662,7 +688,63 @@
             },
             "UseHeaderBackground": {
                 "Hint": "Inclui estilos que suportam um cabeçalho colorido de ficha com uma imagem de fundo.",
-                "Title": "Usar Fundo do Cabeçalho"
+                "Title": "Usar Fundo do Cabeçalho",
+                "labelOff": "Sem Fundo no Cabeçalho"
+            },
+            "AdvancedFilterButton": "Usar Filtro Avançado",
+            "AdvancedFilterCustomHint": "Este filtro será salvo exatamente como está.",
+            "AdvancedFilterHint": "Atualizado com base nos campos acima à medida que você faz alterações. Para editar o filtro diretamente, alterne para a filtragem avançada.",
+            "AppliesTo": "Aplica-se a",
+            "ApplyThemeToEmbeddedDocuments": {
+                "Title": "Herdar Temas da Ficha Principal",
+                "Hint": "Os documentos filhos utilizarão primeiro o tema do documento pai antes de herdarem os temas do mundo."
+            },
+            "BasicFilterButton": "Usar Filtro Básico",
+            "BasicFilterConfirmText": "Retornar aos controles de filtro básico limpará o filtro atual.",
+            "BasicFilterConfirmTitle": "Confirmar: Usar Filtro Básico",
+            "CompendiaHint": "Também se aplica aos documentos nestes compêndios. Com a opção Apenas Documentos de Compêndios marcada, aplica-se exclusivamente a estes compêndios.",
+            "CompendiumHint": "Pesquisa apenas nos compêndios. Se você não adicionar nenhum abaixo, será aplicado a todos os compêndios.",
+            "CompendiumOnly": "Apenas Documentos de Compêndios",
+            "ExportThemesLabel": "Exportar Temas",
+            "Folder": "Pasta",
+            "FolderHint": "Corresponde aos documentos desta pasta e de todas as suas subpastas.",
+            "ImportThemesLabel": "Importar Temas",
+            "Name": "Nome do Tema",
+            "Options": "Opções de Tema",
+            "PresetHint": "Selecione uma predefinição para aplicar ao tema atual.",
+            "SheetTypes": "Filtrar por Tipos de Ficha",
+            "SortHint": "Os temas são aplicados em ordem de prioridade, de cima para baixo, quando seus filtros correspondem à ficha. Arraste e solte para reordená-los.",
+            "Summary": {
+                "AllSheets": {
+                    "one": "Toda {count} ficha de {document}",
+                    "other": "Todas as {count} fichas de {document}"
+                },
+                "SomeSheets": {
+                    "one": "{count} ficha de {document} ({types})",
+                    "other": "{count} fichas de {document} ({types})"
+                },
+                "InFolder": "Em {folder}",
+                "ThemeModeOnly": {
+                    "light": "Apenas Modo Claro",
+                    "dark": "Apenas Modo Escuro"
+                },
+                "ImportedOnly": "Apenas Importados",
+                "AllCompendia": "Todos os Compêndios",
+                "Compendia": {
+                    "one": "{count} Compêndio",
+                    "other": "{count} Compêndios"
+                },
+                "ImportedAndCompendia": {
+                    "one": "Importado e {count} compêndio",
+                    "other": "Importados e {count} compêndios"
+                },
+                "AdvancedFilterApplied": "Filtros Avançados Aplicados"
+            },
+            "ThemeMode": "Modo do Tema",
+            "ThemeModeAll": "Todos",
+            "ThemeModeHint": "Limita este tema de ficha a um modo de tema específico.",
+            "World": {
+                "Title": "Tema Padrão do Mundo"
             }
         },
         "World": {
