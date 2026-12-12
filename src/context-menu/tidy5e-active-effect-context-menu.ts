@@ -75,7 +75,7 @@ export function getActiveEffectContextOptions(
       group: 'state',
     },
     {
-      label: 'DND5E.CONCENTRATION.Action.Break',
+      label: 'DND5E.CONCENTRATION.Action.Break.Full',
       icon: '<dnd5e-icon src="systems/dnd5e/icons/svg/break-concentration.svg"></dnd5e-icon>',
       visible: () => isConcentrationEffect,
       onClick: () => app.document.endConcentration(effect),

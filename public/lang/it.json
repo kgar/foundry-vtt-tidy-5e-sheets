@@ -114,7 +114,21 @@
             "Increase": "Aumenta",
             "IncreaseNamed": "Aumenta {name}",
             "ViewDescription": "Vedi {description}",
-            "CopyWithoutFormatting": "Copia Senza Formattazione"
+            "CopyWithoutFormatting": "Copia Senza Formattazione",
+            "ApplyNamed": "Applica {name}",
+            "Choose": "Scegli",
+            "ConfigureNamed": "Configura {name}",
+            "ChooseNamed": "Scegli {name}",
+            "ChooseOne": "Scegli Uno",
+            "DeleteNamed": "Elimina {name}",
+            "Export": "Esporta",
+            "ExportMultiple": "Esporta Multiplo",
+            "ExportNamed": "Esporta {name}",
+            "Import": "Importa",
+            "ImportMultiple": "Importa Multiplo",
+            "ImportNamed": "Importa {name}",
+            "NewNamed": "Nuovo {name}",
+            "SelectAll": "Seleziona Tutto"
         },
         "BrokenLink": "Link non funzionante",
         "GMOnly": {
@@ -141,7 +155,18 @@
             "ActiveEffectOverride": "Questo valore è modificato da un Effetto Attivo e non può essere modificato."
         },
         "CopiedData": "Dati copiati da {prop}",
-        "CopiedWithoutFormatting": "Testo copiato senza formattazione"
+        "CopiedWithoutFormatting": "Testo copiato senza formattazione",
+        "Compendium": {
+            "Label": "Compendio",
+            "LabelPl": "Compendi"
+        },
+        "Preset": {
+            "Label": "Premipostazione"
+        },
+        "Theme": {
+            "Label": "Tema",
+            "LabelPl": "Temi"
+        }
     },
     "TIDY5E.CONTAINER": {
         "Action": {
@@ -164,7 +189,7 @@
             "Equip": "Equipaggia",
             "PickColor": "Scegli Colore",
             "Pin": "Fissa in Alto",
-            "PinToTab": "Fissa sulla scheda {tabName}",
+            "PinToTab": "Fissa sulla Scheda {tabName}",
             "Prepare": "Prepara",
             "RemoveAsInspirationSource": "Rimuovi come Fonte di Ispirazione",
             "RemoveFromSheetTab": "Rimuovi dalla Scheda",
@@ -256,7 +281,8 @@
             "Miscellaneous": "Varie",
             "Other": "Altro"
         },
-        "Title": "Filtri"
+        "Title": "Filtri",
+        "Label": "Filtro"
     },
     "TIDY5E.GROUP": {
         "Members": {
@@ -662,7 +688,63 @@
             },
             "UseHeaderBackground": {
                 "Hint": "Include stili che supportano un'intestazione di scheda colorata con una immagine di sfondo.",
-                "Title": "Usa Sfondo Intestazione"
+                "Title": "Usa Sfondo Intestazione",
+                "labelOff": "Nessuno Sfondo Intestazione"
+            },
+            "AdvancedFilterButton": "Usa Filtro Avanzato",
+            "AdvancedFilterCustomHint": "Questo filtro verrà salvato così com'è.",
+            "AdvancedFilterHint": "Aggiornato dai campi sopra come si apportano modifiche. Per modificare direttamente il filtro, passare al filtraggio avanzato.",
+            "AppliesTo": "Si Applica A",
+            "ApplyThemeToEmbeddedDocuments": {
+                "Title": "Eredita Temi Scheda Genitore",
+                "Hint": "I documenti figli utilizzeranno il tema di un documento genitore prima di ereditare i temi del mondo."
+            },
+            "BasicFilterButton": "Usa Filtro Base",
+            "BasicFilterConfirmText": "Tornare ai controlli di base del filtro cancellerà il filtro corrente.",
+            "BasicFilterConfirmTitle": "Conferma: Utilizza Filtro Base",
+            "CompendiaHint": "Si applica anche ai documenti in questi compendi. Con Solo Documenti Compendio controllati, si applica solo a questi compendi.",
+            "CompendiumHint": "Cerca Solo Compendi. Se non ne aggiungi di seguito, si applicherà a ogni compendio.",
+            "CompendiumOnly": "Solo Documenti Compendio",
+            "ExportThemesLabel": "Temi Esportazione",
+            "Folder": "Cartella",
+            "FolderHint": "Trova i documenti in questa cartella e in tutte le sue sottocartelle.",
+            "ImportThemesLabel": "Temi Importazione",
+            "Name": "Nome Tema",
+            "Options": "Opzioni Tema",
+            "PresetHint": "Seleziona una preimpostazione da applicare al tema corrente.",
+            "SheetTypes": "Filtra per Tipo Scheda",
+            "SortHint": "I temi vengono applicati in ordine di priorità, dall'alto verso il basso, quando i relativi filtri corrispondono a un foglio. Trascina e rilascia per modificare l'ordine.",
+            "Summary": {
+                "AllSheets": {
+                    "one": "Tutta la scheda {count} {document}",
+                    "other": "Tutte le schede {count} {document}"
+                },
+                "SomeSheets": {
+                    "one": "Scheda {count} {document} ({types})",
+                    "other": "Schede {count} {document} ({types})"
+                },
+                "InFolder": "In {folder}",
+                "ThemeModeOnly": {
+                    "light": "Solo modalità chiara",
+                    "dark": "Solo modalità scura"
+                },
+                "ImportedOnly": "Solo Importati",
+                "AllCompendia": "Tutti i Compendi",
+                "Compendia": {
+                    "one": "{count} Compendio",
+                    "other": "{count} Compendi"
+                },
+                "ImportedAndCompendia": {
+                    "one": "Importati e {count} compendio",
+                    "other": "Importati e {count} Compendi"
+                },
+                "AdvancedFilterApplied": "Filtri avanzati applicati"
+            },
+            "ThemeMode": "Modalità Tema",
+            "ThemeModeAll": "Tutti",
+            "ThemeModeHint": "Limita solo il tema di questa scheda a una specifica modalità.",
+            "World": {
+                "Title": "Tema Predefinito Mondo"
             }
         },
         "World": {
