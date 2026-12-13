@@ -11,6 +11,7 @@ import type {
   ActivityColumnSpec,
   BastionFacilityColumnSpec,
   BastionOrderColumnSpec,
+  ColumnSpecification,
   EffectColumnSpec,
   EncounterCombatantColumnSpec,
   EncounterMemberColumnSpec,
@@ -66,6 +67,8 @@ import GroupVehicleDtColumn from 'src/sheets/quadrone/item/columns/GroupVehicleD
 import { systemSettings } from 'src/settings/settings.svelte';
 import { CONSTANTS } from 'src/constants';
 import type { TidyConfig } from 'src/types/registry.types';
+import ProgressColumn from 'src/sheets/quadrone/item/columns/ProgressColumn.svelte';
+import PrimaryNameColumn from 'src/sheets/quadrone/item/columns/PrimaryNameColumn.svelte';
 
 export type TidyColumnsRegistry = ReturnType<typeof getColumnsRegistry>;
 
@@ -1358,6 +1361,53 @@ export function getColumnsRegistry() {
     } satisfies VehicleCrewColumnSpec<
       typeof HtmlColumn,
       typeof VehicleCrewAssignToColumn
+    >,
+    progress: {
+      header: {
+        component: HtmlColumn,
+        props: () => ({
+          html: FoundryAdapter.localize('Progress'),
+        }),
+      },
+      cell: {
+        component: ProgressColumn,
+        props: (args: any) => ({
+          value: args.value,
+          max: args.max,
+          class: args.class,
+          unit: args.unit,
+        }),
+      },
+      widthRems: 10,
+    } satisfies ColumnSpecification<
+      any,
+      any,
+      any,
+      any,
+      typeof HtmlColumn,
+      typeof ProgressColumn
+    >,
+    primaryName: {
+      header: {
+        component: HtmlColumn,
+        props: () => ({
+          html: 'TODO',
+        }),
+      },
+      cell: {
+        component: PrimaryNameColumn,
+        props: (args: any) => ({
+          name: args.name,
+        }),
+      },
+      widthRems: 1,
+    } satisfies ColumnSpecification<
+      any,
+      any,
+      any,
+      any,
+      typeof HtmlColumn,
+      typeof PrimaryNameColumn
     >,
   };
 }

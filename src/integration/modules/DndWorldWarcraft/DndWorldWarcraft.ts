@@ -27,45 +27,44 @@ export class DndWorldWarcraftModuleIntegration implements ModuleIntegrationBase 
             id: 'primary-name',
             primary: true,
             props: (params) => ({
-              name: params.entry.name,
-              image: params.entry.img,
+              name: params.entry.recipe.name,
+              image: params.entry.recipe.img,
             }),
             order: 10,
             priority: 10,
           },
-          // TODO: create progress column that supports value/max
           {
             id: 'progress',
             primary: true,
             props: (params) => ({
-              value: params.entry.value,
-              max: params.entry.max,
+              value: params.entry.progress.value,
+              max: params.entry.progress.max,
+              unit: 'DND5E.TimeDay',
             }),
             order: 10,
             priority: 10,
           },
         ],
-        id: 'tidy5e-sheet--inventory-crafting-table',
+        id: 'dnd-world-warcraft--inventory-crafting-table',
         rows: (params) => {
-          // TODO: get these from the API
-          return [];
+          return warcraftApi.crafting.getCraftingTasks(params.document);
         },
         rowActions: {
           advanceCrafting: {
             icon: 'fa-solid fa-hammer',
             onClick: (params) => {
-              // TODO
+              warcraftApi.advanceCrafting(params.document, params.entry.index);
             },
             condition: (params) => params.editable,
-            tooltip: 'TODO: Advance Crafting loc key from module',
+            tooltip: 'WOW.Crafting.Action.Advance',
           },
           cancelCrafting: {
             icon: 'fa-solid fa-trash',
             onClick: (params) => {
-              // TODO
+              warcraftApi.cancelCrafting(params.document, params.entry.index);
             },
             condition: (params) => params.editable,
-            tooltip: 'TODO: Cancel Crafting loc key from module',
+            tooltip: 'WOW.Crafting.Action.Delete',
           },
         },
         sectionClass: ['dnd-world-warcraft', 'inventory-crafting-table'],
@@ -80,11 +79,12 @@ export class DndWorldWarcraftModuleIntegration implements ModuleIntegrationBase 
       },
       definition: {
         icon: 'fa-solid fa-hammer',
-        id: 'tidy5e-sheet--wow-crafting-button',
+        id: 'dnd-world-warcraft--wow-crafting-button',
         onClick: (params) => {
           warcraftApi.crafting.openCrafting(params.document);
         },
         condition: (params) => params.editable,
+        tooltip: 'WOW.Crafting.Action.Craft',
       },
     });
   }
