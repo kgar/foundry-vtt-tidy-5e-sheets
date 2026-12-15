@@ -1012,15 +1012,24 @@ export function getTidy5eActorSheetQuadroneBase<
           CONFIG.DND5E.difficultTerrainTypes[t]?.label ??
           (EXTRAS[t] ? FoundryAdapter.localize(EXTRAS[t]) : t);
 
-        const label = hasAll
-          ? FoundryAdapter.localize(
-              'TIDY5E.CHARACTER.Traits.DifficultTerrain.IgnoreAll',
-            )
+        const types = hasAll
+          ? getTerrainLabel('all')
           : new Intl.ListFormat(game.i18n.lang).format(
               [...systemMovement.ignoredDifficultTerrain]
                 .map((t: string) => getTerrainLabel(t))
                 .filter((l): l is string => !!l),
             );
+
+        const label = hasAll
+          ? FoundryAdapter.localize(
+              'TIDY5E.CHARACTER.Traits.DifficultTerrain.IgnoreAll',
+            )
+          : types;
+        
+        const tooltip = FoundryAdapter.localize(
+          'TIDY5E.CHARACTER.Traits.DifficultTerrain.Ignores',
+          { type: types },
+        );
 
         speeds.push({
           key: 'ignoredDifficultTerrain',
@@ -1028,6 +1037,8 @@ export function getTidy5eActorSheetQuadroneBase<
           units: '',
           value: '',
           unitsKey: '',
+          icons: [{ icon: 'fa-solid fa-person-hiking', label: tooltip }],
+          attributes: { 'data-tooltip': tooltip },
         });
       }
 

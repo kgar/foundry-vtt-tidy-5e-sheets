@@ -96,7 +96,8 @@
     },
     "Traits": {
       "DifficultTerrain": {
-        "IgnoreAll": "Ignore All Difficult Terrain"
+        "IgnoreAll": "Ignore All Difficult Terrain",
+        "Ignores": "Ignores Difficult Terrain: {type}"
       },
       "Title": "Character Traits"
     }

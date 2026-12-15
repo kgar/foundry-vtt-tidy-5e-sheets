@@ -456,7 +456,10 @@
 
           <!-- Special Movement and Ignored Difficult Terrain -->
           {#each context.speeds.filter((s) => s.key === 'special' || s.key === 'ignoredDifficultTerrain') as speed}
-            <li class="pill">
+            <li class="pill" {...speed.attributes}>
+              {#each speed.icons ?? [] as icon}
+                <i class={icon.icon} data-tooltip={icon.label}></i>
+              {/each}
               <span class="font-label-medium">{speed.label}</span>
             </li>
           {/each}
