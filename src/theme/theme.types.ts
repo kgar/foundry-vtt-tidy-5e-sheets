@@ -76,7 +76,12 @@ export type ThemeSettingsConfigurationOptions = {
   alternateDefaults?: Partial<ThemeSettings>;
 };
 
-export type PortraitShape = 'transparent' | 'round' | 'square' | 'token';
+export type PortraitShape =
+  | 'transparent'
+  | 'round'
+  | 'square'
+  | 'full'
+  | 'token';
 
 export type ThemeFilterData = {
   /**

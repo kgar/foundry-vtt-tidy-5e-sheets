@@ -93,7 +93,13 @@
         border: none;
       }
 
-      &.transparent {
+      &.full {
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      &:is(.transparent, .full) {
         border: none;
         position: relative;
 

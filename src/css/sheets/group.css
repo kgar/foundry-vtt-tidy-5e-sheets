@@ -137,6 +137,11 @@
       object-fit: cover;
       object-position: top center;
     }
+
+    &.full img {
+      object-fit: contain;
+      object-position: center;
+    }
   }
 
   /* Sidebar traits */
@@ -338,7 +343,7 @@
       }
     }
 
-    &.transparent {
+    &:is(.transparent, .full) {
       &::before {
         content: '';
         border-color: transparent;
@@ -365,7 +370,7 @@
     }
 
     &.dead {
-      &:not(.transparent) {
+      &:not(.transparent, .full) {
         background-color: var(--t5e-component-card-dark-darker);
 
         .dead-overlay {
@@ -400,7 +405,7 @@
         z-index: -1;
       }
 
-      &.transparent {
+      &:is(.transparent, .full) {
         img {
           filter: grayscale(1);
           opacity: 0.75;
@@ -735,7 +740,7 @@
     .tidy-tab:is(.members, .combat) .actor-image {
       --t5e-group-actor-image-hover-filter: drop-shadow(0 0 0.25rem oklch(from var(--t5e-theme-color-highlight) l c h / 0.5));
 
-      &.transparent {
+      &:is(.transparent, .full) {
         --t5e-group-actor-image-hover-filter: drop-shadow(0 0 0.5rem oklch(from var(--t5e-theme-color-default) l c h / 0.4));
       }
     }

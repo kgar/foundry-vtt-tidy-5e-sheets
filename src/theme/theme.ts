@@ -340,7 +340,7 @@ export class Theme {
   /* -------------------------------------------- */
 
   static getActorPortraitShapes(): PortraitShape[] {
-    return ['round', 'transparent', 'square', 'token'];
+    return ['round', 'transparent', 'square', 'full', 'token'];
   }
 
   static getActorPortraitShape(doc: any): PortraitShape {

@@ -688,6 +688,7 @@
       "Options": "Theme Options",
       "PortraitShape": {
         "option": {
+          "full": "Full",
           "round": "Round",
           "square": "Square",
           "token": "Token",
