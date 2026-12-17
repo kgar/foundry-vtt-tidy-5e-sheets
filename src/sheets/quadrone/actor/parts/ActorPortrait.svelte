@@ -34,6 +34,7 @@
     transparent: 'fa-user',
     round: 'fa-circle-user',
     square: 'fa-square-user',
+    full: 'fa-image-portrait',
     token: 'fa-circle',
   };
 

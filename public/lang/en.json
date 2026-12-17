@@ -38,6 +38,12 @@
         "Tooltip": "Inspiration Source"
       }
     },
+    "Movement": {
+      "Slowed": {
+        "Label": "Slowed",
+        "Tooltip": "Walking speed is reduced to half or less."
+      }
+    },
     "Proficiency": {
       "Abbreviation": "Prof"
     },
@@ -90,7 +96,8 @@
     },
     "Traits": {
       "DifficultTerrain": {
-        "IgnoreAll": "Ignore All Difficult Terrain"
+        "IgnoreAll": "Ignore All Difficult Terrain",
+        "Ignores": "Ignores Difficult Terrain: {type}"
       },
       "Title": "Character Traits"
     }
@@ -681,6 +688,7 @@
       "Options": "Theme Options",
       "PortraitShape": {
         "option": {
+          "full": "Full",
           "round": "Round",
           "square": "Square",
           "token": "Token",

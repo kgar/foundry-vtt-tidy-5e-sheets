@@ -71,6 +71,7 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    position: relative;
 
     > * {
       display: flex;
@@ -91,6 +92,11 @@
       position: absolute;
       inset-block-start: -0.125rem;
       inset-inline-end: -0.25rem;
+    }
+
+    /* Shown only on the card layouts (compact and basic theme). */
+    .ability-proficiency-indicator {
+      display: none;
     }
 
     .ability-bonus-container {
@@ -165,6 +171,8 @@
     }
 
     .ability-save-container {
+      gap: 0.0625rem;
+
       .ability-save {
         width: 100%;
         justify-content: center;
@@ -172,6 +180,16 @@
         > * {
           flex: 0;
         }
+      }
+
+      &:has(.ability-proficiency-toggle) .ability-save {
+        width: auto;
+      }
+
+      /* Colors come from the skills sidebar rule in actors.css. */
+      .ability-proficiency-toggle {
+        --t5e-button-size: var(--font-size-13);
+        margin-inline-end: 0.125rem;
       }
     }
 
@@ -189,7 +207,7 @@
 
     .ability-save {
       border: none;
-      gap: 0.0625rem;
+      gap: 0;
       height: 1.75rem;
       padding: 0;
       align-items: center;
@@ -397,10 +415,13 @@
 
     .ability .ability-bonus-container,
     .ability .ability-bonus-container.proficient,
-    .ac-container .shield,
-    .ability .initiative-score-container {
+    .ac-container .shield {
       width: 100%;
       height: auto;
+      min-width: auto;
+    }
+    .ability .initiative-score-container {
+      width: 100%;
       min-width: auto;
     }
 
@@ -454,6 +475,15 @@
     .ability-label-container {
       margin-block-start: 0rem;
     }
+
+    /* Replaces the saving throw shield */
+    .ability-save-container:has(.ability-proficiency-toggle) .ability-save .icon {
+      display: none;
+    }
+
+    .ability-proficiency-toggle {
+      order: 1;
+    }
   }
 
   /* Smallest abilities and basic theme overlaps
@@ -496,7 +526,7 @@
       .initiative-score-container {
         .button-config {
           inset-block-start: auto;
-          inset-block-end: -1.25rem;
+          inset-block-end: -1rem;
           inset-inline-end: calc(50% - 0.875rem);
         }
       }
@@ -613,6 +643,22 @@
     .ability.has-proficiency .ability-score span {
       color: var(--t5e-color-text-default);
     }
+
+    .ability .ability-proficiency-indicator {
+      display: block;
+      width: calc(var(--t5e-size-2x) - var(--t5e-size-1));
+      height: calc(var(--t5e-size-2x) - var(--t5e-size-1));
+      border-radius: 100%;
+      background-color: var(--t5e-theme-color-lighter);
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: -0.125rem;
+      translate: 0 -50%;
+    }
+
+    .ability:has(.ability-proficiency-indicator) .ability-score {
+      margin-inline-start: -0.3125rem;
+    }
   }
 
   .ability-abbr {
@@ -641,8 +687,7 @@
       .ability.initiative {
         --ability-collapsed-bg: oklch(from var(--t5e-component-card-darker) l c h / 0.80);
         --ability-collapsed-outline: var(--t5e-color-palette-gold-62);
-      }
-    }
+      }    }
   }
 
   /* Parchment theme, light mode styles. */
@@ -743,24 +788,6 @@
 
       .abilities-container-inner {
         justify-content: space-between;
-
-        .ability-proficiency-indicator {
-          width: var(--t5e-size-2x);
-          height: var(--t5e-size-2x);
-          border-radius: 100%;
-          background-color: var(--t5e-theme-color-lighter);
-          position: absolute;
-          margin-block-start: 0.0625rem;
-          right: -0.375rem;
-
-          &.config-button-visible {
-            display: none;
-          }
-        }
-
-        .ability:has(.proficient) .ability-score {
-          margin-inline-start: -0.375rem;
-        }
 
         .ac-container .shield {
           margin-block-start: 0.375rem;

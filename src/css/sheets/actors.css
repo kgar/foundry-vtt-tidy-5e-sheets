@@ -993,7 +993,8 @@
     }
   }
 
-  .use-ability-list .proficiency {
+
+  :is(.use-ability-list, .ability-save-container) .proficiency {
     --_fill: var(--t5e-theme-color-default);
     aspect-ratio: 1;
     display: flex;
@@ -1454,7 +1455,7 @@
       --t5e-filigree-header-border-color: var(--t5e-color-palette-gold-45);
     }
 
-    .use-ability-list button.proficiency {
+    :is(.use-ability-list, .ability-save-container) button.proficiency {
       --_fill: var(--t5e-theme-color-lighter);
 
       /* More specific than the `[data-proficiency='0']` hover fill above. */

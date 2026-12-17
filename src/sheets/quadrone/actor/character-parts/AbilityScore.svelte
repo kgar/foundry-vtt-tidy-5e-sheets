@@ -1,18 +1,33 @@
 <script lang="ts">
   import { CONSTANTS } from 'src/constants';
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
-  import type { ActorAbilityContextEntry } from 'src/types/types';
+  import { getSheetContext } from 'src/sheets/sheet-context.svelte';
+  import type {
+    ActorAbilityContextEntry,
+    CharacterSheetQuadroneContext,
+    NpcSheetQuadroneContext,
+    VehicleSheetQuadroneContext,
+  } from 'src/types/types';
   import { settings } from 'src/settings/settings.svelte';
   import { getModifierData } from 'src/utils/formatting';
   import { tick } from 'svelte';
+  import ProficiencyCycle from '../parts/ProficiencyCycle.svelte';
 
   type Props = {
     ability: ActorAbilityContextEntry;
-    unlocked: boolean;
-    disabled: boolean;
     onScoreChanged?: (newValue: number) => Promise<void>;
   };
-  let { ability, unlocked, disabled, onScoreChanged }: Props = $props();
+  let { ability, onScoreChanged }: Props = $props();
+  let context = $derived(
+    getSheetContext<
+      | CharacterSheetQuadroneContext
+      | NpcSheetQuadroneContext
+      | VehicleSheetQuadroneContext
+    >(),
+  );
+
+  const unlocked = $derived(context.unlocked);
+  const disabled = $derived(!context.owner);
 
   const swapAbilityScoreAndBonusEnabled = $derived(
     settings.value.swapAbilityScoreAndBonus,
@@ -216,12 +231,8 @@
           class="font-label-large color-text-default"
           data-tidy-sheet-part="ability-value">{mod.value}</span
         >
-        {#if ability.proficient === CONSTANTS.PROFICIENCY_PROFICIENT}
-          <span
-            class="ability-proficiency-indicator {unlocked
-              ? 'config-button-visible'
-              : ''}"
-          ></span>
+        {#if !unlocked && ability.proficient === CONSTANTS.PROFICIENCY_PROFICIENT}
+          <span class="ability-proficiency-indicator"></span>
         {/if}
       </button>
     {:else if unlocked}
@@ -232,10 +243,6 @@
         data-tidy-sheet-part="ability-score"
       >
         <span class="font-title-small color-text-default">{ability.value}</span>
-        {#if ability.proficient === CONSTANTS.PROFICIENCY_PROFICIENT}
-          <span class="ability-proficiency-indicator config-button-visible"
-          ></span>
-        {/if}
       </label>
     {:else}
       <span
@@ -270,6 +277,18 @@
     {/if}
   </div>
   <div class="ability-save-container">
+    {#if unlocked && !disabled}
+      <ProficiencyCycle
+        class="ability-proficiency-toggle"
+        actor={context.actor}
+        aria-label={localize(ability.hover)}
+        data-tooltip=""
+        {disabled}
+        path="system.abilities.{ability.key}.proficient"
+        type="ability"
+        value={ability.source?.proficient ?? 0}
+      />
+    {/if}
     <button
       type="button"
       aria-label={savingThrowTooltip}
