@@ -23,6 +23,7 @@ import type { TidyDialog } from 'src/features/dialog/TidyDialog.svelte';
 import type { RegisteredTableBlock } from 'src/api/api.blocks.types';
 import type { ConfiguredTabFooterAction } from 'src/runtime/types';
 import type { TidyColumnsRegistry, TidyRowActionsRegistry } from 'src/registry';
+import type { ComponentWithProps } from 'src/utils/component';
 
 /**
  * `CONFIG.TIDY5E`, the configuration backbone of Tidy 5e Sheets. Contains runtime data, components,
@@ -186,6 +187,12 @@ export type ConfiguredBlock =
   ConfiguredTableBlock; /* & FutureConfiguredBlockTypesHere */
 
 export type ConfiguredTableBlock = RegisteredTableBlock;
+
+// TODO: find a better home someday
+
+export type RenderableBlock<
+  TComponent extends Component<any, any, any> = Component<any, any, any>,
+> = ComponentWithProps<TComponent>;
 
 /**
  * A collection of reusable svelte components across Tidy's configurable features.

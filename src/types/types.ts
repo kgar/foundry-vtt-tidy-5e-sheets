@@ -72,6 +72,7 @@ import type {
   VehiclePassengerColumnSpec,
 } from './columns.types';
 import type { Tidy5eFactionSheetQuadrone } from 'src/sheets/quadrone/Tidy5eFactionSheetQuadrone.svelte';
+import type { RenderableBlock, TabId } from './registry.types';
 
 export type Actor5e = any;
 export type Folder = any;
@@ -590,6 +591,7 @@ export type SpecialTraits = {
 
 // TODO: Try to eliminate this because it's already being
 export type DocumentSheetV2Context<TDocument> = {
+  blocks: Record<TabId, RenderableBlock>;
   config: typeof CONFIG.DND5E;
   /** The game world's default currency when a single currency is needed. */
   defaultCurrency: CurrencyItemConfig & { key: string };
