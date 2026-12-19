@@ -1104,6 +1104,7 @@ export type NpcSheetQuadroneContext = {
   specialTraits: ActorTraitContext[];
   species?: ActorTraitItemContext;
   speeds: ActorSpeedSenseEntryContext[];
+  speedTraitEntries: ActorTraitContext[];
   spellbook: SpellbookSection[];
   spellcasting: (SpellcastingClassContext | NpcSpellcastingContext)[];
   spellComponentLabels: Record<string, string>;
@@ -1128,6 +1129,7 @@ export type GroupMemberQuadroneContext = {
   encumbrance: GroupMemberEncumbranceContext;
   highlightColor: string | undefined;
   inspirationSource: InspirationSource | undefined;
+  isPrimaryVehicle: boolean;
   portrait: MultiActorMemberPortraitContext;
   gold: string;
   goldAbbreviation: string;
@@ -1306,6 +1308,15 @@ export type GroupSkillRollProcessConfiguration = {
   // members?: Set<string>; 🤞 https://github.com/foundryvtt/dnd5e/issues/6165
 };
 
+export type GroupInventorySourceContext = {
+  /** The user owns both the group and its primary vehicle, so they can switch inventories. */
+  canToggle: boolean;
+  /** The vehicle's cargo load, when its inventory is showing. */
+  encumbrance: EncumbranceContext | undefined;
+  /** The inventory tab is showing the primary vehicle's items. */
+  isVehicle: boolean;
+};
+
 export type GroupSheetQuadroneContext = {
   abilities: GroupAbility[];
   effects: ActiveEffectSection[];
@@ -1315,6 +1326,7 @@ export type GroupSheetQuadroneContext = {
       summary: string;
     };
   };
+  inventorySource: GroupInventorySourceContext;
   memberContext: GroupMembersQuadroneContext;
   bastionsContext: GroupBastionsQuadroneContext;
   members: GroupMemberSection[];
@@ -1322,6 +1334,12 @@ export type GroupSheetQuadroneContext = {
   travel: {
     currentPace: TravelPaceConfigEntry;
     paces: TravelPaceConfigEntry[];
+    /** False when a non-land vehicle is set as the primary vehicle, blocking changes. */
+    paceAvailable: boolean;
+    /** Travel distance per travel method, checks the primary vehicle when set. */
+    paceValues: Record<string, number>;
+    /** True if a group member is slowed (doesn't check vehicles). */
+    slowed: boolean;
     /** 1 (slow), 2 (normal), or 3 (fast), corresponding to the slowest speed, any speed in between, and the fastest speed, respectively. */
     speed: number;
     units: {
@@ -1570,6 +1588,8 @@ export type VehicleSheetQuadroneContext = {
   passengerBrokenLinks: string[];
   quality: number;
   size: ActorSizeContext;
+  /** Warning tags that lead the sidebar Speed list, such as Slowed. */
+  modifiedSpeedTraits: ActorTraitContext[];
   speeds: ActorSpeedSenseEntryContext[];
   spellComponentLabels: Record<string, string>;
   statblock: (

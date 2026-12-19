@@ -275,12 +275,10 @@
         {#each context.abilities as ability}
           <AbilityScore
             {ability}
-            unlocked={context.unlocked}
             onScoreChanged={(score) =>
               context.actor.update({
                 [`system.abilities.${ability.key}.value`]: score,
               })}
-            disabled={!context.owner}
           />
         {/each}
         <div class="ability initiative flexcol aux-config">

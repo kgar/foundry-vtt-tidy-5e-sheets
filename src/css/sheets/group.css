@@ -58,7 +58,12 @@
 
         .button.button-icon-only {
           --size: var(--t5e-field-size-small);
+          --t5e-button-disabled-icon-color: var(--t5e-theme-color-foreground-disabled);
           margin: -0.25rem 0;
+        }
+
+        .slowed {
+          color: var(--t5e-color-palette-orange-70);
         }
 
         .button-icon-only:hover,
@@ -70,8 +75,16 @@
       }
 
       &.group-speeds {
-        margin-left: 0.625rem;
-        margin-bottom: var(--t5e-size-halfx);
+        margin-inline-start: 0.625rem;
+        margin-block-end: var(--t5e-size-halfx);
+
+        &.no-pace {
+          margin-inline-start: 1rem;
+        }
+
+        .primary-vehicle {
+          margin-inline-start: var(--t5e-size-1x);
+        }
       }
 
       .xp-pool {
@@ -123,6 +136,11 @@
       width: var(--t5e-table-avatar-size);
       object-fit: cover;
       object-position: top center;
+    }
+
+    &.full img {
+      object-fit: contain;
+      object-position: center;
     }
   }
 
@@ -190,6 +208,10 @@
   .hit-points {
     display: flex;
     gap: var(--t5e-size-halfx);
+  }
+
+  .walk-speed .slowed {
+    color: var(--t5e-color-palette-orange-70);
   }
 
   .flexrow.hit-die,
@@ -321,7 +343,7 @@
       }
     }
 
-    &.transparent {
+    &:is(.transparent, .full) {
       &::before {
         content: '';
         border-color: transparent;
@@ -339,7 +361,7 @@
 
     &.token {
       img {
-        filter: var(--t5e-filter-drop-shadow-token);
+        filter: drop-shadow(0 0 0.1875rem var(--t5e-color-palette-grey-0));
       }
 
       &::before {
@@ -348,7 +370,7 @@
     }
 
     &.dead {
-      &:not(.transparent) {
+      &:not(.transparent, .full) {
         background-color: var(--t5e-component-card-dark-darker);
 
         .dead-overlay {
@@ -383,7 +405,7 @@
         z-index: -1;
       }
 
-      &.transparent {
+      &:is(.transparent, .full) {
         img {
           filter: grayscale(1);
           opacity: 0.75;
@@ -646,6 +668,11 @@
         cursor: pointer;
       }
 
+      /* Fix square size portrait */
+      .actor-image.square {
+        --t5e-table-avatar-size: 3.125rem;
+      }
+
       .progress {
         min-height: 1.125rem;
         overflow: unset;
@@ -667,6 +694,37 @@
     .inventory-footer {
       justify-content: flex-end;
     }
+
+    /* TODO: Restyle to move to the top and keep switch buttons at the bottom */
+    .tab-content:has(.inventory-source) {
+      padding-block-end: var(--t5e-size-2x);
+    }
+
+    .tidy-table-container:has(~ .inventory-source) {
+      padding-block-end: 0;
+    }
+
+    .inventory-source {
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--t5e-size-2x);
+
+      .button {
+        flex: 0 1 auto;
+      }
+
+      .button-borderless:not(:hover) {
+        --t5e-button-text: var(--t5e-color-text-lightest);
+        --t5e-button-icon: var(--t5e-color-text-lightest);
+      }
+
+      .encumbrance-container {
+        flex: 1;
+        min-inline-size: 0;
+      }
+    }
   }
 
   &:where(.theme-light) {
@@ -682,7 +740,7 @@
     .tidy-tab:is(.members, .combat) .actor-image {
       --t5e-group-actor-image-hover-filter: drop-shadow(0 0 0.25rem oklch(from var(--t5e-theme-color-highlight) l c h / 0.5));
 
-      &.transparent {
+      &:is(.transparent, .full) {
         --t5e-group-actor-image-hover-filter: drop-shadow(0 0 0.5rem oklch(from var(--t5e-theme-color-default) l c h / 0.4));
       }
     }
