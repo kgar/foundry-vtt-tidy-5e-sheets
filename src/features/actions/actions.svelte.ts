@@ -15,7 +15,7 @@ import type {
 import { error } from 'src/utils/logging';
 import { SpellUtils } from 'src/utils/SpellUtils';
 import { TidyFlags } from 'src/foundry/TidyFlags';
-import { FeatureColumnRuntime } from 'src/runtime/table-columns/FeatureColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 import type { ColumnPartitionOptions } from 'src/types/columns.types';
 
 const itemTypeSortValues: Record<string, number> = {
@@ -91,7 +91,7 @@ function buildActionSectionsQuadrone(
       key: activationType,
       show: true,
       sectionActions: [],
-      columns: FeatureColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('feature', {
         ...sharedColumnSpecParams,
         sectionKey: activationType,
       }),
@@ -116,7 +116,7 @@ function buildActionSectionsQuadrone(
           section: customSectionName,
         },
         sectionActions: [],
-        columns: FeatureColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('feature', {
           ...sharedColumnSpecParams,
           sectionKey: customSectionName,
         }),
@@ -139,7 +139,7 @@ function buildActionSectionsQuadrone(
         label: FoundryAdapter.getActivationTypeLabel(activationType),
         show: true,
         sectionActions: [],
-        columns: FeatureColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('feature', {
           ...sharedColumnSpecParams,
           sectionKey: activationType,
         }),

@@ -9,7 +9,10 @@ export class HandlebarsTemplateRenderer {
 
   async render(data: any) {
     try {
-      return await renderTemplate(this.path, data);
+      return await foundry.applications.handlebars.renderTemplate(
+        this.path,
+        data,
+      );
     } catch (e) {
       error('Failed to render handlebars template', false, e);
       return '';

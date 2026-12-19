@@ -14,7 +14,7 @@ import type { ContainerCapacityContext } from 'src/types/types';
 import type { ContainerContentsRowActionsContext } from 'src/runtime/types';
 import { isNil } from 'src/utils/data';
 import { TidyFlags } from 'src/foundry/TidyFlags';
-import { ContainerContentsRowActionRuntime } from 'src/runtime/table-row-actions/ContainerContentsRowActionRuntime.svelte';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 /**
  * How container contents should be shown to the current user.
@@ -120,7 +120,7 @@ export class Container {
           sheetTabOrganization,
         );
 
-      ctx.rowActions = ContainerContentsRowActionRuntime.getRowActions({
+      ctx.rowActions = RowActionRuntime.getRowActions('containerContents', {
         app: sheet,
         data: context,
         rowDocument: item,

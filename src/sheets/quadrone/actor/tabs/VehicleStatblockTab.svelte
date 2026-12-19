@@ -24,14 +24,13 @@
   import { buildVehicleStatblockSections } from '../../../../settings/tab-options/VehicleStatblockTabOptions';
   import type { VehicleSheetQuadroneContext } from 'src/types/types';
   import SectionActionsColumnHeader from '../../item/columns/SectionActionsColumnHeader.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
-  import { InventoryColumnRuntime } from 'src/runtime/table-columns/InventoryColumnRuntime';
-  import { VehicleDraftAnimalColumnRuntime } from 'src/runtime/table-columns/VehicleDraftAnimalColumnRuntime';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import FeatureTable from '../../shared/FeatureTable.svelte';
   import SpellTable from '../../shared/SpellTable.svelte';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   const localize = FoundryAdapter.localize;
 
@@ -278,7 +277,7 @@
 
         {#if section.show && !emptyAndShouldHide}
           {const rowActionInfo = $derived(
-            RowActionRuntimeBase.getRowActionWidthInfo(
+            RowActionRuntime.getRowActionWidthInfo(
               section.items,
               (entry) => context.itemContext[entry.id]?.rowActions,
               context.unlocked ? section.sectionActions : [],
@@ -286,7 +285,7 @@
           )}
 
           {let hiddenColumns = $derived(
-            InventoryColumnRuntime.determineHiddenColumns(
+            ColumnRuntime.determineHiddenColumns(
               sectionsInlineWidth - rowActionInfo.widthPx,
               section.columns,
             ),
@@ -381,7 +380,7 @@
         )}
         {#if showSection}
           {const rowActionInfo = $derived(
-            RowActionRuntimeBase.getRowActionWidthInfo(
+            RowActionRuntime.getRowActionWidthInfo(
               section.members,
               (entry) => entry.rowActions,
               context.unlocked ? section.sectionActions : [],
@@ -389,7 +388,7 @@
           )}
 
           {const hiddenColumns = $derived(
-            VehicleDraftAnimalColumnRuntime.determineHiddenColumns(
+            ColumnRuntime.determineHiddenColumns(
               sectionsInlineWidth - rowActionInfo.widthPx,
               section.columns,
             ),

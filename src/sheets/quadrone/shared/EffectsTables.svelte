@@ -13,14 +13,14 @@
   import { CONSTANTS } from 'src/constants';
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import type { ItemSheetQuadroneContext } from 'src/types/item.types';
-  import { EffectColumnRuntime } from 'src/runtime/table-columns/EffectColumnRuntime.svelte';
   import { Theme } from 'src/theme/theme';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import EffectActionsColumnHeader from '../item/columns/EffectActionsColumnHeader.svelte';
   import RowActionsColumn from '../item/columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import type { EffectRowAction } from 'src/types/row-actions.types';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
     inlineWidth: number;
@@ -53,7 +53,7 @@
 {#each sections as section (section.key)}
   {#if section.show}
     {const rowActionInfo = $derived(
-      RowActionRuntimeBase.getRowActionWidthInfo(
+      RowActionRuntime.getRowActionWidthInfo(
         section.effects,
         (entry) => getLongestRowActionsFromNestedEffects(entry),
         context.unlocked ? section.sectionActions : [],
@@ -61,7 +61,7 @@
     )}
 
     {const hiddenColumns = $derived(
-      EffectColumnRuntime.determineHiddenColumns(
+      ColumnRuntime.determineHiddenColumns(
         inlineWidth - rowActionInfo.widthPx,
         section.columns,
         10,

@@ -53,7 +53,7 @@
     {subtitle}
     useTooltip={!favorite.reference}
   />
-  <div class="">
+  <div>
     <span class="modifier">
       <span class="sign">
         {modifier.sign}

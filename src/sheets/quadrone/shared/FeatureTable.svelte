@@ -1,8 +1,8 @@
 <script lang="ts">
   import TidyItemTable from 'src/components/table-quadrone/TidyItemTable.svelte';
   import { CONSTANTS } from 'src/constants';
-  import { FeatureColumnRuntime } from 'src/runtime/table-columns/FeatureColumnRuntime';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import type {
     Actor5e,
@@ -36,7 +36,7 @@
     );
 
   const rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(
+    RowActionRuntime.getRowActionWidthInfo(
       section.items,
       (entry) => context.itemContext[entry.id]?.rowActions,
       context.unlocked ? section.sectionActions : [],
@@ -44,7 +44,7 @@
   );
 
   let hiddenColumns = $derived(
-    FeatureColumnRuntime.determineHiddenColumns(
+    ColumnRuntime.determineHiddenColumns(
       sectionsInlineWidth - rowActionInfo.widthPx,
       section.columns,
     ),
