@@ -5,7 +5,7 @@ import type {
 } from 'src/api/api.blocks.types';
 import { CONSTANTS } from 'src/constants';
 import { lazy } from 'src/features/reactivity/lazy.svelte';
-import type { ConfiguredBlock } from 'src/types/registry.types';
+import { SYMBOLS, type ConfiguredBlock } from 'src/types/registry.types';
 import { warn } from 'src/utils/logging';
 
 class TidyBlockRuntimeImpl {
@@ -78,11 +78,10 @@ class TidyBlockRuntimeImpl {
     const result: typeof CONFIG.TIDY5E.blocks = {
       entries: new Map<string, ConfiguredBlock>(),
       partitions: {},
-      // TODO: uncomment these when Theme 3.0 is in the wild.
-      // [SYMBOLS.generated]:
-      //   'This config is generated. To ensure external changes are included every time this is generated, ' +
-      //   'use the hook "tidy5e-sheet.blocksConfigChanged"',
-      // [SYMBOLS.readme]: 'TODO: readme here',
+      [SYMBOLS.generated]:
+        'This config is generated. To ensure external changes are included every time this is generated, ' +
+        'use the hook "tidy5e-sheet.blocksConfigChanged"',
+      [SYMBOLS.readme]: 'TODO: readme here',
     };
 
     for (const entry of this._entries.values()) {
