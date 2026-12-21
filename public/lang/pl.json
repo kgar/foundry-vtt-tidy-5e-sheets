@@ -49,6 +49,12 @@
         },
         "Tool": {
             "Empty": "Brak biegłości w posługiwaniu się narzędziami."
+        },
+        "Movement": {
+            "Slowed": {
+                "Label": "Spowolnienie",
+                "Tooltip": "Szybkość chodu jest zmniejszona o połowę lub więcej."
+            }
         }
     },
     "TIDY5E.CHARACTER": {
@@ -59,7 +65,8 @@
         },
         "Traits": {
             "DifficultTerrain": {
-                "IgnoreAll": "Ignoruj każdy teren trudny"
+                "IgnoreAll": "Ignoruj każdy teren trudny",
+                "Ignores": "Ignoruje trudny teren: {type}"
             },
             "Title": "Atrybuty postaci"
         }
@@ -83,7 +90,20 @@
             "Decrease": "Zmniejsz",
             "DecreaseNamed": "Zmniejsz {name}",
             "Increase": "Zwiększ",
-            "IncreaseNamed": "Zwiększ {name}"
+            "IncreaseNamed": "Zwiększ {name}",
+            "ApplyNamed": "Zastosuj {name}",
+            "Choose": "Wybierz",
+            "ConfigureNamed": "Konfiguruj {name}",
+            "ChooseNamed": "Wybierz {name}",
+            "ChooseOne": "Wybierz jedno",
+            "DeleteNamed": "Usuń {name}",
+            "Export": "Eksportuj",
+            "ExportMultiple": "Eksportuj wiele",
+            "ExportNamed": "Eksportuj {name}",
+            "Import": "Importuj",
+            "ImportMultiple": "Importuj wiele",
+            "ImportNamed": "Importuj {name}",
+            "SelectAll": "Wybierz wszystkie"
         },
         "BrokenLink": "Uszkodzone połączenie",
         "GMOnly": {
@@ -110,6 +130,17 @@
         },
         "Warning": {
             "ActiveEffectOverride": "Ta wartość jest modyfikowana przez aktywny efekt i nie można jej edytować."
+        },
+        "Compendium": {
+            "Label": "Kompendium",
+            "LabelPl": "Kompendia"
+        },
+        "Preset": {
+            "Label": "Szablon"
+        },
+        "Theme": {
+            "Label": "Motyw",
+            "LabelPl": "Motywy"
         }
     },
     "TIDY5E.CONTAINER": {
@@ -225,7 +256,8 @@
             "Miscellaneous": "Różne",
             "Other": "Inne"
         },
-        "Title": "Filtry"
+        "Title": "Filtry",
+        "Label": "Filtr"
     },
     "TIDY5E.GROUP": {
         "Members": {
