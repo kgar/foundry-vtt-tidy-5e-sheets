@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { InputAttachments } from 'src/attachments/input-attachments.svelte';
   import { ItemCompendiumBrowse } from 'src/features/compendium/ItemCompendiumBrowse';
   import { getSheetContext } from 'src/sheets/sheet-context.svelte';
   import type { ClassValue } from 'svelte/elements';
@@ -37,8 +38,10 @@
 </script>
 
 {#if canBrowse}
-  <button
-    type="button"
+  <a
+    role="button"
+    tabindex="0"
+    {@attach InputAttachments.triggerClickOnKeydown}
     class={['button', { 'button-icon-only': iconOnly }, classValue]}
     aria-label={iconOnly ? label : undefined}
     data-tooltip={iconOnly ? '' : undefined}
@@ -49,5 +52,5 @@
     {#if !iconOnly}
       {label}
     {/if}
-  </button>
+  </a>
 {/if}

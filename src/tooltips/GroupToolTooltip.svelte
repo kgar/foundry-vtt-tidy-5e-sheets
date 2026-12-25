@@ -59,8 +59,8 @@
     <hr />
     <ul>
       <li class="group-tool-grid group-tooltip-header">
-        <div class=""></div>
-        <div class=""></div>
+        <div></div>
+        <div></div>
         <div class="text-align-right font-label-small color-text-lightest">
           {localize('DND5E.Passive')}
         </div>

@@ -59,7 +59,7 @@
           'DND5E.VEHICLE.FIELDS.attributes.capacity.cargo.value.label',
         )}
       </span>
-      <span class="">
+      <span>
         {context.system.attributes.capacity.cargo.value}
       </span>
       <span class="text-normal">

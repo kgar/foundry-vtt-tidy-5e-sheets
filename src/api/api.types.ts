@@ -6,6 +6,7 @@ import type { HtmlContent } from './content/HtmlContent';
 import type { HandlebarsContent } from './content/HandlebarsContent';
 import type { Actor5e } from 'src/types/types';
 import type { Item5e } from 'src/types/item.types';
+import type { ClassValue, HTMLAttributes } from 'svelte/elements';
 
 /**
  * Data provided after custom content has been prepared for rendering.
@@ -417,9 +418,9 @@ export type ItemToggleConfig = {
   icon?: string;
   /**
    * Optional callback that denotes whether the toggle switch is currently toggle on.
-   * Use this in combination with `onChange`. 
+   * Use this in combination with `onChange`.
    * Otherwise, this is handled automatically with the `field` property.
-   * 
+   *
    * @returns `true` for toggled on, `false` for toggled off
    */
   active?: (item: Item5e) => boolean;
@@ -593,4 +594,76 @@ export type TabEnabledCallbackFunctionOverrideOptions = {
    *   - `"overwrite"`: discard the original tab condition and exclusively use your conditions
    */
   mode?: 'and' | 'or' | 'overwrite';
+};
+
+// TODO: Document Tab Footer Action API types
+export type TabFooterActionRegistrationTarget = {
+  documentNames: string[];
+  documentTypes: string[];
+  tabIds: string[];
+};
+
+/** Common contextual data for the current table. */
+export type TabFooterActionContext = {
+  /** The current tab. */
+  tabId: string;
+
+  /** The sheet document. */
+  document: any;
+
+  /** Whether the sheet is in edit mode (`true`) or play mode (`false`). */
+  unlocked: boolean;
+
+  /** Whether the current user owns this document. */
+  owner: boolean;
+
+  /**
+   * Whether the document is currently editable.
+   * For example, a document in a locked compendium
+   * is not editable.
+   */
+  editable: boolean;
+};
+
+export type RegisteredTabFooterAction = {
+  id: string;
+  icon: string;
+  tooltip?: string;
+  text?: string;
+  condition?: (params: TabFooterActionContext) => boolean;
+  onClick: (params: TabFooterActionContext) => Promise<any> | void;
+  attributes?: HTMLAttributes<HTMLElement>;
+  cssClass?: ClassValue;
+};
+
+export type ApiTabFooterActionRegistration = {
+  target: Partial<TabFooterActionRegistrationTarget>;
+  definition: RegisteredTabFooterAction | RegisteredTabFooterAction[];
+  overwrite?: boolean;
+};
+
+export type TabFooterActionRegistration = {
+  target: TabFooterActionRegistrationTarget;
+  definition: RegisteredTabFooterAction;
+};
+
+export type ColumnRegistrationTarget = {
+  documentNames: string[];
+  documentTypes: string[];
+  tabIds: string[];
+  sectionKeys?: string[];
+};
+
+export type RegisteredColumn = {};
+
+export type ApiColumnRegistration = {
+  domain?: string | string[];
+  target: Partial<ColumnRegistrationTarget>;
+  definition: RegisteredColumn | RegisteredColumn[];
+  overwrite?: boolean;
+};
+
+export type ColumnRegistration = {
+  target: ColumnRegistrationTarget;
+  definition: RegisteredColumn;
 };

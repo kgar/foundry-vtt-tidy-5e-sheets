@@ -102,7 +102,7 @@
 </script>
 
 <div class="flexrow">
-  <h2 class="">
+  <h2>
     {localize('TIDY5E.COMMON.Theme.LabelPl')}
   </h2>
   <span class="flexshrink flexrow flexgap-1">

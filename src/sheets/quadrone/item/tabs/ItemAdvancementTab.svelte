@@ -9,14 +9,14 @@
   import TidyAdvancementTableRow from 'src/components/table-quadrone/TidyAdvancementTableRow.svelte';
   import { CONSTANTS } from 'src/constants';
   import { Theme } from 'src/theme/theme';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
-  import { AdvancementColumnRuntime } from 'src/runtime/table-columns/AdvancementColumnRuntime.svelte';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { observeResize } from 'src/features/resize-observation/attachments';
   import SectionActionsColumnHeader from '../columns/SectionActionsColumnHeader.svelte';
   import type { ItemAdvancementRowAction } from 'src/types/row-actions.types';
   import RowActionsColumn from '../columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   let localize = FoundryAdapter.localize;
 
@@ -51,7 +51,7 @@
     )}
 
     {const rowActionInfo = $derived(
-      RowActionRuntimeBase.getRowActionWidthInfo(
+      RowActionRuntime.getRowActionWidthInfo(
         section.items,
         (_entry) => arrayWithMostActions,
         context.unlocked ? section.sectionActions : [],
@@ -59,7 +59,7 @@
     )}
 
     {const hiddenColumns = $derived(
-      AdvancementColumnRuntime.determineHiddenColumns(
+      ColumnRuntime.determineHiddenColumns(
         sectionsInlineWidth - rowActionInfo.widthPx,
         section.columns,
       ),

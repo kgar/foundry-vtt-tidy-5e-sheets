@@ -10,13 +10,12 @@
   import TextInputQuadrone from 'src/components/inputs/TextInputQuadrone.svelte';
   import { Theme } from 'src/theme/theme';
   import { observeResize } from 'src/features/resize-observation/attachments';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import SectionActionsColumnHeader from '../../item/columns/SectionActionsColumnHeader.svelte';
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
-  import { VehicleAssignedCrewColumnRuntime } from 'src/runtime/table-columns/VehicleAssignedCrewColumnRuntime';
-  import { VehiclePassengerColumnRuntime } from 'src/runtime/table-columns/VehiclePassengerColumnRuntime';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
+    import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   let context = $derived(getVehicleSheetQuadroneContext());
 
@@ -193,12 +192,12 @@
         <!-- TODO: Someday, eliminate this duplicated nonsense required by TypeScript -->
         {const rowActionInfo = $derived(
           section.type === 'crew'
-            ? RowActionRuntimeBase.getRowActionWidthInfo(
+            ? RowActionRuntime.getRowActionWidthInfo(
                 section.members,
                 (entry) => entry.rowActions,
                 context.unlocked ? section.sectionActions : [],
               )
-            : RowActionRuntimeBase.getRowActionWidthInfo(
+            : RowActionRuntime.getRowActionWidthInfo(
                 section.members,
                 (entry) => entry.rowActions,
                 context.unlocked ? section.sectionActions : [],
@@ -208,11 +207,11 @@
         <!-- TODO: Someday, eliminate this duplicated effort -->
         {const hiddenColumns = $derived(
           section.type === 'crew'
-            ? VehicleAssignedCrewColumnRuntime.determineHiddenColumns(
+            ? ColumnRuntime.determineHiddenColumns(
                 sectionsInlineWidth - rowActionInfo.widthPx,
                 section.columns,
               )
-            : VehiclePassengerColumnRuntime.determineHiddenColumns(
+            : ColumnRuntime.determineHiddenColumns(
                 sectionsInlineWidth - rowActionInfo.widthPx,
                 section.columns,
               ),
