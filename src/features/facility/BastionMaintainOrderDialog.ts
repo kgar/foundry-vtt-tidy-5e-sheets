@@ -52,7 +52,7 @@ export class BastionMaintainOrderDialog extends foundry.applications.api.DialogV
     buttons: [
       {
         action: 'yes',
-        label: 'Yes',
+        label: 'COMMON.Yes',
         icon: 'fa-solid fa-check',
         default: true,
         callback: (_event: Event, button: HTMLButtonElement): Set<string> =>
@@ -60,7 +60,7 @@ export class BastionMaintainOrderDialog extends foundry.applications.api.DialogV
       },
       {
         action: 'no',
-        label: 'No',
+        label: 'COMMON.No',
         icon: 'fa-solid fa-xmark',
         callback: (): Set<string> => new Set<string>(),
       },

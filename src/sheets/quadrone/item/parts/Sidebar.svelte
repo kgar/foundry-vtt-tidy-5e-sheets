@@ -63,11 +63,11 @@
   // Custom Sections
 
   let section = $derived(
-    TidyFlags.section.get(context.item) ?? localize('Default'),
+    TidyFlags.section.get(context.item) ?? localize('COMMON.Default'),
   );
 
   let actionSection = $derived(
-    TidyFlags.actionSection.get(context.item) ?? localize('Default'),
+    TidyFlags.actionSection.get(context.item) ?? localize('COMMON.Default'),
   );
 
   let showCustomSections = $derived(
