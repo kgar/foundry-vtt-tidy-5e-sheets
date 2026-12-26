@@ -479,7 +479,7 @@ export function getSvelteApplicationMixin<
             {
               action: 'yes',
               icon: 'fa-solid fa-check',
-              label: game.i18n.localize('Yes'),
+              label: game.i18n.localize('COMMON.Yes'),
               default: true,
             },
             yes,
@@ -488,7 +488,7 @@ export function getSvelteApplicationMixin<
             {
               action: 'no',
               icon: 'fa-solid fa-xmark',
-              label: game.i18n.localize('No'),
+              label: game.i18n.localize('COMMON.No'),
             },
             no,
           ),

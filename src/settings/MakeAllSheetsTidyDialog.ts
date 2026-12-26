@@ -16,7 +16,7 @@ export class MakeAllSheetsTidyDialog extends foundry.applications.api.DialogV2 {
     buttons: [
       {
         action: 'yes',
-        label: 'Yes',
+        label: 'COMMON.Yes',
         icon: 'fa-solid fa-check',
         callback: async (
           _event: PointerEvent | SubmitEvent,
@@ -31,7 +31,7 @@ export class MakeAllSheetsTidyDialog extends foundry.applications.api.DialogV2 {
       },
       {
         action: 'no',
-        label: 'No',
+        label: 'COMMON.No',
         icon: 'fa-solid fa-xmark',
         default: true,
       },

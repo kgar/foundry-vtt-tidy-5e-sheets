@@ -39,7 +39,7 @@
     >
       {@html coalesce(
         context.system.startingEquipmentDescription,
-        localize('None'),
+        localize('COMMON.None'),
       )}
     </div>
   </FormGroup>
