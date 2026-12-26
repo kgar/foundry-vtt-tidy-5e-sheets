@@ -189,7 +189,7 @@ export class Theme {
     const inheritStyles =
       SettingsProvider.settings.applyThemeToEmbeddedDocuments.get();
 
-    if (inheritStyles && options.doc?.parent) {
+    if (inheritStyles && Theme.supportedDocumentNames.has(options.doc?.parent?.documentName)) {
       let parentSettings = Theme.getSheetThemeSettings({
         ...options,
         doc: options.doc?.parent,
