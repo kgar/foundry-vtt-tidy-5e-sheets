@@ -563,10 +563,8 @@
           tabindex="0"
           aria-label={localize('TIDY5E.SECTION.Selector.Choose')}
           data-tooltip=""
-          class={[
-            'pill interactive wrapped no-row-gap centered',
-            { disabled: !context.editable },
-          ]}
+          class="pill interactive wrapped no-row-gap centered"
+          class:disabled={!context.editable}
           onclick={() =>
             context.sheet._renderChild(
               new SectionSelectorApplication({
@@ -607,10 +605,8 @@
           <a
             role="button"
             tabindex="0"
-            class={[
-              'pill interactive wrapped no-row-gap centered',
-              { disabled: !context.editable },
-            ]}
+            class="pill interactive wrapped no-row-gap centered"
+            class:disabled={!context.editable}
             data-tooltip="TIDY5E.SECTION.Selector.ChooseAction"
             onclick={() =>
               context.sheet._renderChild(
@@ -662,7 +658,7 @@
 {/snippet}
 
 {#snippet itemIdentifierPill()}
-  {#if 'identifier' in context.system && !concealDetails}
+  {#if 'identifier' in context.system}
     {const itemTypeLabel = $derived(
       CONFIG.Item.typeLabels[context.document.type],
     )}
