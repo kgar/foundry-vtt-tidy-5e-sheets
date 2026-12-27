@@ -49,6 +49,12 @@
         },
         "Tool": {
             "Empty": "Sem proficiência em ferramentas."
+        },
+        "Movement": {
+            "Slowed": {
+                "Label": "Lento",
+                "Tooltip": "O deslocamento de caminhada é reduzido à metade ou menos."
+            }
         }
     },
     "TIDY5E.BASTION": {
@@ -90,7 +96,8 @@
         },
         "Traits": {
             "DifficultTerrain": {
-                "IgnoreAll": "Ignorar Todos Terrenos Difíceis"
+                "IgnoreAll": "Ignorar Todos Terrenos Difíceis",
+                "Ignores": "Ignora Terreno Difícil: {type}"
             },
             "Title": "Traços de Personagem"
         }
@@ -669,7 +676,8 @@
                     "round": "Redondo",
                     "square": "Quadrado",
                     "token": "Token",
-                    "transparent": "Transparente"
+                    "transparent": "Transparente",
+                    "full": "Completo"
                 },
                 "Title": "Formato do Retrato do {type}"
             },
