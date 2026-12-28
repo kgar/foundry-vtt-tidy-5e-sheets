@@ -14,6 +14,8 @@ export const CONSTANTS = {
   SYSTEM_SETTING_LEVELING_MODE_XP_BOONS: 'xpBoons',
   SYSTEM_SETTING_DEFAULT_SKILLS: 'defaultSkills',
   COLUMN_KEY_ROW_ACTIONS: 'actions',
+  TAB_ID_DEFAULT:
+    'tidy5eDefault',
   COLUMN_SPEC_SECTION_KEY_DEFAULT:
     'tidy5eDefault',
   COLUMN_SPEC_TAB_KEY_DEFAULT: 'tidy5eDefault',

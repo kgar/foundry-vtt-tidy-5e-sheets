@@ -10,9 +10,9 @@ import type {
   DocumentSheetV2Context,
 } from 'src/types/types';
 import { SettingsProvider } from 'src/settings/settings.svelte';
-import { EffectColumnRuntime } from 'src/runtime/table-columns/EffectColumnRuntime.svelte';
 import { CONSTANTS } from 'src/constants';
-import { EffectRowActionRuntime } from 'src/runtime/table-row-actions/EffectRowActionRuntime.svelte';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 
 export class ConditionsAndEffects {
   static async getConditionsAndEffectsForActor(
@@ -173,7 +173,7 @@ export class ConditionsAndEffects {
               uuid: effect.uuid,
               effect: effect,
               riders: [],
-              rowActions: EffectRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('effect', {
                 app: context.document.sheet,
                 data: {
                   owner: effect.isOwner,
@@ -194,7 +194,7 @@ export class ConditionsAndEffects {
         dataset: { effectType: category.type },
         show: !category.hidden,
         sectionActions,
-        columns: EffectColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('effect', {
           sheetDocument: context.document,
           tabId: CONSTANTS.TAB_EFFECTS,
           sectionKey: key,
@@ -244,7 +244,7 @@ export class ConditionsAndEffects {
               uuid: effect.uuid,
               effect: effect,
               riders: [],
-              rowActions: EffectRowActionRuntime.getRowActions({
+              rowActions: RowActionRuntime.getRowActions('effect', {
                 app: context.document.sheet,
                 data: {
                   owner: effect.isOwner,
@@ -265,7 +265,7 @@ export class ConditionsAndEffects {
         dataset: { effectType: category.type },
         show: !category.hidden,
         sectionActions,
-        columns: EffectColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('effect', {
           sheetDocument: context.document,
           tabId: CONSTANTS.TAB_EFFECTS,
           sectionKey: key,

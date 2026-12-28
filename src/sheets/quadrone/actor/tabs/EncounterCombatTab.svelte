@@ -1,7 +1,7 @@
 <script lang="ts">
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
   import { getEncounterSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { CONSTANTS } from 'src/constants';
   import TidyTable from 'src/components/table-quadrone/TidyTable.svelte';
   import TidyTableHeaderRow from 'src/components/table-quadrone/TidyTableHeaderRow.svelte';
@@ -12,10 +12,10 @@
   import { observeResize } from 'src/features/resize-observation/attachments';
   import MemberActionsColumnHeader from '../../item/columns/MemberActionsColumnHeader.svelte';
   import RowActionsColumn from '../../item/columns/RowActionsColumn.svelte';
-  import { EncounterCombatantColumnRuntime } from 'src/runtime/table-columns/EncounterCombatantColumnRuntime';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import { TidyFlags } from 'src/foundry/TidyFlags';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   let context = $derived(getEncounterSheetQuadroneContext());
 
@@ -158,7 +158,7 @@
         {const visibleItemCount = $derived(section.combatants.length)}
 
         {const rowActionInfo = $derived(
-          RowActionRuntimeBase.getRowActionWidthInfo(
+          RowActionRuntime.getRowActionWidthInfo(
             section.combatants,
             (entry) => entry.rowActions,
             context.unlocked ? section.sectionActions : [],
@@ -166,7 +166,7 @@
         )}
 
         {const hiddenColumns = $derived(
-          EncounterCombatantColumnRuntime.determineHiddenColumns(
+          ColumnRuntime.determineHiddenColumns(
             sectionsInlineWidth - rowActionInfo.widthPx,
             section.columns,
           ),

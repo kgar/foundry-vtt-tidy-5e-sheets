@@ -1,4 +1,9 @@
+import type {
+  ApiColumnRegistration,
+  ColumnRegistration,
+} from 'src/api/api.types';
 import { CONSTANTS } from 'src/constants';
+import { lazy } from 'src/features/reactivity/lazy.svelte';
 import { foundryCoreSettings } from 'src/settings/settings.svelte';
 import type {
   ColumnSpecification,
@@ -6,17 +11,14 @@ import type {
   SectionColumnSpecifications,
   ConfiguredColumnSpecification,
 } from 'src/types/columns.types';
-import type { ColumnRegistryDomain, ColumnOf } from 'src/types/registry.types';
+import type { TidyConfig } from 'src/types/registry.types';
 import { checkCondition } from 'src/utils/iteration';
 import { warn } from 'src/utils/logging';
 
-export abstract class ColumnRuntimeBase<
-  TDomain extends ColumnRegistryDomain,
-  TColumnSpecification extends ColumnSpecification<any, any, any, any> =
-    ColumnOf<TDomain>,
-> {
-  abstract readonly domain: TDomain;
+type TDomain = keyof TidyConfig['columns']['partitions'];
+type TColumnSpecification = ColumnSpecification<any, any, any, any>;
 
+export class ColumnRuntimeImpl {
   readonly EMPTY_COLUMN_SPECS: SectionColumnSpecifications<
     ConfiguredColumnSpecification<TColumnSpecification>
   > = Object.freeze({
@@ -26,8 +28,76 @@ export abstract class ColumnRuntimeBase<
   });
 
   _minWidthRems: number = CONSTANTS.COLUMN_PRIMARY_MIN_WIDTH_REMS;
+  _entries: Map<string, ColumnRegistration> = new Map();
+
+  // TODO: Supported Document Names need to be shared somewhere central, like CONSTANTS.
+  protected _supportedDocumentNames = [
+    CONSTANTS.DOCUMENT_NAME_ACTOR,
+    CONSTANTS.DOCUMENT_NAME_ITEM,
+  ];
+
+  lazyConfigurationColumns = lazy(() => this.#generateConfig());
+
+  register(registration: ApiColumnRegistration) {
+    const entries = Array.isArray(registration.definition)
+      ? registration.definition
+      : [registration.definition];
+
+    // const documentNames = registration.target.documentNames ?? [];
+
+    // if (!documentNames.length) {
+    //   documentNames.push(...this._supportedDocumentNames);
+    // }
+
+    // const documentTypes = registration.target.documentTypes ?? [];
+
+    // if (!documentTypes.length) {
+    //   for (const documentName of documentNames) {
+    //     documentTypes.push(...(foundry.documents[documentName]?.TYPES ?? []));
+    //   }
+    // }
+
+    // const tabIds = registration.target.tabIds ?? [];
+
+    // if (!tabIds.length) {
+    //   tabIds.push(CONSTANTS.TAB_ID_DEFAULT);
+    // }
+
+    // const sectionKeys = registration.target.sectionKeys ?? [];
+
+    // if (!sectionKeys.length) {
+    //   sectionKeys.push(CONSTANTS.COLUMN_SPEC_SECTION_KEY_DEFAULT);
+    // }
+
+    // // Permute definitions into single entries
+
+    // for (const entry of entries) {
+    //   if (this._entries.has(entry.id)) {
+    //     if (registration.overwrite === undefined) {
+    //       warn(
+    //         `Tab Footer Action with ID ${entry.id} is being overwritten by another registration ` +
+    //           'with the same ID. If this is intentional, set the registration parameter ' +
+    //           '"overwrite" to true. If not, set it to false, and it will not overwrite.',
+    //       );
+    //     } else if (!registration.overwrite) {
+    //       continue;
+    //     }
+    //   }
+
+    //   this._entries.set(entry.id, {
+    //     ...registration,
+    //     target: { documentNames, documentTypes, tabIds },
+    //     definition: entry,
+    //   });
+    // }
+  }
+
+  #generateConfig() {
+    // TODO
+  }
 
   getColumnSpecifications(
+    domain: TDomain,
     options: ColumnPartitionOptions,
   ): SectionColumnSpecifications<
     ConfiguredColumnSpecification<TColumnSpecification>
@@ -57,9 +127,7 @@ export abstract class ColumnRuntimeBase<
           }
 
           const partitionData =
-            CONFIG.TIDY5E.partitions.columns?.[this.domain]?.[type]?.[tab]?.[
-              section
-            ];
+            CONFIG.TIDY5E.columns?.partitions[domain]?.[type]?.[tab]?.[section];
 
           if (!partitionData) {
             continue;
@@ -73,12 +141,13 @@ export abstract class ColumnRuntimeBase<
             [];
 
           for (const [key, data] of Object.entries(partitionData)) {
-            const spec = CONFIG.TIDY5E.features.columns[this.domain][key] as
-              TColumnSpecification | undefined;
+            const spec = CONFIG.TIDY5E.columns.entries[
+              key as keyof TidyConfig['columns']['entries']
+            ] as TColumnSpecification | undefined;
 
             if (!spec) {
               warn('Column not found', false, {
-                domain: this.domain,
+                domain,
                 tab,
                 section,
                 key,
@@ -150,3 +219,5 @@ export abstract class ColumnRuntimeBase<
     return toHide;
   }
 }
+
+export const ColumnRuntime = new ColumnRuntimeImpl();

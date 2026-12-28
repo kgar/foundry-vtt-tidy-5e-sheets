@@ -43,7 +43,7 @@
     {subtitle}
     useTooltip={!favorite.reference}
   />
-  <div class="">
+  <div>
     <span class="primary">
       {#if uses?.max}
         <FavoriteItemUses {favorite} {uses} />

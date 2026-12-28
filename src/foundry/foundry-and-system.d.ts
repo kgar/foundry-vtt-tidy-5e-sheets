@@ -209,7 +209,6 @@ declare global {
   var Items: any;
   var ModuleManagement: any;
   var ProseMirror: any;
-  var renderTemplate: any;
   var Roll: any;
   var TokenDocument: any;
   var ui: any;

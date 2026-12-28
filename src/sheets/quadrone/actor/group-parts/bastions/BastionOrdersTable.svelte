@@ -11,11 +11,11 @@
   import { CONSTANTS } from 'src/constants';
   import { getTidyFacilityIcon } from 'src/features/facility/facility';
   import { FoundryAdapter } from 'src/foundry/foundry-adapter';
-  import { BastionOrderColumnRuntime } from 'src/runtime/table-columns/BastionOrderColumnRuntime';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import { getSearchResultsContext } from 'src/features/search/search.svelte';
   import { getGroupSheetQuadroneContext } from 'src/sheets/sheet-context.svelte';
   import { Theme } from 'src/theme/theme';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
     sectionsInlineWidth: number;
@@ -50,11 +50,11 @@
 
   // TODO: Context menu only for now. Should we surface anything else?
   let rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(orders, () => []),
+    RowActionRuntime.getRowActionWidthInfo(orders, () => []),
   );
 
   let hiddenColumns = $derived(
-    BastionOrderColumnRuntime.determineHiddenColumns(
+    ColumnRuntime.determineHiddenColumns(
       sectionsInlineWidth - rowActionInfo.widthPx,
       section.columns,
     ),
@@ -76,82 +76,82 @@
         </h3>
       </TidyTableHeaderCell>
 
-      <TidyTableCustomHeaderCells {context} {section} {hiddenColumns} />
+        <TidyTableCustomHeaderCells {context} {section} {hiddenColumns} />
 
-      <TidyTableHeaderCell
-        class="header-cell-actions"
-        columnWidth="{rowActionInfo.widthRems}rem"
-        data-tidy-column-key={CONSTANTS.COLUMN_KEY_ROW_ACTIONS}
-      />
-    </TidyTableHeaderRow>
-  {/snippet}
-  {#snippet body()}
-    {#each orders as order (order.facility.uuid)}
-      {const icon = $derived(getTidyFacilityIcon(order.key))}
-
-      <div
-        class={[
-          'tidy-table-row bastion-order',
-          { hidden: !searchResults.show(order.facility.uuid) },
-        ]}
-        style:--t5e-theme-color-default={order.member.accentColor}
-        style:--t5e-theme-color-highlight={order.member.highlightColor}
-        data-item-id={order.facility.id}
-        data-member-uuid={order.member.actor.uuid}
-        data-context-menu={CONSTANTS.CONTEXT_MENU_TYPE_GROUP_BASTION_FACILITY}
-      >
-        <TidyTableCell primary={true} class="text-cell item-label">
-          {#if order.craft}
-            <ItemRollButton 
-              image={order.craft.img}
-              name={order.craft.name}
-              onclick={(ev: MouseEvent) => {
-                ev.preventDefault();
-                ev.stopPropagation();
-                const document = game.documents.get(order.craft.uuid);
-                if (document) {
-                  document.render(true);
-                }
-              }} 
-            />
-          {/if}
-          <span class="bastion-order-name truncate">
-            {#if icon?.type === 'fa-icon-class'}
-              <i class={icon.className}></i>
-            {:else if icon?.type === 'dnd5e-icon'}
-              <Dnd5eIcon src={icon.src}></Dnd5eIcon>
-            {/if}
-            <!-- Order labels already localized by the system -->
-            <span class="truncate">{order.label}</span>
-          </span>
-        </TidyTableCell>
-
-        <!-- TODO: Extract group member portrait into a component out of GroupMemberNameColumn-->
-        <TidyTableCustomCells
-          {context}
-          ctx={order}
-          entry={order.facility}
-          {section}
-          {hiddenColumns}
-        />
-
-        <TidyTableCell
+        <TidyTableHeaderCell
+          class="header-cell-actions"
           columnWidth="{rowActionInfo.widthRems}rem"
-          class="tidy-table-actions"
-          attributes={{
-            ['data-tidy-column-key']: CONSTANTS.COLUMN_KEY_ROW_ACTIONS,
-          }}
-        >
-          <MenuButton targetSelector="[data-context-menu]" />
-        </TidyTableCell>
-      </div>
-    {/each}
+          data-tidy-column-key={CONSTANTS.COLUMN_KEY_ROW_ACTIONS}
+        />
+      </TidyTableHeaderRow>
+    {/snippet}
+    {#snippet body()}
+      {#each orders as order (order.facility.uuid)}
+        {const icon = $derived(getTidyFacilityIcon(order.key))}
 
-    {#if !orders.length}
-      <div class="empty-state-container empty-state-description">
-        {localize('TIDY5E.BASTION.Group.Orders.Empty')}
-      </div>
-    {/if}
-  {/snippet}
-</TidyTable>
+        <div
+          class={[
+            'tidy-table-row bastion-order',
+            { hidden: !searchResults.show(order.facility.uuid) },
+          ]}
+          style:--t5e-theme-color-default={order.member.accentColor}
+          style:--t5e-theme-color-highlight={order.member.highlightColor}
+          data-item-id={order.facility.id}
+          data-member-uuid={order.member.actor.uuid}
+          data-context-menu={CONSTANTS.CONTEXT_MENU_TYPE_GROUP_BASTION_FACILITY}
+        >
+          <TidyTableCell primary={true} class="text-cell item-label">
+            {#if order.craft}
+              <ItemRollButton
+                image={order.craft.img}
+                name={order.craft.name}
+                onclick={(ev: MouseEvent) => {
+                  ev.preventDefault();
+                  ev.stopPropagation();
+                  const document = game.documents.get(order.craft.uuid);
+                  if (document) {
+                    document.render(true);
+                  }
+                }}
+              />
+            {/if}
+            <span class="bastion-order-name truncate">
+              {#if icon?.type === 'fa-icon-class'}
+                <i class={icon.className}></i>
+              {:else if icon?.type === 'dnd5e-icon'}
+                <Dnd5eIcon src={icon.src}></Dnd5eIcon>
+              {/if}
+              <!-- Order labels already localized by the system -->
+              <span class="truncate">{order.label}</span>
+            </span>
+          </TidyTableCell>
+
+          <!-- TODO: Extract group member portrait into a component out of GroupMemberNameColumn-->
+          <TidyTableCustomCells
+            {context}
+            ctx={order}
+            entry={order.facility}
+            {section}
+            {hiddenColumns}
+          />
+
+          <TidyTableCell
+            columnWidth="{rowActionInfo.widthRems}rem"
+            class="tidy-table-actions"
+            attributes={{
+              ['data-tidy-column-key']: CONSTANTS.COLUMN_KEY_ROW_ACTIONS,
+            }}
+          >
+            <MenuButton targetSelector="[data-context-menu]" />
+          </TidyTableCell>
+        </div>
+      {/each}
+
+      {#if !orders.length}
+        <div class="empty-state-container empty-state-description">
+          {localize('TIDY5E.BASTION.Group.Orders.Empty')}
+        </div>
+      {/if}
+    {/snippet}
+  </TidyTable>
 {/if}

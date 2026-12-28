@@ -15,8 +15,8 @@
   import TidyItemTable from 'src/components/table-quadrone/TidyItemTable.svelte';
   import type { Item5e } from 'src/types/item.types';
   import type { ClassValue } from 'svelte/elements';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
-  import { SpellColumnRuntime } from 'src/runtime/table-columns/SpellColumnRuntime';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
     section: SpellbookSection;
@@ -63,9 +63,9 @@
           CONFIG.DND5E.spellPreparationStates.always.value,
       diminished:
         !entry.system.linkedActivity &&
-          entry.system.canPrepare &&
-          entry.system.prepared ===
-            CONFIG.DND5E.spellPreparationStates.unprepared.value,
+        entry.system.canPrepare &&
+        entry.system.prepared ===
+          CONFIG.DND5E.spellPreparationStates.unprepared.value,
     };
   }
 
@@ -88,7 +88,7 @@
   );
 
   const rowActionInfo = $derived(
-    RowActionRuntimeBase.getRowActionWidthInfo(
+    RowActionRuntime.getRowActionWidthInfo(
       section.items,
       (entry) => context.itemContext[entry.id]?.rowActions,
       context.unlocked ? section.sectionActions : [],
@@ -96,7 +96,7 @@
   );
 
   let hiddenColumns = $derived(
-    SpellColumnRuntime.determineHiddenColumns(
+    ColumnRuntime.determineHiddenColumns(
       sectionsInlineWidth - rowActionInfo.widthPx,
       section.columns,
     ),

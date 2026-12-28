@@ -59,6 +59,7 @@ import * as Bastion from 'src/features/facility/Bastion';
 import { Theme } from 'src/theme/theme';
 import type { ThemeSettings } from 'src/theme/theme.types';
 import { isNil } from 'src/utils/data';
+import type { RenderableBlock } from 'src/types/registry.types';
 
 export type TidyDocumentSheetRenderOptions = ApplicationRenderOptions & {
   mode?: number;
@@ -470,11 +471,42 @@ export function getTidyExtensibleDocumentSheetMixin<
 
       return {
         ...context,
+        blocks: this._prepareBlockContext(),
         defaultCurrency: FoundryAdapter.getDefaultCurrencyConfig(),
         unlocked: sheetModeConfig.unlocked,
         config: CONFIG.DND5E,
         themeSettings: this._themeSettings,
       } as DocumentSheetV2Context<any>;
+    }
+
+    _prepareBlockContext(): Record<string, RenderableBlock[]> {
+      const blocks: Record<string, RenderableBlock[]> = {};
+
+      const tabBlocks =
+        CONFIG.TIDY5E.blocks.partitions[this.document.documentName]?.[
+          this.document.type
+        ];
+
+      const defaultBlocks = tabBlocks[CONSTANTS.TAB_ID_DEFAULT];
+        
+      for (const [tabId, blockIds] of Object.entries(tabBlocks)) {
+        blocks[tabId] ??= [];
+
+        for (const blockId of blockIds) {
+          const blockConfig = CONFIG.TIDY5E.blocks.entries.get(blockId);
+
+          if (!blockConfig) {
+            continue;
+          }
+
+          // resolve component from block type
+          // todo: extract block resolution
+
+          // prepare props
+        }
+      }
+
+      return blocks;
     }
 
     /* -------------------------------------------- */

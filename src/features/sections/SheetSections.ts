@@ -31,7 +31,7 @@ import { FoundryAdapter } from 'src/foundry/foundry-adapter';
 import UserPreferencesService from '../user-preferences/UserPreferencesService';
 import type { SpellcastingConfigEntry } from 'src/foundry/config.types';
 import { Inventory } from './Inventory';
-import { SpellColumnRuntime } from 'src/runtime/table-columns/SpellColumnRuntime';
+import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
 export class SheetSections {
   // TODO: To item sheet runtime with API support?
@@ -106,7 +106,7 @@ export class SheetSections {
       // TODO: Will something bad happen if I have an empty string on spellbook section .slot or .method?
       slot: '',
       method: '',
-      columns: SpellColumnRuntime.getColumnSpecifications({
+      columns: ColumnRuntime.getColumnSpecifications('spell', {
         sheetDocument: context.actor,
         tabId,
         sectionKey: customSectionName,
@@ -188,7 +188,7 @@ export class SheetSections {
         method: s.id,
         show: true,
         sectionActions: options.sectionActions ?? [], // for the UI Overhaul
-        columns: SpellColumnRuntime.getColumnSpecifications({
+        columns: ColumnRuntime.getColumnSpecifications('spell', {
           sheetDocument: context.document,
           tabId,
           sectionKey: s.slot,

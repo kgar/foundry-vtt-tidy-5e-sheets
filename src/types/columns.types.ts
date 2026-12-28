@@ -26,6 +26,7 @@ import type {
   Advancement5e,
   AdvancementItemContext,
 } from './item.types';
+import type { EntryId } from './registry.types';
 
 export type ColumnHeaderPropsData<TSheetDocument, TSheetContext> = {
   sheetDocument: TSheetDocument;
@@ -111,7 +112,7 @@ export type ColumnPartitions = {
     [tabId: 'tidy5e-sheet-default' | string]: {
       [sectionKey: 'tidy5e-sheet-default' | string]: {
         [
-          columnKey: 'tidy5e-sheet-default' | string
+          columnKey: 'tidy5e-sheet-default' | EntryId
         ]: ColumnSpecificationPartitionData;
       };
     };

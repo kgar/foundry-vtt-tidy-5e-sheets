@@ -1,8 +1,8 @@
 import type { Activity5e } from 'src/foundry/dnd5e.types';
 import { TidyHooks } from 'src/foundry/TidyHooks';
+import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
 import type { Item5e } from 'src/types/item.types';
 import type { ActivityItemContext, LinkedUses } from 'src/types/types';
-import { ActivityRowActionRuntime } from 'src/runtime/table-row-actions/ActivityRowActionRuntime.svelte';
 
 export class Activities {
   static isConfigurable(activity: Activity5e) {
@@ -36,20 +36,14 @@ export class Activities {
   }
 
   /** Activities to display on the item sheet, depending on edit vs view mode. */
-  static getItemSheetActivities(
-    item: Item5e,
-    unlocked: boolean,
-  ): Activity5e[] {
+  static getItemSheetActivities(item: Item5e, unlocked: boolean): Activity5e[] {
     if (unlocked) {
-      return (item.system.activities ?? []).filter(
-        (activity: Activity5e) => Activities.isConfigurable(activity),
+      return (item.system.activities ?? []).filter((activity: Activity5e) =>
+        Activities.isConfigurable(activity),
       );
     }
 
-    return Activities.getVisibleActivities(
-      item,
-      true,
-    );
+    return Activities.getVisibleActivities(item, true);
   }
 
   static activationMap: Record<string, string> = {
@@ -107,7 +101,7 @@ export class Activities {
         : null,
       toHit: isNaN(toHit) ? null : toHit,
       type: activity.type,
-      rowActions: ActivityRowActionRuntime.getRowActions({
+      rowActions: RowActionRuntime.getRowActions('activity', {
         app: sheet,
         data: {
           owner: sheet.document.isOwner,

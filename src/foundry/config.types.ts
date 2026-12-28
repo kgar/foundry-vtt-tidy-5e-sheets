@@ -161,71 +161,40 @@ export type CONFIG = {
     sheetClasses: {
       base: {};
       character: {
-        'dnd5e.ActorSheet5eCharacter': {
+        [key: string]: {
           id: string;
           label: string;
-          canBeDefault: boolean;
-          canConfigure: boolean;
-          default: boolean;
-        };
-        'dnd5e.ActorSheet5eCharacter2': {
-          id: string;
-          label: string;
-          canBeDefault: boolean;
-          canConfigure: boolean;
-          default: boolean;
-        };
-        'dnd5e.Tidy5eCharacterSheet': {
-          id: string;
-          label: string;
+          cls: any;
           canBeDefault: boolean;
           canConfigure: boolean;
           default: boolean;
         };
       };
       npc: {
-        'dnd5e.ActorSheet5eNPC': {
+        [key: string]: {
           id: string;
           label: string;
-          canBeDefault: boolean;
-          canConfigure: boolean;
-          default: boolean;
-        };
-        'dnd5e.ActorSheet5eNPC2': {
-          id: string;
-          label: string;
-          canBeDefault: boolean;
-          canConfigure: boolean;
-          default: boolean;
-        };
-        'dnd5e.Tidy5eNpcSheet': {
-          id: string;
-          label: string;
+          cls: any;
           canBeDefault: boolean;
           canConfigure: boolean;
           default: boolean;
         };
       };
       vehicle: {
-        'dnd5e.ActorSheet5eVehicle': {
+        [key: string]: {
           id: string;
           label: string;
-          canBeDefault: boolean;
-          canConfigure: boolean;
-          default: boolean;
-        };
-        'dnd5e.Tidy5eVehicleSheet': {
-          id: string;
-          label: string;
+          cls: any;
           canBeDefault: boolean;
           canConfigure: boolean;
           default: boolean;
         };
       };
       group: {
-        'dnd5e.GroupActorSheet': {
+        [key: string]: {
           id: string;
           label: string;
+          cls: any;
           canBeDefault: boolean;
           canConfigure: boolean;
           default: boolean;

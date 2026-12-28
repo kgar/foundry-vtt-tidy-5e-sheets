@@ -55,7 +55,7 @@
     useTooltip={!favorite.reference}
   />
   {#if uses?.max || quantity}
-    <div class="">
+    <div>
       <span class="primary">
         {#if uses?.max}
           <FavoriteItemUses {favorite} {uses} />

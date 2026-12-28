@@ -15,13 +15,13 @@
   import { getContext } from 'svelte';
   import type { PowersSection } from './McdmClassBundle';
   import { observeResize } from 'src/features/resize-observation/attachments';
-  import { RowActionRuntimeBase } from 'src/runtime/table-row-actions/RowActionRuntimeBase';
+  import { RowActionRuntime } from 'src/runtime/table-row-actions/RowActionRuntime';
   import SectionActionsColumnHeader from 'src/sheets/quadrone/item/columns/SectionActionsColumnHeader.svelte';
   import type { ActorSheetQuadroneContext } from 'src/types/types';
   import RowActionsColumn from 'src/sheets/quadrone/item/columns/RowActionsColumn.svelte';
   import TidyTableCustomCells from 'src/components/table-quadrone/parts/TidyTableCustomCells.svelte';
   import TidyTableCustomHeaderCells from 'src/components/table-quadrone/parts/TidyTableCustomHeaderCells.svelte';
-  import { CustomItemColumnRuntime } from 'src/runtime/table-columns/CustomItemColumnRuntime';
+  import { ColumnRuntime } from 'src/runtime/table-columns/ColumnRuntime';
 
   interface Props {
     sections: PowersSection[];
@@ -71,7 +71,7 @@
     )}
     {#if showSection}
       {const rowActionInfo = $derived(
-        RowActionRuntimeBase.getRowActionWidthInfo(
+        RowActionRuntime.getRowActionWidthInfo(
           section.items,
           (entry) => context.itemContext[entry.id]?.rowActions,
           context.unlocked ? section.sectionActions : [],
@@ -79,7 +79,7 @@
       )}
 
       {let hiddenColumns = $derived(
-        CustomItemColumnRuntime.determineHiddenColumns(
+        ColumnRuntime.determineHiddenColumns(
           sectionsInlineWidth - rowActionInfo.widthPx,
           section.columns,
         ),

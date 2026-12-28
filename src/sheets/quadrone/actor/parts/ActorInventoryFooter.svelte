@@ -147,6 +147,9 @@
       >
         <i class="fas fa-database"></i>
       </a>
+
+      <!-- TODO: Custom Inventory Footer Buttons Here -->
+
       <CompendiumBrowseButton
         class="button-primary flexshrink"
         sheetDocument={context.actor}

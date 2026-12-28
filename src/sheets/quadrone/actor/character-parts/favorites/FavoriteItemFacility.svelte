@@ -35,7 +35,7 @@
     {subtitle}
     useTooltip={!favorite.reference}
   />
-  <div class="">
+  <div>
     <span class="primary">
       <!-- TODO: Hireling / Defender Trackers?  -->
       <!-- TODO: Or perhaps Job Progress? -->
