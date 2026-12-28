@@ -49,6 +49,12 @@
         },
         "Tool": {
             "Empty": "Nessuna competenza strumenti."
+        },
+        "Movement": {
+            "Slowed": {
+                "Label": "Rallentato",
+                "Tooltip": "La velocità di Camminata è ridotta alla metà o meno."
+            }
         }
     },
     "TIDY5E.BASTION": {
@@ -90,7 +96,8 @@
         },
         "Traits": {
             "DifficultTerrain": {
-                "IgnoreAll": "Ignora Tutti Terreni Difficili"
+                "IgnoreAll": "Ignora Tutti Terreni Difficili",
+                "Ignores": "Ignora Terreno Difficile: {type}"
             },
             "Title": "Tratti Personaggio"
         }
@@ -669,7 +676,8 @@
                     "round": "Rotondo",
                     "square": "Squadrato",
                     "token": "Token",
-                    "transparent": "Trasparente"
+                    "transparent": "Trasparente",
+                    "full": "Pieno"
                 },
                 "Title": "{type} Forma Ritratto"
             },

@@ -64,13 +64,13 @@ export function buildCharacterSheetTabOptions(
               label: localize('TIDY5E.SETTINGS.TabOptions.DefaultPrefix', {
                 value:
                   SettingsProvider.settings.characterSheetTabAutomaticallyIncludeUsableItems.get()
-                    ? 'Yes'
-                    : 'No',
+                    ? localize('COMMON.Yes')
+                    : localize('COMMON.No'),
               }),
               value: null,
             },
-            { label: 'Yes', value: true },
-            { label: 'No', value: false },
+            { label: 'COMMON.Yes', value: true },
+            { label: 'COMMON.No', value: false },
           ],
           prop: TidyFlags.characterSheetTabAutomaticallyIncludeUsableItems.prop,
           doc: context.actor,

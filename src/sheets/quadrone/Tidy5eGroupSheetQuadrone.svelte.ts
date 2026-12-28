@@ -930,7 +930,7 @@ export class Tidy5eGroupSheetQuadrone extends getTidy5eMultiActorSheetQuadroneBa
         {
           action: 'choose',
           icon: 'fa-solid fa-check',
-          label: FoundryAdapter.localize('Confirm'),
+          label: FoundryAdapter.localize('COMMON.Confirm'),
           default: true,
           callback: (_event: Event, button: HTMLButtonElement) =>
             new foundry.applications.ux.FormDataExtended(button.form).object

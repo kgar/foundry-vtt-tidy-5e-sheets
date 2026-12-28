@@ -49,6 +49,12 @@
         },
         "Tool": {
             "Empty": "Brak biegłości w posługiwaniu się narzędziami."
+        },
+        "Movement": {
+            "Slowed": {
+                "Label": "Spowolnienie",
+                "Tooltip": "Szybkość chodu jest zmniejszona o połowę lub więcej."
+            }
         }
     },
     "TIDY5E.CHARACTER": {
@@ -59,7 +65,8 @@
         },
         "Traits": {
             "DifficultTerrain": {
-                "IgnoreAll": "Ignoruj każdy teren trudny"
+                "IgnoreAll": "Ignoruj każdy teren trudny",
+                "Ignores": "Ignoruje trudny teren: {type}"
             },
             "Title": "Atrybuty postaci"
         }
@@ -83,7 +90,21 @@
             "Decrease": "Zmniejsz",
             "DecreaseNamed": "Zmniejsz {name}",
             "Increase": "Zwiększ",
-            "IncreaseNamed": "Zwiększ {name}"
+            "IncreaseNamed": "Zwiększ {name}",
+            "ApplyNamed": "Zastosuj {name}",
+            "Choose": "Wybierz",
+            "ConfigureNamed": "Konfiguruj {name}",
+            "ChooseNamed": "Wybierz {name}",
+            "ChooseOne": "Wybierz jedno",
+            "DeleteNamed": "Usuń {name}",
+            "Export": "Eksportuj",
+            "ExportMultiple": "Eksportuj wiele",
+            "ExportNamed": "Eksportuj {name}",
+            "Import": "Importuj",
+            "ImportMultiple": "Importuj wiele",
+            "ImportNamed": "Importuj {name}",
+            "SelectAll": "Wybierz wszystkie",
+            "NewNamed": "Nowy {name}"
         },
         "BrokenLink": "Uszkodzone połączenie",
         "GMOnly": {
@@ -110,6 +131,17 @@
         },
         "Warning": {
             "ActiveEffectOverride": "Ta wartość jest modyfikowana przez aktywny efekt i nie można jej edytować."
+        },
+        "Compendium": {
+            "Label": "Kompendium",
+            "LabelPl": "Kompendia"
+        },
+        "Preset": {
+            "Label": "Szablon"
+        },
+        "Theme": {
+            "Label": "Motyw",
+            "LabelPl": "Motywy"
         }
     },
     "TIDY5E.CONTAINER": {
@@ -225,7 +257,8 @@
             "Miscellaneous": "Różne",
             "Other": "Inne"
         },
-        "Title": "Filtry"
+        "Title": "Filtry",
+        "Label": "Filtr"
     },
     "TIDY5E.GROUP": {
         "Members": {
@@ -489,6 +522,9 @@
                 },
                 "Favorite": {
                     "name": "Pokaż systemowe podpowiedzi ulubionych"
+                },
+                "Property": {
+                    "name": "Pokaż systemowe podpowiedzi właściwości"
                 }
             }
         },
@@ -609,7 +645,8 @@
                     "round": "Okrągły",
                     "square": "Kwadratowy",
                     "token": "Token",
-                    "transparent": "Przezroczysty"
+                    "transparent": "Przezroczysty",
+                    "full": "Pełny"
                 },
                 "Title": "Kształt portretu {type}"
             },
@@ -628,8 +665,64 @@
             },
             "UseHeaderBackground": {
                 "Hint": "Zawiera style wspierające kolorowy nagłówek karty z tłem w postaci obrazu.",
-                "Title": "Użyj tła nagłówka"
-            }
+                "Title": "Użyj tła nagłówka",
+                "labelOff": "Bez tła nagłówka"
+            },
+            "AdvancedFilterButton": "Użyj filtra zaawansowanego",
+            "AdvancedFilterCustomHint": "Ten filtr zostanie zapisany w obecnej postaci.",
+            "AdvancedFilterHint": "Aktualizowany na podstawie powyższych pól podczas wprowadzania zmian. Aby edytować filtr bezpośrednio, przełącz się na filtrowanie zaawansowane.",
+            "AppliesTo": "Dotyczy",
+            "ApplyThemeToEmbeddedDocuments": {
+                "Title": "Dziedzicz motywy karty nadrzędnej",
+                "Hint": "Dokumenty podrzędne będą priorytetowo używać motywu dokumentu nadrzędnego, a dopiero później dziedziczyć motywy świata."
+            },
+            "BasicFilterButton": "Użyj filtra podstawowego",
+            "BasicFilterConfirmText": "Powrót do podstawowych opcji filtrowania wyczyści bieżący filtr.",
+            "BasicFilterConfirmTitle": "Potwierdź: Użyj filtra podstawowego",
+            "CompendiaHint": "Dotyczy również dokumentów znajdujących się w tych kompendiach. Po zaznaczeniu opcji „Tylko dokumenty z kompendium” ustawienie będzie dotyczyć wyłącznie tych kompendiów.",
+            "CompendiumHint": "Przeszukuj wyłącznie kompendia. Jeśli nie dodasz żadnego poniżej, wyszukiwanie obejmie wszystkie kompendia.",
+            "CompendiumOnly": "Tylko dokumenty z kompendium",
+            "ExportThemesLabel": "Eksportuj motywy",
+            "Folder": "Folder",
+            "FolderHint": "Obejmuje dokumenty w tym folderze oraz we wszystkich jego podfolderach.",
+            "ImportThemesLabel": "Importuj motywy",
+            "Name": "Nazwa motywu",
+            "Options": "Opcje motywu",
+            "PresetHint": "Wybierz szablon do zastosowania w bieżącym motywie.",
+            "SortHint": "Motywy są stosowane w kolejności priorytetów, od góry do dołu, jeśli ich filtry pasują do karty. Przeciągnij i upuść, aby zmienić kolejność.",
+            "Summary": {
+                "AllSheets": {
+                    "one": "Wszystkie {count} karta {document}",
+                    "other": "Wszystkie {count} kart {document}"
+                },
+                "SomeSheets": {
+                    "one": "{count} karta {document} ({types})",
+                    "other": "{count} karty {document} ({types})"
+                },
+                "InFolder": "W {folder}",
+                "ThemeModeOnly": {
+                    "light": "Tylko tryb jasny",
+                    "dark": "Tylko tryb ciemny"
+                },
+                "ImportedOnly": "Tylko importowane",
+                "AllCompendia": "Wszystkie kompendia",
+                "Compendia": {
+                    "one": "{count} Kompendium",
+                    "other": "{count} Kompendiów"
+                },
+                "ImportedAndCompendia": {
+                    "one": "Importowane i {count} kompendium",
+                    "other": "Importowane i {count} kompendiów"
+                },
+                "AdvancedFilterApplied": "Zastosowano filtry zaawansowane"
+            },
+            "ThemeMode": "Tryb motywu",
+            "ThemeModeAll": "Wszystkie",
+            "ThemeModeHint": "Ogranicz motyw tej karty do określonego trybu motywu.",
+            "World": {
+                "Title": "Domyślny motyw świata"
+            },
+            "SheetTypes": "Filtruj według typów kart"
         },
         "World": {
             "Defaults": {
@@ -666,11 +759,12 @@
         "Class": {
             "Character": "Karta Postaci Tidy 5e",
             "Container": "Karta Pojemnika Tidy 5e",
-            "Encounter": "Karta spotkań Tidy 5e",
+            "Encounter": "Karta Spotkań Tidy 5e",
             "Group": "Karta Grupy Tidy 5e",
             "Item": "Karta Przedmiotu Tidy 5e",
             "Npc": "Karta NPC Tidy 5e",
-            "Vehicle": "Karta Pojazdu Tidy 5e"
+            "Vehicle": "Karta Pojazdu Tidy 5e",
+            "Faction": "Karta Frakcji Tidy 5e"
         },
         "Expansion": {
             "AllSections": "Wszystkie sekcje",
@@ -684,6 +778,10 @@
         "Notification": {
             "ClassicsRetired": "<strong>Uwaga</strong>: <strong>Klasyczne karty</strong> Tidy 5e zostały usunięte z modułu Tidy 5e Sheets od wersji Foundry v14.",
             "FirstTimeWelcome": "Witamy w Tidy 5e Sheets! Aby rozpocząć, musisz zmienić {sheetLinkStart}kartę{sheetLinkEnd} (lub {allSheetsLinkStart}wszystkie swoje karty{allSheetsLinkEnd}!), na wersję Tidy. Dowiedz się więcej o tym module i jego możliwościach na {wikiLinkStart}oficjalnej wiki{wikiLinkEnd}."
+        },
+        "Antimagic": {
+            "label": "Magia stłumiona",
+            "warning": "Coś blokuje całą magię."
         }
     },
     "TIDY5E.SORT": {

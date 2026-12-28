@@ -194,7 +194,7 @@
                 checked={settings.useHeaderBackground === true}
                 onclick={() => (settings.useHeaderBackground = true)}
               />
-              {localize('Yes')}
+              {localize('COMMON.Yes')}
             </label>
             <label class="radio">
               <input
@@ -203,7 +203,7 @@
                 checked={settings.useHeaderBackground === false}
                 onclick={() => (settings.useHeaderBackground = false)}
               />
-              {localize('No')}
+              {localize('COMMON.No')}
             </label>
             <label class="radio">
               <input
@@ -271,7 +271,7 @@
             checked={settings.useBasicTheme === true}
             onclick={() => onUseBasicThemeChange(true)}
           />
-          {localize('Yes')}
+          {localize('COMMON.Yes')}
         </label>
         <label class="radio">
           <input
@@ -280,7 +280,7 @@
             checked={settings.useBasicTheme === false}
             onclick={() => onUseBasicThemeChange(false)}
           />
-          {localize('No')}
+          {localize('COMMON.No')}
         </label>
         <label class="radio">
           <input
