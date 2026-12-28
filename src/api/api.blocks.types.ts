@@ -103,6 +103,15 @@ export type RegisteredTableBlock<TData = any> = {
   /** The columns to use for the table. */
   columns: RegisteredTableBlockColumn[];
 
+  /**
+   * Optional callback for participating in textual searches in the current tab.
+   * @param criteria    the current search criteria
+   * @param data        data relevant to the current row
+   * 
+   * @returns `true` when a match, `false` when not a match.
+   */
+  onSearch?: (criteria: string, data: { entry: TData }) => boolean;
+
   /** Optional section actions for this table. */
   sectionActions?: Record<
     string,
@@ -187,7 +196,7 @@ export type RegisteredTableBlockColumn = {
    * the width of the sheet.
    * This is often the name column of most tables.
    */
-  primary: boolean;
+  primary?: boolean;
 
   /**
    * A callback top supply the necessary properties

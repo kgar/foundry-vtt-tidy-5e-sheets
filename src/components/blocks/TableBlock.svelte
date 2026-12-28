@@ -18,6 +18,8 @@
   import TidyTableRow from '../table-quadrone/TidyTableRow.svelte';
   import TidyTableCustomCells from '../table-quadrone/parts/TidyTableCustomCells.svelte';
   import RowActionsColumn from 'src/sheets/quadrone/item/columns/RowActionsColumn.svelte';
+  import type { RegisteredTableBlock } from 'src/api/api.blocks.types';
+  import { getSearchResultsContext } from 'src/features/search/search.svelte';
 
   // TODO: Tidy should supply a randomID for every data row in a given table during processing.
   // TODO: Support search criteria?
@@ -42,11 +44,20 @@
     section: TidySectionBase & {
       columns: SectionColumnSpecifications<ConfiguredColumnSpecification<any>>;
     };
+    onSearch?: RegisteredTableBlock['onSearch'];
   };
 
-  let { rows, rowContext, section }: Props = $props();
+  let { rows, rowContext, section, onSearch }: Props = $props();
 
   const context = getSheetContext();
+
+  const searchContext = getSearchResultsContext();
+
+  const matchedRows = $derived(
+    onSearch && searchContext.criteria
+      ? rows.filter((row) => onSearch(searchContext.criteria, { entry: row }))
+      : rows,
+  );
 
   const todoHiddenColumns = new Set<string>();
 
@@ -88,8 +99,8 @@
   {/snippet}
 
   {#snippet body()}
-    {#if rows.length}
-      {#each rows as row}
+    {#if matchedRows.length}
+      {#each matchedRows as row}
         {const ctx = $derived(rowContext[/*row.id*/ 'todo'])}
 
         <TidyTableRow rowClass={['tidy-table-row-v2']}>

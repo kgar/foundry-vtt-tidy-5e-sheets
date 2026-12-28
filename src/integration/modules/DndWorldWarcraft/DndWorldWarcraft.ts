@@ -22,7 +22,6 @@ export class DndWorldWarcraftModuleIntegration implements ModuleIntegrationBase 
       definition: {
         type: 'table',
         columns: [
-          // TODO: create a primary name column for reuse in integrations
           {
             id: 'primary-name',
             primary: true,
@@ -35,10 +34,9 @@ export class DndWorldWarcraftModuleIntegration implements ModuleIntegrationBase 
           },
           {
             id: 'progress',
-            primary: true,
-            props: (params) => ({
-              value: params.entry.progress.value,
-              max: params.entry.progress.max,
+            props: ({ entry }) => ({
+              value: entry.progress.value,
+              max: entry.progress.max,
               unit: 'DND5E.TimeDay',
             }),
             order: 10,
@@ -68,6 +66,8 @@ export class DndWorldWarcraftModuleIntegration implements ModuleIntegrationBase 
           },
         },
         sectionClass: ['dnd-world-warcraft', 'inventory-crafting-table'],
+        onSearch: (criteria, { entry }) =>
+          entry.name.toLowerCase().includes(criteria.toLowerCase()),
       },
     });
 
