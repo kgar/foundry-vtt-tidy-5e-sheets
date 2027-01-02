@@ -769,6 +769,7 @@
       tabs={context.tabs}
       sheet={context.actor.sheet}
       cssClass="actor-tabs"
+      shrinkToFit
       tabContext={{ context, actor: context.actor }}
     />
   </div>

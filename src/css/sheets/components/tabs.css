@@ -33,9 +33,30 @@
     justify-content: center;
     align-items: stretch;
     gap: var(--t5e-size-6x);
-    overflow-x: auto;
+    flex: 1;
+    min-inline-size: 0; /* Allow shrinking label widths */
+
+    &[data-compact] {
+      gap: 0.875rem;
+
+      > .tab-option {
+        min-inline-size: 2rem;
+      }
+    }
 
     > .tab-option {
+      flex: 0 1 auto;
+      overflow: hidden;
+
+      &[data-clipped] {
+        /* TODO: kgar, we need to verify performance before committing to this */
+        mask-image: linear-gradient(to right, black calc(100% - 0.5rem), transparent),
+          linear-gradient(black, black);
+        mask-size: 100% 100%, 100% 0.1875rem;
+        mask-position: top, bottom;
+        mask-repeat: no-repeat;
+      }
+
       &.active {
         background: linear-gradient(var(--t5e-theme-color-highlight),
             var(--t5e-theme-color-lighter)) bottom no-repeat;

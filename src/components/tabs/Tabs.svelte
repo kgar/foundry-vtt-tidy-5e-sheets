@@ -4,7 +4,8 @@
   import { settings } from 'src/settings/settings.svelte';
   import type { Tab, OnTabSelectedFn } from 'src/types/types';
   import { error } from 'src/utils/logging';
-  import { getContext, onMount, type Snippet } from 'svelte';
+  import { observeResize } from 'src/features/resize-observation/attachments';
+  import { getContext, type Snippet } from 'svelte';
   import type { ClassValue } from 'svelte/elements';
   import { SvelteSet } from 'svelte/reactivity';
 
@@ -25,6 +26,7 @@
     sheet?: any;
     tabContext?: Record<string, any>;
     showIcons?: boolean;
+    shrinkToFit?: boolean;
   }
 
   let {
@@ -39,6 +41,7 @@
     sheet,
     tabContext = {},
     showIcons = true,
+    shrinkToFit = false,
   }: Props = $props();
 
   const onTabSelectedContextFn = getContext<OnTabSelectedFn>(
@@ -116,12 +119,57 @@
   });
 
   let itemCountContext = $derived({ ...tabContext, document: sheet.document });
+
+  let defaultGapSizePx = 0;
+
+  function updateCompact() {
+    if (!nav || !nav.clientWidth) {
+      return;
+    }
+
+    const style = getComputedStyle(nav);
+    if (!nav.hasAttribute('data-compact')) {
+      defaultGapSizePx = parseFloat(style.columnGap) || 0;
+    }
+
+    const children = nav.children as HTMLCollectionOf<HTMLElement>;
+    let neededWidth = defaultGapSizePx * Math.max(children.length - 1, 0);
+    // Offset scrollWidth's integer rounding with .5px, otherwise we can shoot too small
+    for (const el of children) {
+      neededWidth += el.scrollWidth + 0.5;
+    }
+
+    const availableWidth =
+      nav.clientWidth -
+      parseFloat(style.paddingInlineStart) -
+      parseFloat(style.paddingInlineEnd);
+
+    const isCompact = neededWidth > availableWidth;
+    nav.toggleAttribute('data-compact', isCompact);
+
+
+    const clipped = isCompact
+      ? Array.from(children, (el) => el.scrollWidth > el.clientWidth)
+      : [];
+
+    for (let i = 0; i < children.length; i++) {
+      children[i].toggleAttribute('data-clipped', !!clipped[i]);
+    }
+  }
+
+  // Account for tabs changing from world / settings changes.
+  $effect(() => {
+    if (shrinkToFit && tabs) {
+      updateCompact();
+    }
+  });
 </script>
 
 <div
   role="tablist"
   class={['tidy-tabs', cssClass, { vertical: orientation === 'vertical' }]}
   bind:this={nav}
+  {@attach shrinkToFit && observeResize(updateCompact)}
 >
   {#each tabs as tab, i (tab.id)}
     {const title = $derived(localize(tab.title))}

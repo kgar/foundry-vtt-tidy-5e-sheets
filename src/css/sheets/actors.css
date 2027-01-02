@@ -47,6 +47,10 @@
           color: var(--t5e-color-icon-default);
         }
       }
+
+      &:has(> .sidebar-toggle) > .tidy-tabs {
+        padding-inline-start: var(--t5e-size-7x);
+      }
     }
 
     .sheet-body {
